@@ -1371,7 +1371,7 @@ function segIds(i){
 var SIMP_AV='<img src="assets/img/mr-youssef-book.png" alt="" style="width:100%;height:100%;object-fit:contain">';
 var SIMP_AV_SM='<img src="assets/img/mr-youssef-book.png" alt="" style="width:22px;height:22px;object-fit:cover;object-position:50% 15%;vertical-align:-5px">';
 var POSES={pointing:'assets/img/mr-youssef-pointup.png',waving:'assets/img/mr-youssef-wave.png'};
-function simpPose(){var k=localStorage.getItem('ar1-simp-met')?'pointing':'waving';localStorage.setItem('ar1-simp-met','1');return POSES[k];}
+function simpPose(){var k='waving';try{k=localStorage.getItem('ar1-simp-met')?'pointing':'waving';localStorage.setItem('ar1-simp-met','1');}catch(e){}return POSES[k]||POSES.waving;}
 function setupSimp(m){
   if(S.sub!==0)return;
   m.querySelectorAll('[data-simp]').forEach(function(el){
@@ -1459,8 +1459,16 @@ function renderLesson(keep){
   var needAnswer=(S.sub===1&&items[S.step]&&!adone()[items[S.step].id]);
   var needVid=CURVIDS.some(function(k){return !S.vw[k];});
   h+='<div class="lock">'+(needAnswer?'أجب عن هذا السؤال أولًا لتتمكن من المتابعة':(needVid?'شاهد الفيديو حتى النهاية أولًا لتتمكن من المتابعة':''))+'</div>';
-  m.innerHTML=h;starify(m);wireRvExit(m);paint();paintScore(false);if(!keep)window.scrollTo(0,0);setupSimp(m);MOUNTS.forEach(function(mt){var hh=document.getElementById(mt.hid);if(hh)mountVideo(hh,mt.vid,mt.key);});
+  m.innerHTML=h;
+  /* شريط التالي/السابق يظهر أولًا؛ أي خطأ في أي مساعدة بعده لا يحجب المتابعة */
   var mb=document.getElementById('mbar');mb.hidden=false;
+  try{starify(m);}catch(e){}
+  try{wireRvExit(m);}catch(e){}
+  try{paint();}catch(e){}
+  try{paintScore(false);}catch(e){}
+  try{if(!keep)window.scrollTo(0,0);}catch(e){}
+  try{setupSimp(m);}catch(e){}
+  try{MOUNTS.forEach(function(mt){var hh=document.getElementById(mt.hid);if(hh)mountVideo(hh,mt.vid,mt.key);});}catch(e){}
   var nb=document.getElementById('nextBtn');
   if(S.sub===2)nb.innerHTML=chunks?'ابدأ الشرح ◂':(items.length?'انتقل للأسئلة ◂':(isLast?'إنهاء الدرس':'الجزء التالي ◂'));
   else if(S.sub===0)nb.innerHTML=lastStep?(items.length?'انتقل للأسئلة ◂':(isLast?'إنهاء الدرس':'الجزء التالي ◂')):'التالي ◂';
@@ -1555,6 +1563,8 @@ function render(keep){
   backBtn();
 }
 render();
+/* شبكة أمان: أي خطأ غير متوقع لا يترك الطالب عالقًا بدون شريط التالي/السابق */
+addEventListener('error',function(){try{var b=document.getElementById('mbar');if(b&&b.hasAttribute('hidden')&&document.querySelector('#main .seg-meta'))b.hidden=false;}catch(e){}});
 if(window.MM&&MM.onChange)MM.onChange(function(){paintScore(false);});
 var _nt=document.getElementById('nTitle');if(_nt){_nt.addEventListener('click',function(){backBtn();});}
 
