@@ -194,10 +194,10 @@ service cloud.firestore {
     match /yosmoOrders/{code} {
       allow get: if true;
       allow list: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['name', 'service', 'details', 'budget', 'links', 'contact', 'status', 'createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name', 'serviceType', 'details', 'budget', 'links', 'contact', 'status', 'createdAt'])
         && request.resource.data.status == 'new'
         && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
-        && request.resource.data.service is string && request.resource.data.service.size() >= 2 && request.resource.data.service.size() <= 60
+        && request.resource.data.serviceType is string && request.resource.data.serviceType.size() >= 2 && request.resource.data.serviceType.size() <= 60
         && request.resource.data.details is string && request.resource.data.details.size() >= 10 && request.resource.data.details.size() <= 4000
         && request.resource.data.budget is string && request.resource.data.budget.size() <= 40
         && request.resource.data.links is string && request.resource.data.links.size() <= 1000
