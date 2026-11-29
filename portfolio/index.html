@@ -57,8 +57,10 @@ a{color:inherit}
 .band-body{position:relative;background:var(--ink)}
 .band-inner{position:relative;max-width:1080px;margin-inline:auto;padding:clamp(8px,2vw,20px) clamp(18px,4vw,48px) clamp(26px,4vw,44px);display:flex;align-items:flex-end;gap:24px;direction:ltr;min-height:clamp(200px,26vw,320px)}
 .band-name{font-family:"Lalezar","Cairo",sans-serif;font-size:clamp(90px,15.5vw,156px);line-height:.92;white-space:nowrap;color:var(--paper2);transform:translateX(-4%);align-self:flex-end;margin-bottom:-.08em}
-/* صورة مستر يوسف (3): نفس البرواز الورقي على الشريط الأسود، مايل شويّة */
-.band-photo{position:absolute;right:calc(-1*clamp(16px,3vw,52px));bottom:calc(-1*clamp(20px,3vw,36px));height:calc(100% + 10px);aspect-ratio:510/917;background-image:var(--photo);background-position:bottom center;background-size:auto 100%;background-repeat:no-repeat;filter:drop-shadow(clamp(-14px,-1.4vw,-8px) clamp(8px,1vw,12px) 0 var(--red));z-index:1;pointer-events:none}
+/* صورة مستر يوسف (3): القص على ورقة بيج مسطّرة على الشريط الأسود، بحد أحمر مزحوم */
+.band-photo{position:absolute;right:calc(-1*clamp(16px,3vw,52px));bottom:calc(-1*clamp(28px,4vw,48px));height:calc(100% + 10px);aspect-ratio:510/917;z-index:1;pointer-events:none}
+.band-sheet{position:absolute;inset:-6% -9% 0 -9%;background-color:var(--paper2);background-image:linear-gradient(rgba(18,18,18,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.075) 1px,transparent 1px);background-size:20px 20px;box-shadow:0 0 0 1px rgba(18,18,18,.55),-12px 9px 0 0 var(--red);transform:rotate(-1.5deg)}
+.band-cut{position:absolute;inset:0;background-image:var(--photo);background-position:bottom center;background-size:auto 100%;background-repeat:no-repeat}
 
 
 
@@ -79,7 +81,8 @@ footer p{color:#2c2925;max-width:52ch;margin:0 auto 22px;font-size:.95rem}
 .band-name{font-size:19vw;transform:translateX(-4%)}
 .band-inner{min-height:180px;flex-wrap:wrap;gap:12px}
 .band-line{position:static;padding:10px clamp(18px,4vw,48px) 14px}
-.band-photo{position:relative;right:auto;bottom:auto;height:auto;width:clamp(130px,34vw,176px);aspect-ratio:510/917;margin-inline-start:auto;margin-top:2px;margin-bottom:-8px;filter:drop-shadow(-8px 7px 0 var(--red))}
+.band-photo{position:relative;right:auto;bottom:auto;height:auto;width:clamp(130px,34vw,176px);aspect-ratio:510/917;margin-inline-start:auto;margin-top:12px;margin-bottom:-8px}
+.band-sheet{inset:-3% -5% 0 -5%;box-shadow:0 0 0 1px rgba(18,18,18,.55),-7px 6px 0 0 var(--red)}
 .band-inner{min-height:0;padding-bottom:0}
 }
 </style>
@@ -133,7 +136,7 @@ footer p{color:#2c2925;max-width:52ch;margin:0 auto 22px;font-size:.95rem}
   </div>
   <div class="band-inner">
     <div class="band-name">مستر يوسف</div>
-    <div class="band-photo" role="img" aria-label="صورة مستر يوسف"></div>
+    <div class="band-photo" role="img" aria-label="صورة مستر يوسف"><span class="band-sheet" aria-hidden="true"></span><span class="band-cut" aria-hidden="true"></span></div>
   </div>
   <p class="band-line">مدرس لغة عربية · القاهرة، مصر · متاح للعمل</p>
   </div>
@@ -150,3 +153,4 @@ footer p{color:#2c2925;max-width:52ch;margin:0 auto 22px;font-size:.95rem}
 </footer>
 </body>
 </html>
+
