@@ -11,7 +11,7 @@ var PFX='bac-g2p1-',DOM='@phone.mrmoamen.app',FLAG='mm-account';
 /* === TEST_OPEN_ALL: مفتاح تجربة مؤقت ===
    true  = كل الدروس مفتوحة للزوار من غير تسجيل دخول ومن غير قفل التسلسل.
    لإرجاع القفل والتسجيل: خلّي السطر اللي تحت false وبس. === */
-var TEST_OPEN_ALL=true;window.MM_TEST_OPEN_ALL=TEST_OPEN_ALL;
+var TEST_OPEN_ALL=false;window.MM_TEST_OPEN_ALL=TEST_OPEN_ALL;
 var POSES={waving:'مرحبًا',thumbsup:'برافو',pointing:'ركّز',celebrating:'احتفال',trophy:'بطل',tablet:'تابلت',magnifier:'مُدقّق'};
 var TRACKS={bac2:{name:'تانية بكالوريا',live:true},bac1:{name:'أولى بكالوريا',live:false}},auth=null,db=null,loading=null,user=null,pending=null,profile=null,listeners=[];
 
