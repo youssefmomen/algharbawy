@@ -187,5 +187,36 @@ service cloud.firestore {
       allow create, delete: if isAdmin() || (signedIn() && staffPerms().publish == true);
       allow update: if false;
     }
+
+    // ===== موقع Yosmo: طلبات العملاء والمحادثات =====
+    // معرّف الوثيقة هو كود المتابعة (عشوائي يصعب تخمينه): من يعرفه يقرأ الطلب ويراسل كعميل.
+    // سرد الطلبات وتعديل حالتها للمدير فقط، ولا حذف إطلاقًا من المتصفح.
+    match /yosmoOrders/{code} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'service', 'details', 'budget', 'links', 'contact', 'status', 'createdAt'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
+        && request.resource.data.service is string && request.resource.data.service.size() >= 2 && request.resource.data.service.size() <= 60
+        && request.resource.data.details is string && request.resource.data.details.size() >= 10 && request.resource.data.details.size() <= 4000
+        && request.resource.data.budget is string && request.resource.data.budget.size() <= 40
+        && request.resource.data.links is string && request.resource.data.links.size() <= 1000
+        && request.resource.data.contact is string && request.resource.data.contact.size() <= 120
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['new', 'reviewing', 'agreed', 'building', 'done', 'canceled'];
+      allow delete: if false;
+
+      match /messages/{id} {
+        allow get, list: if true;
+        allow create: if request.resource.data.keys().hasOnly(['from', 'text', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 1500
+          && request.resource.data.createdAt == request.time
+          && (request.resource.data.from == 'client' || (request.resource.data.from == 'admin' && isAdmin()));
+        allow update, delete: if false;
+      }
+    }
   }
 }
