@@ -1,15 +1,15 @@
 <!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور البيان | منصة مستر يوسف</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=20261130e"></head>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=20261130f"></head>
 <body class="t">
-<header class="t-top"><div class="in"><a class="t-brand" href="index.html"><b>ي</b><span>منصة مستر يوسف<small>مجموعة الغرباوي التعليمية</small></span></a><span class="sp"></span><div class="t-streak" id="streak">🔥 <span id="sd">٠</span> أيام ورا بعض</div><div class="t-stars" id="stars">⭐ ٠</div></div></header>
+<header class="t-top"><div class="in"><a class="t-brand" href="index.html"><b>ي</b><span>منصة مستر يوسف<small>مجموعة الغرباوي التعليمية</small></span></a><span class="sp"></span><div class="t-streak" id="streak">🔥 سلسلة الأيام: <span id="sd">٠</span></div><div class="t-stars" id="stars">⭐ ٠</div></div></header>
 
 <main class="in">
   <div class="t-hello">
     <img src="assets/img/mr-youssef-wave.png" alt="مستر يوسف">
-    <div class="t-bubble">أهلًا يا بطل!<small>يا نتعلم حرف جديد</small></div>
+    <div class="t-bubble">أهلًا يا بطل!<small>هيا نتعلم حرفًا جديدًا</small></div>
   </div>
   <div class="t-hero">
-    <a id="go" class="t-go" href="noor-reader.html?l=1">كمّل من حيث وقفت</a>
+    <a id="go" class="t-go" href="noor-reader.html?l=1">أكمل من حيث توقفت</a>
   </div>
   <div class="t-grid" id="grid"></div>
 </main>
@@ -36,11 +36,11 @@ if(!first)first=L.length;
 document.getElementById("stars").textContent="⭐ "+ar(dn);
 document.getElementById("sd").textContent=ar(NOOR_STREAK);
 document.getElementById("go").href="noor-reader.html?l="+first;
-if(!dn)document.getElementById("go").textContent="ابدأ أول درس";
+if(!dn)document.getElementById("go").textContent="ابدأ الدرس الأول";
 var grid=document.getElementById("grid");
 var PC=["#ff8a5c","#ffc93c","#7ddc8a","#3fb6ea","#8ab6ff","#c9a3ff","#f79ad3","#ff6b6b"];
 function board(){
- var got=Math.min(8,Math.floor(dn/5)),h='<div class="t-board"><span class="t-board-l">لوحة ملمسّقاتك</span><div class="t-pencils">';
+ var got=Math.min(8,Math.floor(dn/5)),h='<div class="t-board"><span class="t-board-l">لوحة ملصقاتك</span><div class="t-pencils">';
  for(var k=0;k<8;k++)h+='<i class="t-pencil'+(k<got?" on":"")+'" style="--pc:'+PC[k]+'"></i>';
  return h+'</div></div>';
 }
@@ -53,8 +53,8 @@ NOOR_UNITS.forEach(function(u,ui){
  tile.innerHTML='<button type="button" aria-expanded="false">'+
   '<span class="t-sample">'+sample+'</span>'+
   '<span class="t-name">'+u.t+'</span>'+
-  '<span class="t-meta">'+(all?"خلصتها ✓":"أنجزت "+ar(nd)+" من "+ar(total))+'</span>'+
-  '<span class="t-open">اضغط عشان تشوف الدروس</span></button>'+
+  '<span class="t-meta">'+(all?"أتممتها ✓":"أنجزت "+ar(nd)+" من "+ar(total))+'</span>'+
+  '<span class="t-open">اضغط لعرض الدروس</span></button>'+
   '<div class="t-ls"></div>';
  var ls=tile.querySelector(".t-ls"),h=board();
  for(var k=u.from;k<=u.to;k++){var l=L[k-1];
