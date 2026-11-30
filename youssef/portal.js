@@ -28,8 +28,20 @@ function normPhone(v){
 }
 function waText(t){return encodeURIComponent(t||'');}
 function waUrl(phone,text){return 'https://wa.me/'+(phone||'')+'?text='+waText(text);}
-function waAppUrl(phone,text){return 'whatsapp://send?phone='+phone+'&text='+waText(text);}
-var WA_MOBILE=/Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent||'');
+function waSchemeUrl(phone,text){return 'whatsapp://send?phone='+phone+'&text='+waText(text);}
+var WA_UA=navigator.userAgent||'';
+var WA_ANDROID=/Android/i.test(WA_UA);
+var WA_IOS=/iPhone|iPad|iPod/i.test(WA_UA);
+/* أندرويد: intent:// بيفتح التطبيق، ولو مش متسطب بيروح للرابط البديل */
+function waIntentUrl(phone,text,pkg){
+ var fb=encodeURIComponent(waUrl(phone,text));
+ return 'intent://send?phone='+phone+'&text='+waText(text)+'#Intent;scheme=whatsapp;package='+(pkg||'com.whatsapp')+';S.browser_fallback_url='+fb+';end';
+}
+function waOpenUrl(phone,text){
+ if(WA_ANDROID)return waIntentUrl(phone,text,'com.whatsapp');
+ if(WA_IOS)return waSchemeUrl(phone,text);
+ return waUrl(phone,text);
+}
 function legacyCopy(t){
  var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
  ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);
@@ -47,29 +59,35 @@ function copyWaText(t){
   }else{legacyCopy(t);done();}
  }catch(e){try{legacyCopy(t);done();}catch(e2){}}
 }
-function waPanel(p,t){
+/* لوحة تظهر فوراً: فتح واتساب + مشاركة + نسخ */
+function waPanel(phone,text){
+ var p=normPhone(phone);
  var old=$('waFallback');if(old)old.remove();
  var d=document.createElement('div');d.id='waFallback';d.className='wa-fb';
- d.innerHTML='<div class="wa-fb-t">لو واتساب مفتحش لوحده، جرّب واحدة من دول:</div>'+
-  '<a class="pg-wa" href="'+waUrl(p,t)+'" target="_blank" rel="noopener">افتح واتساب</a>'+
+ var share=navigator.share?'<button type="button" class="pg-wa ghost" id="waShare">مشاركة</button>':'';
+ var biz=WA_ANDROID?'<a class="wa-fb-mini" id="waBiz" href="'+waIntentUrl(p,text,'com.whatsapp.w4b')+'">واتساب بزنس</a>':'';
+ d.innerHTML='<div class="wa-fb-t">إرسال التقرير على واتساب</div>'+
+  '<a class="pg-wa" id="waOpen" href="'+waOpenUrl(p,text)+'">افتح واتساب</a>'+
+  share+
   '<button type="button" class="pg-wa ghost" id="waCopy">انسخ نص التقرير</button>'+
+  biz+
   '<textarea id="waSel" class="wa-sel" readonly></textarea>'+
-  '<div class="adm-msg" id="waMsg"></div>';
+  '<div class="adm-msg" id="waMsg"></div>'+
+  '<button type="button" class="wa-fb-x" id="waClose" aria-label="إغلاق">✕</button>';
  document.body.appendChild(d);
- $('waCopy').onclick=function(){copyWaText(t);};
+ $('waCopy').onclick=function(){copyWaText(text);};
+ $('waClose').onclick=function(){d.remove();};
+ if($('waShare'))$('waShare').onclick=function(){
+  navigator.share({text:text}).then(function(){d.remove();},function(e){
+   var m=$('waMsg');if(m&&e&&e.name!=='AbortError'){m.textContent='المشاركة مش متاحة هنا، استخدم «افتح واتساب» أو «انسخ».';m.className='adm-msg';}
+  });
+ };
+ return d;
 }
 function waSend(phone,text){
  var p=normPhone(phone);
  if(!p){alert('الأسرة ملهاش رقم واتساب. ضيفه من «الأسر والطلاب».');return;}
- if(!WA_MOBILE){window.open(waUrl(p,text),'_blank','noopener');return;}
- var opened=false;
- var onHide=function(){if(document.hidden)opened=true;};
- document.addEventListener('visibilitychange',onHide);
- setTimeout(function(){
-  document.removeEventListener('visibilitychange',onHide);
-  if(!opened&&!document.hidden)waPanel(p,text);
- },2000);
- try{location.href=waAppUrl(p,text);}catch(e){waPanel(p,text);}
+ waPanel(p,text);
 }
 
 /* ---------- نص التقرير ---------- */
