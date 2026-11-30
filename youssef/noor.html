@@ -1,22 +1,71 @@
 <!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور البيان | منصة مستر يوسف</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=3"></head>
-<body class="nb"><header class="nb-top"><div class="in"><a class="nb-brand" href="index.html"><b>ي</b>منصة مستر يوسف</a><span class="sp"></span><a class="nb-btn ghost" href="index.html">الرئيسية</a></div></header>
-<main class="nb-wrap"><div class="nb-hero"><div><h1>نور البيان</h1><p>من الحروف إلى أحكام الترتيل، درسًا درسًا</p></div><div><div class="nb-bar" aria-label="التقدم"><i id="bar"></i></div><div id="cnt" style="font-size:13px;color:var(--muted);margin-top:4px"></div></div></div>
-<div style="margin-bottom:20px"><a id="go" class="nb-btn" href="noor-reader.html?l=1">ابدأ من الأول</a></div>
-<div class="nb-units" id="units"></div></main>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=20261130b"></head>
+<body class="t">
+<header class="t-top"><div class="in"><a class="t-brand" href="index.html"><b>ي</b><span>منصة مستر يوسف<small>مجموعة الغرباوي التعليمية</small></span></a><span class="sp"></span><div class="t-streak" id="streak">🔥 <span id="sd">٠</span> أيام ورا بعض</div><div class="t-stars" id="stars">⭐ ٠</div></div></header>
+
+<main class="in">
+  <div class="t-hello">
+    <div class="t-bubble">أهلًا يا بطل!<small>يا نتعلم حرف جديد</small></div>
+    <img src="assets/img/mr-youssef-wave.png" alt="مستر يوسف">
+  </div>
+  <div class="t-hero">
+    <a id="go" class="t-go" href="noor-reader.html?l=1">كمّل من حيث وقفت</a>
+  </div>
+  <div class="t-grid" id="grid"></div>
+</main>
+
+<div class="t-foot">منصة مستر يوسف · مجموعة الغرباوي التعليمية</div>
+
 <script src="../assets/data/21-nour-albayan.js"></script>
 <script src="noor-units.js?v=1"></script>
 <script>
 var C=SITE_COURSES["nour-albayan"],L=C.lessons,done=NoorStore.get();
 var ar=function(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
-var el=document.getElementById("units"),first=0,dn=0;
-NOOR_UNITS.forEach(function(u,i){var idx=[];for(var k=u.from;k<=u.to;k++)idx.push(k);
- var nd=idx.filter(function(k){return done[L[k-1].id]}).length;dn+=nd;
- if(!first){var nx=idx.find(function(k){return!done[L[k-1].id]});if(nx)first=nx}
- var d=document.createElement("div");d.className="nb-unit";
- d.innerHTML='<button type="button" aria-expanded="false"><span class="no">'+ar(i+1)+'</span><span>'+u.t+'</span><span class="meta">'+ar(nd)+' / '+ar(idx.length)+'</span><span class="ch">▾</span></button><div class="nb-lessons">'+idx.map(function(k){var l=L[k-1];return '<a class="nb-l'+(done[l.id]?' done':'')+'" href="noor-reader.html?l='+k+'"><span class="dot">'+(done[l.id]?'✓':'')+'</span><span>'+l.title+'<small>'+ar(l.segments.length)+' شاشات</small></span></a>'}).join("")+'</div>';
- d.firstChild.onclick=function(){var o=d.classList.toggle("open");this.setAttribute("aria-expanded",o)};
- el.appendChild(d)});
-if(first){document.getElementById("go").href="noor-reader.html?l="+first;if(dn)document.getElementById("go").textContent="كمّل من حيث وقفت";var uu=el.children[NOOR_UNITS.findIndex(function(u){return first>=u.from&&first<=u.to})];if(uu)uu.classList.add("open")}else el.firstChild.classList.add("open");
-document.getElementById("bar").style.width=(dn/L.length*100)+"%";document.getElementById("cnt").textContent=ar(dn)+" من "+ar(L.length)+" درسًا";
+/* سلسلة الأيام: تُحسب من زياراته الحقيقية فقط */
+(function(){
+ var K="noor_streak_v1",t=new Date(),today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+ var y=new Date(t.getTime()-86400000),yst=y.getFullYear()+"-"+("0"+(y.getMonth()+1)).slice(-2)+"-"+("0"+y.getDate()).slice(-2);
+ var s=null;try{s=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+ if(!s||typeof s.days!=="number")s={last:"",days:0};
+ if(s.last!==today){s.days=(s.last===yst)?s.days+1:1;s.last=today;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+ window.NOOR_STREAK=s.days;
+})();
+var dn=Object.keys(done).length,first=0;
+for(var i=0;i<L.length;i++){if(!done[L[i].id]){first=i+1;break}}
+if(!first)first=L.length;
+document.getElementById("stars").textContent="⭐ "+ar(dn);
+document.getElementById("sd").textContent=ar(NOOR_STREAK);
+document.getElementById("go").href="noor-reader.html?l="+first;
+if(!dn)document.getElementById("go").textContent="ابدأ أول درس";
+var grid=document.getElementById("grid");
+var PC=["#ff8a5c","#ffc93c","#7ddc8a","#3fb6ea","#8ab6ff","#c9a3ff","#f79ad3","#ff6b6b"];
+function board(){
+ var got=Math.min(8,Math.floor(dn/5)),h='<div class="t-board"><span class="t-board-l">لوحة ملمسّقاتك</span><div class="t-pencils">';
+ for(var k=0;k<8;k++)h+='<i class="t-pencil'+(k<got?" on":"")+'" style="--pc:'+PC[k]+'"></i>';
+ return h+'</div></div>';
+}
+NOOR_UNITS.forEach(function(u,ui){
+ var nd=0;for(var k=u.from;k<=u.to;k++){if(done[L[k-1].id])nd++}
+ var total=u.to-u.from+1,all=nd===total,cur=!all&&first>=u.from&&first<=u.to;
+ var wl=(L[u.from-1].words||[]).filter(function(w){return w.length<=6}).slice(0,2);
+ var sample=wl.length?wl.join(" "):u.t.split(" ")[0];
+ var tile=document.createElement("div");tile.className="t-tile c"+ui+(all?" done":"")+(cur?" cur":"");
+ tile.innerHTML='<button type="button" aria-expanded="false">'+
+  '<span class="t-sample">'+sample+'</span>'+
+  '<span class="t-name">'+u.t+'</span>'+
+  '<span class="t-meta">'+(all?"خلصتها ✓":"أنجزت "+ar(nd)+" من "+ar(total))+'</span>'+
+  '<span class="t-open">اضغط عشان تشوف الدروس</span></button>'+
+  '<div class="t-ls"></div>';
+ var ls=tile.querySelector(".t-ls"),h=board();
+ for(var k=u.from;k<=u.to;k++){var l=L[k-1];
+  h+='<a class="t-l'+(done[l.id]?' done':'')+'" href="noor-reader.html?l='+k+'"><span class="n">'+(done[l.id]?'✓':ar(k))+'</span><span>'+l.title+'</span></a>'}
+ ls.innerHTML=h;
+ tile.querySelector("button").onclick=function(){
+  var was=tile.classList.contains("open");
+  document.querySelectorAll(".t-tile.open").forEach(function(x){x.classList.remove("open")});
+  if(!was){tile.classList.add("open");tile.querySelector("button").setAttribute("aria-expanded","true");
+   setTimeout(function(){tile.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})},80);}
+ };
+ grid.appendChild(tile)});
+if(first){var cur2=NOOR_UNITS.findIndex(function(u){return first>=u.from&&first<=u.to});if(cur2>=0)grid.children[cur2].classList.add("open");}
 </script></body></html>
