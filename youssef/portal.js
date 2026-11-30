@@ -68,7 +68,12 @@ function resolveRole(u){
   });
  }
  /* أول قراءة بعد الدخول ممكن تسبق وصول التوكن، فنجرب تاني مرة قبل ما نقول مفيش صلاحية */
- return once().catch(function(){return new Promise(function(r){setTimeout(r,1200);}).then(once);}).catch(function(){return null;});
+ return once().catch(function(){return new Promise(function(r){setTimeout(r,1200);}).then(once);}).catch(function(){return null;})
+  .then(function(r){
+   if(r)return r;
+   /* زي لوحة المحتوى: المالك معرَّف في config/admin بالإيميل، فنجرب قراءة محتاجة صلاحية مالك */
+   return db.collection('staff').limit(1).get().then(function(){return {owner:true};}).catch(function(){return null;});
+  });
 }
 function boot(){
  if(DEMO){
