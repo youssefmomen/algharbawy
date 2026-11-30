@@ -61,10 +61,14 @@ function monthText(stu,month,rows,summary){
 function errMsg(e){var c=(e&&e.code)||'';var m={'auth/invalid-credential':'البيانات غلط. راجع الإيميل وكلمة السر.','auth/wrong-password':'كلمة السر غلط.','auth/user-not-found':'مفيش حساب بالبيانات دي.','auth/invalid-email':'اكتب إيميل صحيح.','auth/too-many-requests':'محاولات كتير. استنى شوية.','auth/network-request-failed':'مفيش إنترنت دلوقتي.','permission-denied':'مفيش صلاحية للعملية دي.','failed-precondition':'قاعدة البيانات محتاجة فهرس. جرّب تاني.'};return m[c]||'حصلت مشكلة. جرّب تاني.';}
 function showGate(msg){$('loading').hidden=true;$('app').hidden=true;$('gate').hidden=false;if(msg){$('gMsg').textContent=msg;$('gMsg').className='adm-msg';}}
 function resolveRole(u){
- return db.collection('admins').doc(u.uid).get().then(function(d){
-  if(d.exists)return {owner:true};
-  return db.collection('staff').doc(u.uid).get().then(function(s){return s.exists?{owner:false,name:(s.data()||{}).name||''}:null;});
- }).catch(function(){return null;});
+ function once(){
+  return db.collection('admins').doc(u.uid).get().then(function(d){
+   if(d.exists)return {owner:true};
+   return db.collection('staff').doc(u.uid).get().then(function(s){return s.exists?{owner:false,name:(s.data()||{}).name||''}:null;});
+  });
+ }
+ /* أول قراءة بعد الدخول ممكن تسبق وصول التوكن، فنجرب تاني مرة قبل ما نقول مفيش صلاحية */
+ return once().catch(function(){return new Promise(function(r){setTimeout(r,1200);}).then(once);}).catch(function(){return null;});
 }
 function boot(){
  if(DEMO){
