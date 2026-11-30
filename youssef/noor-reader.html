@@ -3,14 +3,14 @@
 <body class="nb"><header class="nr-head"><div class="in"><a class="nb-btn ghost" href="noor.html" aria-label="الدروس">‹ الدروس</a><h1 id="ttl"></h1><button type="button" class="nb-btn ghost" id="fm" aria-label="تصغير الخط">أ−</button><button type="button" class="nb-btn ghost" id="fp" aria-label="تكبير الخط">أ+</button></div><div class="nr-prog"><i id="pg"></i></div></header>
 <main class="nr-main" id="stage" aria-live="polite"></main>
 <footer class="nr-foot"><div class="in"><button type="button" class="nb-btn" id="nx">التالي ←</button><div class="mid"><span id="pos"></span><div class="nr-dots" id="dots"></div></div><button type="button" class="nb-btn ghost" id="pv">→ السابق</button></div></footer>
-<script src="../assets/data/21-nour-albayan.js?v=20261130d"></script><script src="noor-units.js?v=1"></script>
+<script src="../assets/data/21-nour-albayan.js?v=20261130e"></script><script src="noor-units.js?v=1"></script>
 <script>
 var L=SITE_COURSES["nour-albayan"].lessons,q=new URLSearchParams(location.search),n=Math.min(Math.max(parseInt(q.get("l"))||1,1),L.length),les=L[n-1],S=les.segments,i=0,fs=+(localStorage.getItem("noor_fs")||56);
 var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
 var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
 $("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
 var CLIPS=null,AP=null;
-fetch("../assets/audio/nour/clips.json?v=20261130d").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
+fetch("../assets/audio/nour/clips.json?v=20261130e").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
 function playClip(lid,gi,glyph){try{
  if(!CLIPS)return;
  var src=null;
