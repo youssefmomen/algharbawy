@@ -62,3 +62,7 @@ body.nb{background:var(--cream);color:var(--ink);font-family:Cairo,system-ui,san
 @media(max-width:700px){.nr-grid{grid-template-columns:repeat(2,1fr);gap:10px}.nr-card{min-height:120px;font-size:calc(var(--fs,56px)*.82)}.nb-hero h1{font-size:27px}.nr-rule{font-size:22px}}
 @media(max-width:380px){.nr-grid{grid-template-columns:1fr 1fr}.nb-btn{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.nr-audio{max-width:1080px;margin:10px auto 0;padding:0 18px;display:flex;align-items:center;gap:12px}
+.nr-audio[hidden]{display:none}
+.nr-audio .lbl{font:700 14px Cairo,sans-serif;color:var(--muted);white-space:nowrap}
+.nr-audio audio{flex:1;height:42px;min-width:0}
