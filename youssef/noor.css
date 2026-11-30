@@ -117,3 +117,27 @@ body.t .in{max-width:860px;margin:auto;padding:0 16px}
 @media(min-width:640px){.t-tile.open .t-ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.t-ls .t-l{margin-bottom:0}.t-tile.open .t-board{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:430px){body.t .in{padding:8px 12px;gap:8px}.t-top .in{flex-wrap:nowrap}.t-brand{font-size:13.5px;min-width:0}.t-brand small{display:none}.t-brand b{width:26px;height:26px;border-radius:8px;font-size:14px}.t-streak{font-size:11.5px;padding:3px 9px}.t-stars{font-size:12.5px;padding:3px 10px}}
+/* مرونة العرض: منع أي تمدد أو قص على شاشات الأندرويد وتكبير النص */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.t{overflow-x:hidden}
+body.t .in{width:100%;max-width:860px}
+.t-top .in{gap:clamp(6px,2vw,10px)}
+.t-brand{min-width:0;max-width:46%}
+.t-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;min-width:0}
+.t-streak,.t-stars{flex:none}
+.t-grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.t-tile.open .t-ls{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.t-sample{font-size:clamp(30px,9vw,54px);min-height:0}
+.t-name{font-size:clamp(15px,4.6vw,19px)}
+.t-meta{font-size:clamp(11px,3.4vw,13px);max-width:100%}
+.t-open{font-size:clamp(10.5px,3.2vw,12px)}
+.t-bubble{font-size:clamp(14px,4.4vw,18px);padding:clamp(6px,2.4vw,10px) clamp(10px,4vw,18px);max-width:100%}
+.t-bubble small{font-size:clamp(11px,3.2vw,13px)}
+.t-hello img{height:clamp(64px,22vw,104px)}
+.t-hello{gap:clamp(6px,2.4vw,12px);flex-wrap:nowrap}
+.t-go{font-size:clamp(16px,5vw,20px);padding:0 clamp(18px,7vw,40px);min-height:clamp(46px,13vw,58px);max-width:100%}
+.t-pencils{gap:clamp(3px,1.4vw,5px)}
+.t-pencil{width:clamp(9px,3.2vw,15px);height:clamp(20px,7.4vw,32px)}
+.t-board-l{font-size:clamp(10px,3vw,11.5px)}
+.t-l{font-size:clamp(13px,3.9vw,15px)}
+.t-l .n{min-width:clamp(26px,8vw,32px);height:clamp(26px,8vw,32px);font-size:clamp(12px,3.4vw,14px)}
