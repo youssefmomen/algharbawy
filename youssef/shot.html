@@ -1,0 +1,6 @@
+<script>
+var p=new URLSearchParams(location.search);
+var st={view:'lesson',seg:+(p.get('seg')||0),sub:+(p.get('sub')||0),step:+(p.get('step')||0),done:{},seenIntro:true};
+localStorage.setItem('ar-g8ar-'+p.get('lid'),JSON.stringify(st));
+location.replace('lesson.html?t=g8ar&lesson='+p.get('n'));
+</script>

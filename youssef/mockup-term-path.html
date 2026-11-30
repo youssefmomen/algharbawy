@@ -1,0 +1,109 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#ffc93c;--green:#2d5da1;--bg:#fffdf2;--ink:#17252e;--paper:#fff;--primary:#2d5da1;--accent:#ffc93c;--red:#ff6b6b;--mint:#d6efe6;--sky:#e3f0ff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--ink)}
+.screen{display:none;min-height:844px;flex-direction:column}
+body[data-s="1"] #s1,body[data-s="2"] #s2,body[data-s="3"] #s3,body[data-s="4"] #s4{display:flex}
+.topbar{background:var(--primary);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:4px solid var(--ink)}
+.topbar .back{background:var(--accent);color:var(--ink);border:3px solid var(--ink);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
+.topbar .t{font-weight:800;font-size:15px}
+.topbar .sub{font-size:11px;opacity:.85;font-weight:600}
+.hero{display:flex;align-items:center;gap:8px;padding:18px 20px 4px}
+.hero img{width:86px;flex:none}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:13.5px;box-shadow:4px 4px 0 var(--ink);position:relative}
+h1{font-size:24px;font-weight:900;padding:6px 22px 2px}
+.lead{font-size:13.5px;font-weight:600;color:#4a5a66;padding:0 22px 16px}
+.cards{display:flex;flex-direction:column;gap:16px;padding:0 20px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.card .ic{flex:none;width:58px;height:58px;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;font-size:26px;box-shadow:3px 3px 0 var(--ink)}
+.card h2{font-size:18px;font-weight:900;margin-bottom:2px}
+.card p{font-size:12.5px;font-weight:600;color:#4a5a66;line-height:1.65}
+.card .go{margin-inline-start:auto;flex:none;background:var(--accent);border:3px solid var(--ink);border-radius:12px;padding:8px 16px;font-weight:900;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+.card.soon{opacity:.55}
+.card.soon .go{background:#e9e4d2}
+.tag{display:inline-block;background:var(--mint);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:2px 10px;margin-bottom:4px}
+.tag.blue{background:var(--sky)}
+/* path nodes */
+.path{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0 20px}
+.node{display:flex;flex-direction:column;align-items:center;gap:6px}
+.node .cir{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 4px 0 var(--ink);background:#fff}
+.node.open .cir{background:var(--accent)}
+.node.done .cir{background:var(--mint)}
+.node.lock .cir{background:#eee9d9;color:#9aa5ad}
+.node .lb{font-size:12px;font-weight:800;max-width:170px;text-align:center;line-height:1.5}
+.node .st{font-size:10.5px;font-weight:700;color:#4a5a66}
+.linkline{width:3px;height:26px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 11px)}
+.qb{background:var(--primary);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px 22px;box-shadow:5px 5px 0 var(--ink);text-align:center;margin-top:2px}
+.qb b{font-size:16px;font-weight:900;display:block}
+.qb span{font-size:11.5px;font-weight:600;opacity:.9}
+.stars{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--ink);margin-inline-start:auto}
+.unitbar{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;margin:0 20px 12px;box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:14px}
+.unitbar .n{background:var(--accent);border:2px solid var(--ink);border-radius:10px;width:30px;height:30px;display:grid;place-items:center;font-size:13px}
+</style></head>
+<body data-s="1">
+<script>var m=location.hash.match(/s(\d)/);if(m)document.body.dataset.s=m[1];</script>
+
+<!-- شاشة ١: اختيار الترم -->
+<section class="screen" id="s1">
+  <div class="topbar"><div class="back">→</div><div><div class="t">تانية إعدادي · اللغة العربية</div><div class="sub">منصة مستر يوسف</div></div><div class="stars">⭐ ١٢</div></div>
+  <div class="hero"><img src="assets/img/mr-youssef-wave.png" alt=""><div class="bubble">أهلًا يا بطل! اختر الترم اللي عايز تذاكره 👇</div></div>
+  <h1>اختر الترم</h1>
+  <p class="lead">كل ترم فيه طريقين: شرح الدروس خطوة بخطوة، أو مراجعة وحل امتحانات.</p>
+  <div class="cards">
+    <a class="card"><div class="ic" style="background:var(--mint)">📗</div><div><span class="tag">متاح الآن</span><h2>الترم الأول</h2><p>٤ وحدات + قواعد نحوية + بلاغة، كل درس مقسّم أجزاء صغيرة.</p></div><span class="go">ادخل</span></a>
+    <a class="card soon"><div class="ic" style="background:#e9e4d2">📘</div><div><span class="tag blue">قريبًا</span><h2>الترم الثاني</h2><p>هيتفتح أول ما دروسه تجهز، هنبلغك.</p></div><span class="go">قريبًا</span></a>
+  </div>
+</section>
+
+<!-- شاشة ٢: اختيار المسار -->
+<section class="screen" id="s2">
+  <div class="topbar"><div class="back">→</div><div><div class="t">الترم الأول · تانية إعدادي</div><div class="sub">اللغة العربية</div></div><div class="stars">⭐ ١٢</div></div>
+  <div class="hero"><img src="assets/img/mr-youssef-pointup.png" alt=""><div class="bubble">عايز تتعلم ولا تراجع وتتحسب؟ اختر طريقك 💪</div></div>
+  <h1>اختر طريقك</h1>
+  <p class="lead">الطريقين مكملين بعض: اشرح الأول، وبعدها راجع وامتحن نفسك.</p>
+  <div class="cards">
+    <a class="card"><div class="ic" style="background:var(--sky)">▶️</div><div><h2>شرح الدروس</h2><p>كل درس أجزاء صغيرة، فيديو قصير لكل جزء، وأسئلة سريعة بعده. مش هتقدر تعدّي الجزء غير بعد ما تشوفه وتفهمه.</p></div><span class="go">ابدأ الشرح</span></a>
+    <a class="card"><div class="ic" style="background:var(--mint)">📝</div><div><h2>مراجعة وحل امتحانات</h2><p>مراجعة كل وحدة وتدريباتها، وفي الآخر بنك أسئلة وامتحانات شاملة على الترم كله.</p></div><span class="go">ابدأ المراجعة</span></a>
+  </div>
+</section>
+
+<!-- شاشة ٣: مسار المراجعة -->
+<section class="screen" id="s3">
+  <div class="topbar"><div class="back">→</div><div><div class="t">مراجعة وحل امتحانات</div><div class="sub">الترم الأول · تانية إعدادي</div></div><div class="stars">⭐ ١٢</div></div>
+  <h1 style="padding-top:14px">طريق المراجعة</h1>
+  <p class="lead">راجع وحدة وحدة، وفي آخر الطريق بنك الأسئلة والامتحانات.</p>
+  <div class="unitbar"><span class="n">١</span> لمحات بلاغية وأدبية <span style="margin-inline-start:auto;font-size:11px;font-weight:800;color:#4a5a66">✓ خلصت</span></div>
+  <div class="path">
+    <div class="node done"><div class="cir">✓</div><div class="lb">مراجعة اللمحات البلاغية</div><div class="st">٧ أسئلة · تمت</div></div>
+    <div class="linkline"></div>
+    <div class="node open"><div class="cir">٢</div><div class="lb">تدريبات الوحدة الأولى</div><div class="st">ابدأ من هنا</div></div>
+    <div class="linkline"></div>
+    <div class="node lock"><div class="cir">🔒</div><div class="lb">تدريبات الوحدة الثانية</div></div>
+    <div class="linkline"></div>
+    <div class="node lock"><div class="cir">🔒</div><div class="lb">باقي تدريبات الوحدات والقواعد</div></div>
+    <div class="linkline"></div>
+    <div class="qb"><b>🏆 بنك الأسئلة والامتحانات</b><span>امتحانات شاملة على الترم كله — بتتفتح بعد ما تخلص المراجعات</span></div>
+  </div>
+</section>
+
+<!-- شاشة ٤: مسار الشرح (بديل القائمة المسطحة) -->
+<section class="screen" id="s4">
+  <div class="topbar"><div class="back">→</div><div><div class="t">شرح الدروس</div><div class="sub">الترم الأول · تانية إعدادي</div></div><div class="stars">⭐ ١٢</div></div>
+  <h1 style="padding-top:14px">طريق الشرح</h1>
+  <p class="lead">كل وحدة فيها دروسها بالترتيب. خلّص الدرس عشان يتفتح اللي بعده.</p>
+  <div class="unitbar"><span class="n">١</span> لمحات بلاغية وأدبية <span style="margin-inline-start:auto;font-size:11px;font-weight:800;color:#4a5a66">٢/٧ دروس</span></div>
+  <div class="path">
+    <div class="node done"><div class="cir">✓</div><div class="lb">مراجعة على ما سبق</div><div class="st">تمت · ⭐ ٣</div></div>
+    <div class="linkline"></div>
+    <div class="node done"><div class="cir">✓</div><div class="lb">الدرس الأول: دلالات الكلمات والجو العام</div><div class="st">تمت · ⭐ ٥</div></div>
+    <div class="linkline"></div>
+    <div class="node open"><div class="cir">٣</div><div class="lb">الدرس الثاني: المعنى المباشر والضمني</div><div class="st">▶ فيديو ٤ دقايق + أسئلة — ابدأ من هنا</div></div>
+    <div class="linkline"></div>
+    <div class="node lock"><div class="cir">🔒</div><div class="lb">الدرس الثالث: بعض أدوات الربط</div></div>
+  </div>
+  <div class="unitbar" style="margin-top:14px"><span class="n">٢</span> الوحدة الأولى: انتمائي قوتي <span style="margin-inline-start:auto;font-size:11px;font-weight:800;color:#9aa5ad">🔒 بتتفتح بعد اللمحات</span></div>
+</section>
+</body></html>

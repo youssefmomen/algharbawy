@@ -1,0 +1,49 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261126y9">
+<style>
+.screen{display:none;min-height:820px}
+body[data-s="1"] #s1,body[data-s="2"] #s2{display:block}
+.stage-cards{display:flex;flex-direction:column;gap:16px;padding:0 2px}
+.st-card{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.st-card .ic{flex:none;width:56px;height:56px;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;font-size:25px;box-shadow:3px 3px 0 var(--ink)}
+.st-card h3{font-size:18px;font-weight:900;margin:0 0 2px}
+.st-card p{font-size:12.5px;font-weight:600;color:#4a5a66;line-height:1.7;margin:0}
+.st-card .go{margin-inline-start:auto;flex:none;background:var(--accent);border:3px solid var(--ink);border-radius:12px;padding:8px 15px;font-weight:900;font-size:13px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.st-tag{display:inline-block;background:var(--mint);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:2px 10px;margin-bottom:4px}
+.st-back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 14px;font-weight:800;font-size:13px;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink);margin-bottom:14px}
+section#grades{padding-top:26px}
+</style></head>
+<body data-s="1">
+<script>var m=location.hash.match(/s(\d)/);if(m)document.body.dataset.s=m[1];</script>
+<nav><div class="wrap"><a class="brand" href="#"><span class="dm"><b>ي</b></span>منصة مستر يوسف</a><a class="btn" href="#">ابدأ المذاكرة</a></div></nav>
+
+<!-- شاشة ١: اختيار المرحلة -->
+<div class="screen" id="s1">
+<section id="grades"><div class="wrap">
+<div class="sh"><h2>اختر المرحلة</h2><p>أول خطوة: اختر المرحلة الدراسية، وبعدها هتختار الصف.</p></div>
+<div class="stage-cards">
+  <a class="st-card"><h3>المرحلة الابتدائية</h3><span class="go">ادخل</span></a>
+  <a class="st-card"><h3>المرحلة الإعدادية</h3><span class="go">ادخل</span></a>
+  <a class="st-card"><h3>قسم الأزهر الشريف</h3><span class="go">ادخل</span></a>
+</div>
+</div></section>
+</div>
+
+<!-- شاشة ٢: اختيار الصف داخل المرحلة -->
+<div class="screen" id="s2">
+<section id="grades"><div class="wrap">
+<a class="st-back">➜ كل المراحل</a>
+<div class="sh"><h2>المرحلة الابتدائية</h2><p>اختر صفك</p></div>
+<div class="rows">
+<a class="row live"><span class="n">١</span><div><b>أولى ابتدائي</b></div><span class="chip">متاح الآن</span><span class="btn">ادخل</span></a>
+<div class="row soon"><span class="n">٢</span><div><b>تانية ابتدائي</b></div><span class="chip">قريباً</span></div>
+<div class="row soon"><span class="n">٣</span><div><b>تالتة ابتدائي</b></div><span class="chip">قريباً</span></div>
+<div class="row soon"><span class="n">٤</span><div><b>رابعة ابتدائي</b></div><span class="chip">قريباً</span></div>
+<div class="row soon"><span class="n">٥</span><div><b>خامسة ابتدائي</b></div><span class="chip">قريباً</span></div>
+<div class="row soon"><span class="n">٦</span><div><b>سادسة ابتدائي</b></div><span class="chip">قريباً</span></div>
+</div>
+</div></section>
+</div>
+</body></html>
