@@ -64,3 +64,4 @@
 .wa-fb{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .wa-fb-t{flex:1 1 100%;font-weight:800;font-size:13px;color:var(--ink)}
 .pg-wa.ghost{background:#fff;color:var(--ink)}
+.wa-sel{flex:1 1 100%;min-height:120px;border:1.5px solid var(--ink);border-radius:10px;padding:8px;font:inherit;font-size:12px;background:#fff;display:none;direction:rtl}
