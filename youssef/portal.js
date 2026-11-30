@@ -92,7 +92,7 @@ function boot(){
   user=u;$('loading').hidden=false;
   resolveRole(u).then(function(r){
    $('loading').hidden=true;
-   if(!r){showGate('الحساب ده ملوش صلاحية على البوابة. اطلب من إدارة المنصة إضافته.');auth.signOut();return;}
+   if(!r){showGate('مش قادرين نتأكد من صلاحية الحساب دلوقتي. اضغط تحديث الصفحة، ولو اتكررت اطلب من إدارة المنصة إضافة الحساب.');return;}
    role=r;$('gate').hidden=true;$('app').hidden=false;
    $('whoEmail').textContent=u.email||'';
    $('whoRole').textContent=r.owner?'مالك':'معلم';
