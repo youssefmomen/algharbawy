@@ -1,0 +1,22 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور البيان | منصة مستر يوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=1"></head>
+<body class="nb"><header class="nb-top"><div class="in"><a class="nb-brand" href="index.html"><b>ي</b>منصة مستر يوسف</a><span class="sp"></span><a class="nb-btn ghost" href="index.html">الرئيسية</a></div></header>
+<main class="nb-wrap"><div class="nb-hero"><div><h1>نور البيان</h1><p>من الحروف إلى أحكام الترتيل، درسًا درسًا</p></div><div><div class="nb-bar" aria-label="التقدم"><i id="bar"></i></div><div id="cnt" style="font-size:13px;color:var(--muted);margin-top:4px"></div></div></div>
+<div style="margin-bottom:20px"><a id="go" class="nb-btn" href="noor-reader.html?l=1">ابدأ من الأول</a></div>
+<div class="nb-units" id="units"></div></main>
+<script src="../assets/data/21-nour-albayan.js"></script>
+<script src="noor-units.js?v=1"></script>
+<script>
+var C=SITE_COURSES["nour-albayan"],L=C.lessons,done=NoorStore.get();
+var ar=function(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
+var el=document.getElementById("units"),first=0,dn=0;
+NOOR_UNITS.forEach(function(u,i){var idx=[];for(var k=u.from;k<=u.to;k++)idx.push(k);
+ var nd=idx.filter(function(k){return done[L[k-1].id]}).length;dn+=nd;
+ if(!first){var nx=idx.find(function(k){return!done[L[k-1].id]});if(nx)first=nx}
+ var d=document.createElement("div");d.className="nb-unit";
+ d.innerHTML='<button type="button" aria-expanded="false"><span class="no">'+ar(i+1)+'</span><span>'+u.t+'</span><span class="meta">'+ar(nd)+' / '+ar(idx.length)+'</span><span class="ch">▾</span></button><div class="nb-lessons">'+idx.map(function(k){var l=L[k-1];return '<a class="nb-l'+(done[l.id]?' done':'')+'" href="noor-reader.html?l='+k+'"><span class="dot">'+(done[l.id]?'✓':'')+'</span><span>'+l.title+'<small>'+ar(l.segments.length)+' شاشات</small></span></a>'}).join("")+'</div>';
+ d.firstChild.onclick=function(){var o=d.classList.toggle("open");this.setAttribute("aria-expanded",o)};
+ el.appendChild(d)});
+if(first){document.getElementById("go").href="noor-reader.html?l="+first;if(dn)document.getElementById("go").textContent="كمّل من حيث وقفت";var uu=el.children[NOOR_UNITS.findIndex(function(u){return first>=u.from&&first<=u.to})];if(uu)uu.classList.add("open")}else el.firstChild.classList.add("open");
+document.getElementById("bar").style.width=(dn/L.length*100)+"%";document.getElementById("cnt").textContent=ar(dn)+" من "+ar(L.length)+" درسًا";
+</script></body></html>
