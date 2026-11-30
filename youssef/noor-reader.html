@@ -1,0 +1,33 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور البيان | منصة مستر يوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=1"></head>
+<body class="nb"><header class="nr-head"><div class="in"><a class="nb-btn ghost" href="noor.html" aria-label="الدروس">‹ الدروس</a><h1 id="ttl"></h1><button type="button" class="nb-btn ghost" id="fm" aria-label="تصغير الخط">أ−</button><button type="button" class="nb-btn ghost" id="fp" aria-label="تكبير الخط">أ+</button></div><div class="nr-prog"><i id="pg"></i></div></header>
+<main class="nr-main" id="stage" aria-live="polite"></main>
+<footer class="nr-foot"><div class="in"><button type="button" class="nb-btn" id="nx">التالي ←</button><div class="mid"><span id="pos"></span><div class="nr-dots" id="dots"></div></div><button type="button" class="nb-btn ghost" id="pv">→ السابق</button></div></footer>
+<script src="../assets/data/21-nour-albayan.js"></script><script src="noor-units.js?v=1"></script>
+<script>
+var L=SITE_COURSES["nour-albayan"].lessons,q=new URLSearchParams(location.search),n=Math.min(Math.max(parseInt(q.get("l"))||1,1),L.length),les=L[n-1],S=les.segments,i=0,fs=+(localStorage.getItem("noor_fs")||56);
+var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
+var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
+$("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
+function isRule(s){return n>=76||s.examples.some(function(e){return e.length>38})}
+function render(){var st=$("stage");
+ if(i>=S.length){var nxt=n<L.length?'<a class="nb-btn" href="noor-reader.html?l='+(n+1)+'">الدرس التالي</a> ':'';NoorStore.mark(les.id);
+  st.innerHTML='<div class="nr-end"><img src="assets/img/mr-youssef-thumbsup.png" alt=""><h2>أحسنت، بارك الله فيك</h2><p style="color:var(--muted)">أنهيت: '+esc(les.title)+'</p><p>'+nxt+'<a class="nb-btn ghost" href="noor.html">كل الدروس</a></p></div>';
+  $("pos").textContent="تم";$("nx").disabled=true;$("pv").disabled=false;$("pg").style.width="100%";dots();return}
+ var s=S[i],h="";
+ if(s.body&&s.body.length)h+='<div class="nr-note">'+s.body.map(esc).join("<br>")+'</div>';
+ if(isRule(s)){h+='<div class="nr-rules">'+s.examples.map(function(e){return'<div class="nr-rule">'+esc(e)+'</div>'}).join("")+'</div>';
+  if(n>=76&&s.words.length)h+='<div class="nr-grid" id="grid">'+s.words.map(function(w){return'<button type="button" class="nr-card">'+esc(w)+'</button>'}).join("")+'</div>'}
+ else{var w=s.words,pair=n===1&&w.length%2===0;
+  h+='<div class="nr-grid" id="grid">'+(pair?w.map(function(x,k){return k%2?'':'<button type="button" class="nr-card"><span class="L">'+esc(x)+'</span><small>'+esc(w[k+1])+'</small></button>'}).join(""):w.map(function(x){return'<button type="button" class="nr-card">'+esc(x)+'</button>'}).join(""))+'</div>'}
+ st.innerHTML=h;st.style.setProperty("--fs",fs+"px");
+ var g=$("grid");if(g)g.onclick=function(e){var c=e.target.closest(".nr-card");if(!c)return;var was=c.classList.contains("sel");[].forEach.call(g.children,function(x){x.classList.remove("sel")});if(!was)c.classList.add("sel");g.classList.toggle("nr-dim",!was)};
+ $("pos").textContent="شاشة "+ar(i+1)+" من "+ar(S.length);$("nx").disabled=false;$("pv").disabled=(i===0&&n===1);$("pg").style.width=(i/S.length*100)+"%";dots();window.scrollTo(0,0)}
+function dots(){var d=$("dots");d.innerHTML=S.length>12?"":S.map(function(_,k){return'<i class="'+(k===i?"on":"")+'"></i>'}).join("")}
+function next(){if(i<S.length){i++;render()}}
+function prev(){if(i>0){i--;render()}else if(n>1)location.href="noor-reader.html?l="+(n-1)}
+$("nx").onclick=next;$("pv").onclick=prev;
+$("fp").onclick=function(){fs=Math.min(fs+8,96);localStorage.setItem("noor_fs",fs);render()};$("fm").onclick=function(){fs=Math.max(fs-8,32);localStorage.setItem("noor_fs",fs);render()};
+document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")next();if(e.key==="ArrowRight")prev()});
+render();
+</script></body></html>
