@@ -1,7 +1,7 @@
 <!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور البيان | منصة مستر يوسف</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=2"></head>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="noor.css?v=3"></head>
 <body class="nb"><header class="nr-head"><div class="in"><a class="nb-btn ghost" href="noor.html" aria-label="الدروس">‹ الدروس</a><h1 id="ttl"></h1><button type="button" class="nb-btn ghost" id="fm" aria-label="تصغير الخط">أ−</button><button type="button" class="nb-btn ghost" id="fp" aria-label="تكبير الخط">أ+</button></div><div class="nr-prog"><i id="pg"></i></div></header>
-<div class="nr-audio" id="aud" hidden><span class="lbl">سماع الدرس</span><audio controls preload="none" id="ap"></audio></div>
+<div class="nr-audio" id="aud" hidden><span class="lbl">سماع الدرس</span><audio controls preload="metadata" id="ap" playsinline webkit-playsinline></audio><a class="dl" id="adl" href="#" download>تحميل</a></div>
 <main class="nr-main" id="stage" aria-live="polite"></main>
 <footer class="nr-foot"><div class="in"><button type="button" class="nb-btn" id="nx">التالي ←</button><div class="mid"><span id="pos"></span><div class="nr-dots" id="dots"></div></div><button type="button" class="nb-btn ghost" id="pv">→ السابق</button></div></footer>
 <script src="../assets/data/21-nour-albayan.js"></script><script src="noor-units.js?v=1"></script>
@@ -11,7 +11,7 @@ var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤�
 var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
 $("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
 var AUD={"nour-albayan-1":"../assets/audio/nour/lesson-01.mp3"};
-if(AUD[les.id]){$("aud").hidden=false;$("ap").src=AUD[les.id];}
+if(AUD[les.id]){$("aud").hidden=false;$("ap").src=AUD[les.id];$("ap").load();$("adl").href=AUD[les.id];}
 function isRule(s){return n>=76||s.examples.some(function(e){return e.length>38})}
 function render(){var st=$("stage");
  if(i>=S.length){var nxt=n<L.length?'<a class="nb-btn" href="noor-reader.html?l='+(n+1)+'">الدرس التالي</a> ':'';NoorStore.mark(les.id);
