@@ -37,9 +37,15 @@ function legacyCopy(t){
  document.body.removeChild(ta);
 }
 function copyWaText(t){
- var m=$('waMsg'),done=function(){if(m){m.textContent='✓ اتنسخ نص التقرير، الصقه في واتساب.';m.className='adm-msg ok';}};
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t);done();});}
- else{legacyCopy(t);done();}
+ var m=$('waMsg'),ta=$('waSel');
+ var done=function(){if(m){m.textContent='✓ اتنسخ نص التقرير، الصقه في واتساب.';m.className='adm-msg ok';}};
+ if(ta){ta.value=t;ta.style.display='block';try{ta.focus();ta.select();}catch(e){}}
+ if(m){m.textContent='النص ظاهر تحت ومحدد. لو النسخ التلقائي مشتغلش، اضغط «نسخ» من قائمة المتصفح.';m.className='adm-msg';}
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   Promise.race([navigator.clipboard.writeText(t),new Promise(function(_,rej){setTimeout(rej,900);})]).then(done,function(){try{legacyCopy(t);done();}catch(e){}});
+  }else{legacyCopy(t);done();}
+ }catch(e){try{legacyCopy(t);done();}catch(e2){}}
 }
 function waPanel(p,t){
  var old=$('waFallback');if(old)old.remove();
@@ -47,6 +53,7 @@ function waPanel(p,t){
  d.innerHTML='<div class="wa-fb-t">لو واتساب مفتحش لوحده، جرّب واحدة من دول:</div>'+
   '<a class="pg-wa" href="'+waUrl(p,t)+'" target="_blank" rel="noopener">افتح واتساب</a>'+
   '<button type="button" class="pg-wa ghost" id="waCopy">انسخ نص التقرير</button>'+
+  '<textarea id="waSel" class="wa-sel" readonly></textarea>'+
   '<div class="adm-msg" id="waMsg"></div>';
  document.body.appendChild(d);
  $('waCopy').onclick=function(){copyWaText(t);};
