@@ -236,3 +236,28 @@ html[data-theme="dark"] .themebtn .ic-moon{display:none}
 #how .feat{grid-template-columns:repeat(3,1fr)}
 @media(max-width:760px){#how .feat{grid-template-columns:1fr}}
 #how[hidden]{display:none!important}
+
+/* sub pages: distinct place, own blue header band, cooler background */
+body.sub{background:#f2f7fd}
+.subhead{background:var(--primary);color:#fff;border-bottom:6px solid var(--accent);position:relative;overflow:hidden}
+.subhead::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.6px);background-size:26px 26px;opacity:.4}
+.subhead .wrap{position:relative;display:grid;grid-template-columns:1.4fr .6fr;gap:16px;align-items:center;padding-top:30px;padding-bottom:24px}
+.subhead .crumbs{color:var(--accent);font-weight:800;font-size:14.5px;margin-bottom:6px}
+.subhead h1{font-weight:900;font-size:38px;line-height:1.35;color:#fff;margin:0}
+.subhead h1 em{font-style:normal;color:var(--accent);font-size:.62em}
+.subhead .subsub{opacity:.88;font-weight:600;margin-top:8px;line-height:1.8;max-width:520px}
+.subhead .char{position:relative;text-align:center}
+.subhead .char img{height:160px;display:block;margin:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.22))}
+.subhead .bubble{background:#fff;color:var(--ink)}
+.subhead.mini .wrap{grid-template-columns:1fr;padding-top:20px;padding-bottom:16px}
+.subhead .sht{font-weight:900;font-size:24px;color:#fff}
+@media (max-width:700px){
+ .subhead .wrap{grid-template-columns:1fr;gap:6px;padding-top:18px;padding-bottom:16px}
+ .subhead h1{font-size:25px}
+ .subhead .subsub{font-size:13.5px;margin-top:6px}
+ .subhead .char{display:flex;align-items:flex-end;gap:10px;text-align:right;margin-top:4px}
+ .subhead .char img{height:86px;margin:0;display:block}
+ .subhead .char .bubble{font-size:12px;max-width:210px;position:static;transform:none}
+ .subhead.mini .wrap{padding-top:16px;padding-bottom:14px}
+ .subhead .sht{font-size:20px}
+}
