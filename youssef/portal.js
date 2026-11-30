@@ -26,7 +26,44 @@ function normPhone(v){
  if(d.length===11&&d.charAt(0)==='0')d='20'+d.slice(1);
  return d;
 }
-function waUrl(phone,text){return 'https://wa.me/'+(phone||'')+'?text='+encodeURIComponent(text||'');}
+function waText(t){return encodeURIComponent(t||'');}
+function waUrl(phone,text){return 'https://wa.me/'+(phone||'')+'?text='+waText(text);}
+function waAppUrl(phone,text){return 'whatsapp://send?phone='+phone+'&text='+waText(text);}
+var WA_MOBILE=/Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent||'');
+function legacyCopy(t){
+ var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');
+ ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);
+ ta.select();try{document.execCommand('copy');}catch(e){}
+ document.body.removeChild(ta);
+}
+function copyWaText(t){
+ var m=$('waMsg'),done=function(){if(m){m.textContent='✓ اتنسخ نص التقرير، الصقه في واتساب.';m.className='adm-msg ok';}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){legacyCopy(t);done();});}
+ else{legacyCopy(t);done();}
+}
+function waPanel(p,t){
+ var old=$('waFallback');if(old)old.remove();
+ var d=document.createElement('div');d.id='waFallback';d.className='wa-fb';
+ d.innerHTML='<div class="wa-fb-t">لو واتساب مفتحش لوحده، جرّب واحدة من دول:</div>'+
+  '<a class="pg-wa" href="'+waUrl(p,t)+'" target="_blank" rel="noopener">افتح واتساب</a>'+
+  '<button type="button" class="pg-wa ghost" id="waCopy">انسخ نص التقرير</button>'+
+  '<div class="adm-msg" id="waMsg"></div>';
+ document.body.appendChild(d);
+ $('waCopy').onclick=function(){copyWaText(t);};
+}
+function waSend(phone,text){
+ var p=normPhone(phone);
+ if(!p){alert('الأسرة ملهاش رقم واتساب. ضيفه من «الأسر والطلاب».');return;}
+ if(!WA_MOBILE){window.open(waUrl(p,text),'_blank','noopener');return;}
+ var opened=false;
+ var onHide=function(){if(document.hidden)opened=true;};
+ document.addEventListener('visibilitychange',onHide);
+ setTimeout(function(){
+  document.removeEventListener('visibilitychange',onHide);
+  if(!opened&&!document.hidden)waPanel(p,text);
+ },2000);
+ try{location.href=waAppUrl(p,text);}catch(e){waPanel(p,text);}
+}
 
 /* ---------- نص التقرير ---------- */
 function reportText(r){
@@ -405,21 +442,18 @@ function doSave(send){
  if(!$('rStu')||!$('rStu').value){alert('اختار الطالب.');return;}
  var r=readRepForm();
  if(!r.study&&!r.homework&&!r.notes&&!r.level){$('rMsg').textContent='اكتب حاجة في التقرير الأول.';return;}
- var w=null;if(send){try{w=window.open('about:blank','_blank');}catch(e){}}
  $('rMsg').textContent='بنحفظ…';$('rMsg').className='adm-msg ok';
  var doc={};for(var k in r)doc[k]=r[k];
  saveRep(doc).then(function(){
   $('rMsg').textContent='✓ اتحفظ التقرير.';$('rMsg').className='adm-msg ok';
-  var url=waUrl(r.phone,reportText(r));
-  if(w){try{w.location.href=url;}catch(e){}}
-  else if(send){window.open(url,'_blank','noopener');}
   $('rPreview').textContent=reportText(r)+(r.phone?'':'\n\n⚠ الأسرة ملهاش رقم واتساب. ضيفه من «الأسر والطلاب».');
-  if(r.phone){$('rPreview').insertAdjacentHTML('afterend','');}
   var box=document.createElement('div');box.className='pg-printbar';
-  box.innerHTML='<a class="pg-wa" href="'+url+'" target="_blank" rel="noopener">إرسال على واتساب</a>';
+  box.innerHTML='<button type="button" class="pg-wa" id="rSendWa">إرسال على واتساب</button>';
   $('rPreview').insertAdjacentElement('afterend',box);
+  $('rSendWa').onclick=function(){waSend(r.phone,reportText(r));};
+  if(send)waSend(r.phone,reportText(r));
   renderReports();renderToday();
- }).catch(function(e){if(w){try{w.close();}catch(x){}}$('rMsg').textContent=errMsg(e);$('rMsg').className='adm-msg';});
+ }).catch(function(e){$('rMsg').textContent=errMsg(e);$('rMsg').className='adm-msg';});
 }
 function saveRep(doc){
  if(DEMO){doc.id='r'+Date.now();REP.unshift(doc);sortAll();return Promise.resolve(doc);}
@@ -435,11 +469,17 @@ function renderReports(){
   return '<div class="pg-item"><div class="t"><b>'+esc(r.studentName||'')+'<span class="pg-chip '+(r.attendance==='present'?'g':(r.attendance==='absent'?'r':'y'))+'">'+esc(ATT[r.attendance]||'حاضر')+'</span>'+(r.level?'<span class="pg-chip y">'+esc(r.level)+'</span>':'')+'</b>'+
    '<small>'+wd(r.date)+' '+fmtDate(r.date)+(r.familyName?' — '+esc(r.familyName):'')+'</small>'+
    (r.study?'<small>'+esc(String(r.study).slice(0,90))+'</small>':'')+'</div>'+
-   '<div class="acts"><a class="pg-wa" href="'+waUrl(normPhone(r.phone),reportText(r))+'" target="_blank" rel="noopener">واتساب</a>'+
+   '<div class="acts"><button type="button" class="pg-wa" data-wa="'+esc(r.id)+'">واتساب</button>'+
    '<button type="button" class="adm-ib warn" data-delrep="'+esc(r.id)+'">✕</button></div></div>';
  }).join(''):'<div class="adm-empty">مفيش تقارير لسه.</div>';
 }
 $('repQ').addEventListener('input',renderReports);
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-wa]');if(!b)return;
+ var id=b.getAttribute('data-wa');
+ var r=REP.filter(function(x){return x.id===id;})[0];
+ if(r)waSend(r.phone,reportText(r));
+});
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-delrep]');if(!b)return;
  if(!confirm('حذف التقرير؟'))return;var id=b.getAttribute('data-delrep');
@@ -478,7 +518,7 @@ $('mGo').onclick=function(){
  };
  $('mWa').onclick=function(){
   var sum=$('mSum').value.trim();
-  window.open(waUrl(normPhone(f.phone),monthText(s,m,rows,sum)),'_blank','noopener');
+  waSend(f.phone,monthText(s,m,rows,sum));
  };
 };
 
