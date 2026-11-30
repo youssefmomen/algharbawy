@@ -9,6 +9,18 @@ var L=SITE_COURSES["nour-albayan"].lessons,q=new URLSearchParams(location.search
 var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
 var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
 $("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
+var CLIPS=null,AP=null;
+fetch("../assets/audio/nour/clips.json").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
+function playClip(word,glyph){try{
+ if(!CLIPS)return;
+ var src=null;
+ if(les.id==="nour-albayan-1"&&glyph)src=CLIPS.letters[glyph];
+ else if(CLIPS.words[les.id])src=CLIPS.words[les.id][word];
+ if(!src)return;
+ if(!AP){AP=new Audio();AP.preload="auto"}
+ AP.pause();AP.src="../assets/audio/nour/"+src;AP.currentTime=0;
+ var p=AP.play();if(p&&p.catch)p.catch(function(){});
+}catch(e){}}
 function isRule(s){return n>=76||s.examples.some(function(e){return e.length>38})}
 function render(){var st=$("stage");
  if(i>=S.length){var nxt=n<L.length?'<a class="nb-btn" href="noor-reader.html?l='+(n+1)+'">الدرس التالي</a> ':'';NoorStore.mark(les.id);
@@ -21,7 +33,7 @@ function render(){var st=$("stage");
  else{var w=s.words,pair=n===1&&w.length%2===0;
   h+='<div class="nr-grid" id="grid">'+(pair?w.map(function(x,k){return k%2?'':'<button type="button" class="nr-card"><span class="L">'+esc(x)+'</span><small>'+esc(w[k+1])+'</small></button>'}).join(""):w.map(function(x){return'<button type="button" class="nr-card">'+esc(x)+'</button>'}).join(""))+'</div>'}
  st.innerHTML=h;st.style.setProperty("--fs",fs+"px");
- var g=$("grid");if(g)g.onclick=function(e){var c=e.target.closest(".nr-card");if(!c)return;var was=c.classList.contains("sel");[].forEach.call(g.children,function(x){x.classList.remove("sel")});if(!was)c.classList.add("sel");g.classList.toggle("nr-dim",!was)};
+ var g=$("grid");if(g)g.onclick=function(e){var c=e.target.closest(".nr-card");if(!c)return;var gl=c.querySelector(".L");playClip((c.querySelector("span.L")?gl.textContent:c.textContent).trim(),gl?gl.textContent.trim():null);var was=c.classList.contains("sel");[].forEach.call(g.children,function(x){x.classList.remove("sel")});if(!was)c.classList.add("sel");g.classList.toggle("nr-dim",!was)};
  $("pos").textContent="شاشة "+ar(i+1)+" من "+ar(S.length);$("nx").disabled=false;$("pv").disabled=(i===0&&n===1);$("pg").style.width=(i/S.length*100)+"%";dots();window.scrollTo(0,0)}
 function dots(){var d=$("dots");d.innerHTML=S.length>12?"":S.map(function(_,k){return'<i class="'+(k===i?"on":"")+'"></i>'}).join("")}
 function next(){if(i<S.length){i++;render()}}
