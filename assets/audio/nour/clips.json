@@ -46,7 +46,8 @@
    "46": "book/h01-lT-tYL_1ZZg-09.mp3",
    "47": "book/h01-lT-tYL_1ZZg-10.mp3",
    "49": "book/h08-0a_iEfRwXIc-17.mp3",
-   "4": "hawary/02-005.mp3"
+   "4": "hawary/02-005.mp3",
+   "8": "hawary/02-009.mp3"
   },
   "nour-albayan-3": {
    "48": "book/h01-lT-tYL_1ZZg-10.mp3",
@@ -1164,7 +1165,8 @@
    "24": "hawary/59-025.mp3",
    "27": "hawary/59-028.mp3",
    "30": "hawary/59-031.mp3",
-   "34": "hawary/59-035.mp3"
+   "34": "hawary/59-035.mp3",
+   "26": "hawary/59-027.mp3"
   },
   "nour-albayan-60": {
    "3": "book/91CkFocHjj8-11.mp3",
@@ -1243,7 +1245,18 @@
    "30": "book/h10-wQSz4wE5-mM-37.mp3",
    "31": "book/H96j28YcIv4-16.mp3",
    "32": "book/H96j28YcIv4-05.mp3",
-   "24": "hawary/63-025.mp3"
+   "24": "hawary/63-025.mp3",
+   "1": "hawary/63-002.mp3",
+   "3": "hawary/63-004.mp3",
+   "7": "hawary/63-008.mp3",
+   "8": "hawary/63-009.mp3",
+   "10": "hawary/63-011.mp3",
+   "13": "hawary/63-014.mp3",
+   "14": "hawary/63-015.mp3",
+   "15": "hawary/63-016.mp3",
+   "18": "hawary/63-019.mp3",
+   "19": "hawary/63-020.mp3",
+   "35": "hawary/63-036.mp3"
   },
   "nour-albayan-64": {
    "13": "book/atC_0Q_eGzY-06.mp3",
@@ -1373,7 +1386,29 @@
    "20": "book/7Werlh217HA-03.mp3",
    "23": "book/HHT33K1W_jo-16.mp3",
    "29": "book/NQqSKHN0_Kc-01.mp3",
-   "1": "hawary/70-002.mp3"
+   "1": "hawary/70-002.mp3",
+   "2": "hawary/70-003.mp3",
+   "3": "hawary/70-004.mp3",
+   "4": "hawary/70-005.mp3",
+   "5": "hawary/70-006.mp3",
+   "6": "hawary/70-007.mp3",
+   "7": "hawary/70-008.mp3",
+   "8": "hawary/70-009.mp3",
+   "10": "hawary/70-011.mp3",
+   "11": "hawary/70-012.mp3",
+   "14": "hawary/70-015.mp3",
+   "15": "hawary/70-016.mp3",
+   "16": "hawary/70-017.mp3",
+   "17": "hawary/70-018.mp3",
+   "18": "hawary/70-019.mp3",
+   "19": "hawary/70-020.mp3",
+   "21": "hawary/70-022.mp3",
+   "22": "hawary/70-023.mp3",
+   "24": "hawary/70-025.mp3",
+   "26": "hawary/70-027.mp3",
+   "27": "hawary/70-028.mp3",
+   "28": "hawary/70-029.mp3",
+   "31": "hawary/70-032.mp3"
   },
   "nour-albayan-71": {
    "3": "book/NQqSKHN0_Kc-05.mp3",
@@ -1452,7 +1487,8 @@
    "35": "hawary/75-036.mp3",
    "23": "hawary/75-024.mp3",
    "58": "hawary/75-059.mp3",
-   "59": "hawary/75-060.mp3"
+   "59": "hawary/75-060.mp3",
+   "43": "hawary/75-044.mp3"
   },
   "nour-albayan-76": {
    "0": "book/2RR82xqcib0-14.mp3",
