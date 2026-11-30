@@ -50,7 +50,8 @@
   "nour-albayan-3": {
    "48": "book/h01-lT-tYL_1ZZg-10.mp3",
    "49": "book/h01-lT-tYL_1ZZg-09.mp3",
-   "52": "book/h08-0a_iEfRwXIc-17.mp3"
+   "52": "book/h08-0a_iEfRwXIc-17.mp3",
+   "32": "hawary/03-033.mp3"
   },
   "nour-albayan-4": {
    "5": "book/h13-rTyaSU1x_5w-22.mp3",
@@ -297,7 +298,8 @@
    "8": "hawary/11-009.mp3",
    "18": "hawary/11-019.mp3",
    "26": "hawary/11-027.mp3",
-   "34": "hawary/11-035.mp3"
+   "34": "hawary/11-035.mp3",
+   "20": "hawary/11-021.mp3"
   },
   "nour-albayan-12": {
    "1": "book/h08-0a_iEfRwXIc-17.mp3",
@@ -313,7 +315,16 @@
    "24": "book/h08-0a_iEfRwXIc-29.mp3",
    "25": "book/h08-0a_iEfRwXIc-30.mp3",
    "26": "book/h08-0a_iEfRwXIc-31.mp3",
-   "27": "book/h08-0a_iEfRwXIc-32.mp3"
+   "27": "book/h08-0a_iEfRwXIc-32.mp3",
+   "0": "hawary/13-001.mp3",
+   "1": "hawary/13-002.mp3",
+   "7": "hawary/13-008.mp3",
+   "14": "hawary/13-015.mp3",
+   "17": "hawary/13-018.mp3",
+   "18": "hawary/13-019.mp3",
+   "23": "hawary/13-024.mp3",
+   "30": "hawary/13-031.mp3",
+   "31": "hawary/13-032.mp3"
   },
   "nour-albayan-14": {
    "9": "book/V0gxPwiMjgQ-13.mp3",
@@ -330,7 +341,16 @@
    "2": "book/h15-5hdqe06mJMM-01.mp3",
    "7": "book/KTshDPQGuug-19.mp3",
    "13": "book/HHT33K1W_jo-17.mp3",
-   "5": "hawary/15-006.mp3"
+   "5": "hawary/15-006.mp3",
+   "1": "hawary/15-002.mp3",
+   "17": "hawary/15-018.mp3",
+   "21": "hawary/15-022.mp3",
+   "23": "hawary/15-024.mp3",
+   "24": "hawary/15-025.mp3",
+   "25": "hawary/15-026.mp3",
+   "27": "hawary/15-028.mp3",
+   "28": "hawary/15-029.mp3",
+   "29": "hawary/15-030.mp3"
   },
   "nour-albayan-16": {
    "1": "book/h16-vNgmdvWpjvI-04.mp3",
@@ -341,7 +361,10 @@
    "0": "hawary/16-001.mp3",
    "28": "hawary/16-029.mp3",
    "30": "hawary/16-031.mp3",
-   "43": "hawary/16-044.mp3"
+   "43": "hawary/16-044.mp3",
+   "8": "hawary/16-009.mp3",
+   "26": "hawary/16-027.mp3",
+   "39": "hawary/16-040.mp3"
   },
   "nour-albayan-17": {
    "1": "book/h08-0a_iEfRwXIc-17.mp3",
@@ -387,13 +410,22 @@
    "13": "hawary/18-014.mp3",
    "15": "hawary/18-016.mp3",
    "16": "hawary/18-017.mp3",
-   "18": "hawary/18-019.mp3"
+   "18": "hawary/18-019.mp3",
+   "28": "hawary/18-029.mp3"
   },
   "nour-albayan-19": {
    "19": "book/h08-0a_iEfRwXIc-31.mp3",
    "9": "hawary/19-010.mp3",
    "11": "hawary/19-012.mp3",
-   "30": "hawary/19-031.mp3"
+   "30": "hawary/19-031.mp3",
+   "0": "hawary/19-001.mp3",
+   "1": "hawary/19-002.mp3",
+   "12": "hawary/19-013.mp3",
+   "13": "hawary/19-014.mp3",
+   "22": "hawary/19-023.mp3",
+   "24": "hawary/19-025.mp3",
+   "27": "hawary/19-028.mp3",
+   "28": "hawary/19-029.mp3"
   },
   "nour-albayan-20": {
    "30": "book/h15-5hdqe06mJMM-14.mp3",
@@ -424,7 +456,14 @@
    "37": "book/h15-5hdqe06mJMM-08.mp3",
    "30": "hawary/21-031.mp3",
    "18": "hawary/21-019.mp3",
-   "46": "hawary/21-047.mp3"
+   "46": "hawary/21-047.mp3",
+   "0": "hawary/21-001.mp3",
+   "8": "hawary/21-009.mp3",
+   "22": "hawary/21-023.mp3",
+   "38": "hawary/21-039.mp3",
+   "42": "hawary/21-043.mp3",
+   "45": "hawary/21-046.mp3",
+   "47": "hawary/21-048.mp3"
   },
   "nour-albayan-22": {
    "13": "book/KTshDPQGuug-02.mp3",
@@ -432,7 +471,9 @@
    "32": "book/h15-5hdqe06mJMM-06.mp3",
    "34": "hawary/22-035.mp3",
    "0": "hawary/22-001.mp3",
-   "2": "hawary/22-003.mp3"
+   "2": "hawary/22-003.mp3",
+   "7": "hawary/22-008.mp3",
+   "37": "hawary/22-038.mp3"
   },
   "nour-albayan-23": {
    "2": "book/h08-0a_iEfRwXIc-17.mp3",
@@ -457,7 +498,8 @@
    "41": "hawary/23-042.mp3",
    "49": "hawary/23-050.mp3",
    "53": "hawary/23-054.mp3",
-   "65": "hawary/23-066.mp3"
+   "65": "hawary/23-066.mp3",
+   "56": "hawary/23-057.mp3"
   },
   "nour-albayan-24": {
    "2": "book/WRC4LXYfFG0-12.mp3",
@@ -506,7 +548,8 @@
    "31": "book/2TDKlB5OdG0-03.mp3",
    "32": "book/2TDKlB5OdG0-04.mp3",
    "44": "book/Tpb79bJ9Jtg-03.mp3",
-   "47": "book/SIzY9LO7O88-18.mp3"
+   "47": "book/SIzY9LO7O88-18.mp3",
+   "35": "hawary/26-036.mp3"
   },
   "nour-albayan-27": {
    "2": "book/h08-0a_iEfRwXIc-17.mp3",
@@ -523,7 +566,10 @@
    "39": "book/91CkFocHjj8-11.mp3",
    "40": "book/h06-DByJNWqq0uc-32.mp3",
    "42": "book/luC2DiH97FI-03.mp3",
-   "66": "book/h08-0a_iEfRwXIc-29.mp3"
+   "66": "book/h08-0a_iEfRwXIc-29.mp3",
+   "45": "hawary/27-046.mp3",
+   "70": "hawary/27-071.mp3",
+   "72": "hawary/27-073.mp3"
   },
   "nour-albayan-28": {
    "30": "book/2RR82xqcib0-19.mp3"
@@ -540,7 +586,8 @@
    "22": "book/uHB68n1i28o-06.mp3",
    "25": "book/Tpb79bJ9Jtg-15.mp3",
    "29": "book/7UntAGVlfVg-16.mp3",
-   "8": "hawary/30-009.mp3"
+   "8": "hawary/30-009.mp3",
+   "0": "hawary/30-001.mp3"
   },
   "nour-albayan-31": {
    "1": "book/yGY5qyCCOdQ-06.mp3",
@@ -578,7 +625,8 @@
    "79": "book/V0gxPwiMjgQ-16.mp3",
    "80": "book/h06-DByJNWqq0uc-17.mp3",
    "83": "book/h10-wQSz4wE5-mM-29.mp3",
-   "69": "hawary/31-070.mp3"
+   "69": "hawary/31-070.mp3",
+   "65": "hawary/31-066.mp3"
   },
   "nour-albayan-32": {
    "3": "book/7UntAGVlfVg-15.mp3",
@@ -725,7 +773,8 @@
    "36": "book/SIzY9LO7O88-18.mp3",
    "47": "book/2Z1QxfNrgZQ-07.mp3",
    "56": "book/2RR82xqcib0-13.mp3",
-   "33": "hawary/44-034.mp3"
+   "33": "hawary/44-034.mp3",
+   "65": "hawary/44-066.mp3"
   },
   "nour-albayan-45": {
    "8": "book/91CkFocHjj8-11.mp3",
@@ -776,7 +825,8 @@
    "39": "book/Tpb79bJ9Jtg-03.mp3",
    "42": "book/4jdfxREJcX0-01.mp3",
    "43": "book/4jdfxREJcX0-02.mp3",
-   "44": "book/4jdfxREJcX0-03.mp3"
+   "44": "book/4jdfxREJcX0-03.mp3",
+   "31": "hawary/50-032.mp3"
   },
   "nour-albayan-51": {
    "9": "book/91CkFocHjj8-11.mp3",
@@ -785,7 +835,8 @@
    "31": "book/SIzY9LO7O88-18.mp3",
    "35": "book/SIzY9LO7O88-18.mp3",
    "37": "book/KTshDPQGuug-19.mp3",
-   "48": "book/6N8fzkEceW8-01.mp3"
+   "48": "book/6N8fzkEceW8-01.mp3",
+   "23": "hawary/51-024.mp3"
   },
   "nour-albayan-52": {
    "0": "book/-iL4jUSbDY0-16.mp3",
@@ -875,13 +926,16 @@
    "69": "book/V0gxPwiMjgQ-13.mp3",
    "70": "book/yGY5qyCCOdQ-06.mp3",
    "26": "hawary/58-027.mp3",
-   "53": "hawary/58-054.mp3"
+   "53": "hawary/58-054.mp3",
+   "23": "hawary/58-024.mp3",
+   "43": "hawary/58-044.mp3"
   },
   "nour-albayan-59": {
    "19": "book/91CkFocHjj8-11.mp3",
    "21": "book/7UntAGVlfVg-04.mp3",
    "33": "book/hWxnRenuJDA-02.mp3",
-   "44": "book/91CkFocHjj8-11.mp3"
+   "44": "book/91CkFocHjj8-11.mp3",
+   "23": "hawary/59-024.mp3"
   },
   "nour-albayan-60": {
    "3": "book/91CkFocHjj8-11.mp3",
@@ -904,7 +958,8 @@
    "21": "book/atC_0Q_eGzY-05.mp3",
    "55": "book/h02-zQeYb3nTByo-05.mp3",
    "35": "hawary/61-036.mp3",
-   "36": "hawary/61-037.mp3"
+   "36": "hawary/61-037.mp3",
+   "57": "hawary/61-058.mp3"
   },
   "nour-albayan-62": {
    "2": "book/atC_0Q_eGzY-06.mp3",
@@ -946,7 +1001,9 @@
    "5": "book/MkyE_7EY6IU-16.mp3",
    "6": "book/MkyE_7EY6IU-14.mp3",
    "10": "book/h06-DByJNWqq0uc-17.mp3",
-   "14": "book/luC2DiH97FI-01.mp3"
+   "14": "book/luC2DiH97FI-01.mp3",
+   "28": "hawary/65-029.mp3",
+   "29": "hawary/65-030.mp3"
   },
   "nour-albayan-66": {
    "0": "book/L1Ot2FxbjoY-02.mp3",
@@ -1035,7 +1092,8 @@
    "39": "hawary/73-040.mp3",
    "10": "hawary/73-011.mp3",
    "70": "hawary/73-071.mp3",
-   "74": "hawary/73-075.mp3"
+   "74": "hawary/73-075.mp3",
+   "43": "hawary/73-044.mp3"
   },
   "nour-albayan-74": {
    "0": "book/YNTTVo-IUqY-05.mp3",
@@ -1051,7 +1109,8 @@
    "54": "book/Tpb79bJ9Jtg-03.mp3",
    "56": "book/91CkFocHjj8-11.mp3",
    "17": "hawary/75-018.mp3",
-   "32": "hawary/75-033.mp3"
+   "32": "hawary/75-033.mp3",
+   "7": "hawary/75-008.mp3"
   },
   "nour-albayan-76": {
    "0": "book/2RR82xqcib0-14.mp3",
@@ -1061,7 +1120,8 @@
   },
   "nour-albayan-77": {
    "4": "book/2Z1QxfNrgZQ-07.mp3",
-   "9": "book/H96j28YcIv4-07.mp3"
+   "9": "book/H96j28YcIv4-07.mp3",
+   "25": "hawary/77-026.mp3"
   },
   "nour-albayan-78": {
    "3": "book/3g6f5dm5l14-13.mp3",
@@ -1104,7 +1164,9 @@
    "50": "book/h01-lT-tYL_1ZZg-22.mp3",
    "56": "book/rrNI7cUFEME-05.mp3",
    "65": "hawary/81-066.mp3",
-   "79": "hawary/81-080.mp3"
+   "79": "hawary/81-080.mp3",
+   "0": "hawary/81-001.mp3",
+   "59": "hawary/81-060.mp3"
   },
   "nour-albayan-82": {
    "2": "book/HHT33K1W_jo-17.mp3",
@@ -1132,7 +1194,8 @@
    "95": "book/Tpb79bJ9Jtg-03.mp3",
    "97": "book/2TDKlB5OdG0-07.mp3",
    "105": "book/2TDKlB5OdG0-07.mp3",
-   "112": "book/4jdfxREJcX0-02.mp3"
+   "112": "book/4jdfxREJcX0-02.mp3",
+   "58": "hawary/83-059.mp3"
   },
   "nour-albayan-84": {
    "10": "book/3g6f5dm5l14-30.mp3",
@@ -1226,7 +1289,8 @@
    "56": "book/91CkFocHjj8-11.mp3",
    "64": "book/SIzY9LO7O88-18.mp3",
    "5": "hawary/90-006.mp3",
-   "43": "hawary/90-044.mp3"
+   "43": "hawary/90-044.mp3",
+   "21": "hawary/90-022.mp3"
   },
   "nour-albayan-91": {
    "8": "book/AkJXG1-3RjU-08.mp3",
@@ -1291,7 +1355,9 @@
    "5": "hawary/94-006.mp3",
    "84": "hawary/94-085.mp3",
    "130": "hawary/94-131.mp3",
-   "148": "hawary/94-149.mp3"
+   "148": "hawary/94-149.mp3",
+   "59": "hawary/94-060.mp3",
+   "66": "hawary/94-067.mp3"
   }
  }
 }
