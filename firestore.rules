@@ -157,6 +157,14 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // ===== بوابة الأسر والتقارير (منصة مستر يوسف) =====
+    // بيانات الأسر والطلاب والتقارير والمواعيد: قراءة وكتابة للمالك والمساعدين فقط، ولا شيء للزوار.
+    function portalStaff() { return isAdmin() || isStaff(); }
+    match /families/{id} { allow read, write: if portalStaff(); }
+    match /students/{id} { allow read, write: if portalStaff(); }
+    match /reports/{id} { allow read, write: if portalStaff(); }
+    match /calendar/{id} { allow read, write: if portalStaff(); }
+
     // مفاتيح نصوص الموقع المحمية: لا يكتبها إلا المالك أو مساعد عنده صلاحية texts
     function protectedKeys() { return ['texts', 'replace', 'imgs', 'customCss']; }
     function canTexts() { return isAdmin() || (signedIn() && staffPerms().texts == true); }

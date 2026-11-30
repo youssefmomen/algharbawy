@@ -1,0 +1,123 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=color-scheme content='only light'><meta name=supported-color-schemes content='light'><meta name=darkreader-lock><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261130b"><link rel="stylesheet" href="admin.css?v=2"><link rel="stylesheet" href="portal.css?v=1"><title>بوابة الأسر والتقارير | منصة مستر يوسف</title></head><body class="adm">
+<nav><div class="wrap"><a class="brand" href="index.html"><span class="dm"><b>ي</b></span>منصة مستر يوسف</a><ul><li><a href="index.html">الموقع</a></li><li><a href="admin.html">لوحة المحتوى</a></li></ul><a class="btn" href="index.html">الرئيسية</a></div></nav>
+<div class="adm-wrap">
+
+  <div id="loading" class="adm-note">جارٍ التحميل…</div>
+
+  <!-- بوابة الدخول -->
+  <div id="gate" hidden>
+    <div class="adm-head"><h1>بوابة الأسر والتقارير</h1></div>
+    <div class="adm-note">هذه الصفحة للمعلمين فقط: أسماء الطلاب وأرقام الأسر محفوظة في قاعدة البيانات ولا تظهر لأي زائر.</div>
+    <div class="adm-card">
+      <div class="adm-fld"><label for="gEmail">البريد الإلكتروني</label><input id="gEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@gmail.com"></div>
+      <div class="adm-fld"><label for="gPass">كلمة السر</label><input id="gPass" type="password" dir="ltr" autocomplete="current-password"></div>
+      <div class="adm-msg" id="gMsg" role="alert"></div>
+      <button class="adm-btn pri block" id="gGo" type="button">دخول</button>
+      <button class="adm-btn block" id="gGoogle" type="button" style="margin-top:8px">الدخول بحساب جوجل (للمالك)</button>
+      <button class="adm-back" id="gForgot" type="button">نسيت كلمة السر؟</button>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="adm-head">
+      <h1>بوابة الأسر والتقارير</h1>
+      <div class="adm-who"><span id="whoEmail"></span><span class="adm-badge" id="whoRole"></span><button class="adm-signout" id="btnOut" type="button">خروج</button></div>
+    </div>
+    <div class="adm-tabs" id="tabs">
+      <button type="button" data-tab="today" class="on">النهاردة</button>
+      <button type="button" data-tab="cal">التقويم</button>
+      <button type="button" data-tab="families">الأسر والطلاب</button>
+      <button type="button" data-tab="report">تقرير جديد</button>
+      <button type="button" data-tab="sent">التقارير</button>
+    </div>
+    <div id="demoNote" class="adm-note" hidden style="background:#fff4d6">عرض تجريبي: البيانات هنا وهمية وبتتغير في المتصفح بس، ومش بتتحفظ في قاعدة البيانات.</div>
+
+    <!-- النهاردة -->
+    <div id="panelToday" hidden>
+      <div id="todayRemind"></div>
+      <div class="adm-sect"><span class="n">١</span>ملخص سريع</div>
+      <div class="pg-stats" id="tStats"></div>
+      <div class="adm-sect"><span class="n">٢</span>اختصارات</div>
+      <div class="adm-chips">
+        <button type="button" data-go="report">تقرير جديد</button>
+        <button type="button" data-go="cal">المواعيد</button>
+        <button type="button" data-go="families">إضافة أسرة أو طالب</button>
+      </div>
+    </div>
+
+    <!-- التقويم -->
+    <div id="panelCal" hidden>
+      <div class="adm-sect"><span class="n">١</span>موعد جديد</div>
+      <div class="adm-card">
+        <div class="adm-fld"><label for="cTitle">العنوان</label><input id="cTitle" type="text" maxlength="80" placeholder="مثال: حصة أحمد — الوحدة الثانية"></div>
+        <div class="pg-grid2">
+          <div class="adm-fld"><label for="cDate">التاريخ</label><input id="cDate" type="date"></div>
+          <div class="adm-fld"><label for="cTime">الوقت (اختياري)</label><input id="cTime" type="time"></div>
+        </div>
+        <div class="pg-grid2">
+          <div class="adm-fld"><label for="cType">النوع</label><select id="cType"><option value="lesson">حصة</option><option value="exam">امتحان</option><option value="meeting">اجتماع أو ولي أمر</option><option value="other">حاجة تانية</option></select></div>
+          <div class="adm-fld"><label for="cWhere">المكان (اختياري)</label><input id="cWhere" type="text" maxlength="60"></div>
+        </div>
+        <div class="adm-fld"><label for="cNote">ملاحظة (اختياري)</label><input id="cNote" type="text" maxlength="140"></div>
+        <div class="adm-msg" id="cMsg" role="alert"></div>
+        <button class="adm-btn pri block" id="cAdd" type="button">إضافة الموعد</button>
+      </div>
+      <div class="adm-sect"><span class="n">٢</span>شهر <span id="calMonthName"></span></div>
+      <div class="pg-calbar"><button class="adm-ib" id="calPrev" type="button">›</button><button class="adm-btn" id="calToday" type="button">الشهر الحالي</button><button class="adm-ib" id="calNext" type="button">‹</button></div>
+      <div id="calGrid" class="pg-cal"></div>
+      <div id="calDayList"></div>
+      <div class="adm-sect"><span class="n">٣</span>القادم</div>
+      <div id="calUpcoming"></div>
+      <p class="adm-note">زرار «أضف لتقويم جوجل» بيفتح تقويمك وفيه الموعد جاهز، وتقدر تختار التذكير اللي يعجبك من جوجل نفسه.</p>
+      <button class="adm-btn block" id="calIcs" type="button">تنزيل كل المواعيد (ملف للتقويم)</button>
+    </div>
+
+    <!-- الأسر والطلاب -->
+    <div id="panelFamilies" hidden>
+      <div class="adm-sect"><span class="n">١</span>أسرة جديدة</div>
+      <div class="adm-card">
+        <div class="adm-fld"><label for="fName">اسم ولي الأمر</label><input id="fName" type="text" maxlength="60" placeholder="مثال: أ. محمد السيد"></div>
+        <div class="adm-fld"><label for="fPhone">رقم الواتساب</label><input id="fPhone" type="tel" dir="ltr" inputmode="tel" placeholder="01012345678 أو 201012345678"></div>
+        <div class="adm-fld"><label for="fNote">ملاحظة (اختياري)</label><input id="fNote" type="text" maxlength="140"></div>
+        <div class="adm-msg" id="fMsg" role="alert"></div>
+        <button class="adm-btn pri block" id="fAdd" type="button">إضافة الأسرة</button>
+      </div>
+      <div class="adm-sect"><span class="n">٢</span>الأسر <span class="adm-kv" id="famCount"></span></div>
+      <div class="adm-fld"><input id="famQ" type="search" placeholder="ابحث باسم ولي الأمر أو الطالب أو الرقم"></div>
+      <div id="famList"></div>
+    </div>
+
+    <!-- تقرير جديد -->
+    <div id="panelReport" hidden>
+      <div class="adm-sect"><span class="n">١</span>اختار الطالب</div>
+      <div class="adm-card">
+        <div class="adm-fld"><label for="rFam">الأسرة</label><select id="rFam"></select></div>
+        <div class="adm-fld"><label for="rStu">الطالب</label><select id="rStu"></select></div>
+      </div>
+      <div id="rForm"></div>
+    </div>
+
+    <!-- التقارير -->
+    <div id="panelSent" hidden>
+      <div class="adm-sect"><span class="n">١</span>تقرير الشهر</div>
+      <div class="adm-card">
+        <div class="pg-grid2">
+          <div class="adm-fld"><label for="mStu">الطالب</label><select id="mStu"></select></div>
+          <div class="adm-fld"><label for="mMonth">الشهر</label><input id="mMonth" type="month"></div>
+        </div>
+        <button class="adm-btn block" id="mGo" type="button">اعرض تقرير الشهر</button>
+      </div>
+      <div class="adm-sect"><span class="n">٢</span>آخر التقارير</div>
+      <div class="adm-fld"><input id="repQ" type="search" placeholder="ابحث باسم الطالب"></div>
+      <div id="repList"></div>
+    </div>
+
+    <div id="printWrap" hidden></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="portal.js?v=1"></script>
+</body></html>
