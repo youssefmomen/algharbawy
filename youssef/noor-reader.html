@@ -10,7 +10,7 @@ var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤�
 var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
 $("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
 var CLIPS=null,AP=new Audio();AP.preload="auto";
-fetch("../assets/audio/nour/clips.json?v=20261205a").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
+fetch("../assets/audio/nour/clips.json?v=20261205b").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
 function playClip(lid,gi,glyph){try{
  if(!CLIPS)return;
  var src=null;
