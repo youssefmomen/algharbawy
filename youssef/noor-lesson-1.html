@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نور البيان — حروف الهجاء (ص ٢)</title>
+<style>
+@font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--pink:#d6336c;--purple:#5b2a86;--teal:#1f7a8c;--blue:#2a6fb0;--line:#a8cfe3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:10px 10px 18px}
+.hint{font-family:system-ui,sans-serif;font-size:13px;color:#5a6472;background:#fff;border-radius:8px;
+ padding:8px 12px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hint a{color:#1f7a8c;text-decoration:none;white-space:nowrap}
+.page{position:relative;background:var(--cream);border-radius:8px;
+ padding:clamp(14px,3vw,24px) clamp(10px,3vw,30px) 62px;box-shadow:0 2px 14px rgba(0,0,0,.16)}
+.title{font-size:clamp(30px,6.4vw,46px);color:var(--red);text-align:center;margin:0 0 clamp(10px,2.4vw,14px);
+ line-height:1.15;font-weight:400}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.3vw,10px)}
+.card{font-family:inherit;flex:0 0 calc((100% - 3*clamp(6px,1.3vw,10px))/4);background:#fff;
+ border:2px solid var(--line);border-radius:clamp(10px,2vw,16px);padding:0;overflow:hidden;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.card:active{transform:scale(.97)}
+.card .lt{font-size:clamp(34px,9vw,50px);line-height:1.12;padding:clamp(5px,1.4vw,7px) 2px clamp(2px,1vw,3px);width:100%;text-align:center}
+.card .nm{font-size:clamp(14px,2.9vw,18px);color:var(--pink);border-top:1px solid var(--line);width:100%;
+ text-align:center;padding:clamp(2px,1vw,4px) 2px clamp(3px,1.2vw,6px);background:#f4fafd}
+.card.playing{box-shadow:0 0 0 4px rgba(31,122,140,.35)}
+.card.off{opacity:.5;border-style:dashed;cursor:default}
+.card.off .nm{color:#8a93a0}
+.note{margin:clamp(12px,2.6vw,18px) 0 0;font-size:clamp(14px,2.7vw,19px);line-height:1.95;color:#22304a;text-align:justify}
+.note b{color:var(--red);font-weight:400}
+.err{font-family:system-ui,sans-serif;font-size:13px;color:#fff;background:#c62839;border-radius:6px;padding:8px 12px;margin:10px 0 0}
+.foot{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center}
+.pg{width:44px;height:44px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;
+ justify-content:center;font-size:23px;color:var(--red)}
+.site{position:absolute;right:clamp(10px,3vw,26px);bottom:3px;font-size:clamp(14px,2.6vw,18px);color:#e08a2e}
+.brand{position:absolute;left:clamp(10px,3vw,26px);bottom:3px;font-size:clamp(13px,2.6vw,17px);color:var(--blue);font-family:system-ui,sans-serif}
+@media(min-width:620px){
+ .wrap{max-width:min(96vw,800px)}
+ .card{flex:0 0 calc((100% - 4*clamp(6px,1.3vw,10px))/5)}
+ .card .lt{font-size:44px;padding:4px 2px 2px}
+ .card .nm{font-size:16px;padding:2px 2px 4px}
+ .title{font-size:40px;margin-bottom:10px}
+ .page{padding:14px 22px 50px}
+ .hint{margin-bottom:8px;padding:6px 12px}
+ .note{font-size:15.5px;line-height:1.8;margin-top:12px}
+ .pg{width:40px;height:40px;font-size:21px}
+ .foot{bottom:5px}
+}
+@media print{body{background:#fff}.page{box-shadow:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hint"><span>دوس على أي حرف تسمع اسمه</span><a href="noor-index.html">الفهرس ←</a></div>
+<div class="page">
+  <h1 class="title">حروف الهجاء</h1>
+  <div class="grid" id="grid"></div>
+  <p class="note"><b>للمعلم والآباء:</b> يُكتب حرف الألف بدون همزة، وإذا كُتبت الهمزة فوقه تُسمّى همزة أو ألف همزة. الحروف <b>تُقرأ</b> في هذا الدرس فقط <b>ولا تُحفظ</b>، ويبدأ حفظ الحروف بأصواتها بحركة الفتح في الدرس القادم.</p>
+  <div class="foot"><span class="site">طريق الأسرة</span><div class="pg">٢</div><span class="brand">OsraWay.com</span></div>
+</div>
+</div>
+<audio id="player" preload="auto" playsinline webkit-playsinline></audio>
+<div id="playerr" class="err" hidden></div>
+<script>
+(function(){
+  var CARDS=[{"l": "ا", "n": "أَلِفْ", "c": "#1b1b1b"}, {"l": "ب", "n": "بَاءْ", "c": "#0e8f8f"}, {"l": "ت", "n": "تَاءْ", "c": "#0e8f8f"}, {"l": "ث", "n": "ثَاءْ", "c": "#0e8f8f"}, {"l": "ج", "n": "جِيمْ", "c": "#7b2d8e"}, {"l": "ح", "n": "حَاءْ", "c": "#7b2d8e"}, {"l": "خ", "n": "خَاءْ", "c": "#7b2d8e"}, {"l": "د", "n": "دَالْ", "c": "#c62839"}, {"l": "ذ", "n": "ذَالْ", "c": "#c62839"}, {"l": "ر", "n": "رَاءْ", "c": "#8a8a2e"}, {"l": "ز", "n": "زَايْ", "c": "#8a8a2e"}, {"l": "س", "n": "سِينْ", "c": "#1b1b1b"}, {"l": "ش", "n": "شِينْ", "c": "#7b2d8e"}, {"l": "ص", "n": "صَادْ", "c": "#1b1b1b"}, {"l": "ض", "n": "ضَادْ", "c": "#1b1b1b"}, {"l": "ط", "n": "طَاءْ", "c": "#c62839"}, {"l": "ظ", "n": "ظَاءْ", "c": "#c62839"}, {"l": "ع", "n": "عَيْنْ", "c": "#0e8f8f"}, {"l": "غ", "n": "غَيْنْ", "c": "#0e8f8f"}, {"l": "ف", "n": "فَاءْ", "c": "#7b2d8e"}, {"l": "ق", "n": "قَافْ", "c": "#7b2d8e"}, {"l": "ك", "n": "كَافْ", "c": "#8a8a2e"}, {"l": "ل", "n": "لَامْ", "c": "#8a8a2e"}, {"l": "م", "n": "مِيمْ", "c": "#7b2d8e"}, {"l": "ن", "n": "نُونْ", "c": "#0e8f8f"}, {"l": "ه", "n": "هَاءْ", "c": "#0e8f8f"}, {"l": "و", "n": "وَاوْ", "c": "#1b1b1b"}, {"l": "ء", "n": "هَمْزَةْ", "c": "#c62839"}, {"l": "ي", "n": "يَاءْ", "c": "#c2185b"}], AUDIO={"ا": "../assets/audio/nour/4ceb0e7d10b11e98.mp3", "أَلِفْ": "../assets/audio/nour/e4c0cb1472a88605.mp3", "ب": "../assets/audio/nour/8b5123a22cbcf54a.mp3", "بَاءْ": "../assets/audio/nour/458b6e1623c9604e.mp3", "ت": "../assets/audio/nour/ee60710e113fb41e.mp3", "تَاءْ": "../assets/audio/nour/6be36c5473677bbe.mp3", "ث": "../assets/audio/nour/4fb6b52e45528a65.mp3", "ثَاءْ": "../assets/audio/nour/7f247c966a6925f2.mp3", "ج": "../assets/audio/nour/e2f45e1615914e3f.mp3", "جِيمْ": "../assets/audio/nour/41d13b5484d50231.mp3", "ح": "../assets/audio/nour/84be511ca7485b74.mp3", "حَاءْ": "../assets/audio/nour/8d144f9f54f445c5.mp3", "خ": "../assets/audio/nour/3d20d6d44bb64c62.mp3", "خَاءْ": "../assets/audio/nour/ac40222e93395275.mp3", "د": "../assets/audio/nour/5cff1093c42b8740.mp3", "دَالْ": "../assets/audio/nour/327e8600282caf3c.mp3", "ذ": "../assets/audio/nour/4606dd643b06797f.mp3", "ذَالْ": "../assets/audio/nour/ea741316dc2f0fa5.mp3", "ر": "../assets/audio/nour/7a59c9d30973d6ca.mp3", "رَاءْ": "../assets/audio/nour/f021aa0aa35a75dd.mp3", "ز": "../assets/audio/nour/d8c018d350b6cdce.mp3", "زَايْ": "../assets/audio/nour/38c1bf5296e6ceae.mp3", "س": "../assets/audio/nour/499cc95fd8e42581.mp3", "سِينْ": "../assets/audio/nour/4b2826c135b1c39a.mp3", "ش": "../assets/audio/nour/d42b280f42efadd5.mp3", "شِينْ": "../assets/audio/nour/54431e02d5a003da.mp3", "ص": "../assets/audio/nour/928a192ed5f39a95.mp3", "صَادْ": "../assets/audio/nour/2b64dafe6f460003.mp3", "ض": "../assets/audio/nour/e3303f1a82e8e5ca.mp3", "ضَادْ": "../assets/audio/nour/ac55de76c579b340.mp3", "ط": "../assets/audio/nour/67dd1cf4d8986809.mp3", "طَاءْ": "../assets/audio/nour/e0ba97b0720aeb81.mp3", "ظ": "../assets/audio/nour/8ba3ac486a1d7d86.mp3", "ظَاءْ": "../assets/audio/nour/0ffdc20484cdddc3.mp3", "ع": "../assets/audio/nour/80add0b9e028a473.mp3", "عَيْنْ": "../assets/audio/nour/df76fc539bbd9bcd.mp3", "غ": "../assets/audio/nour/0e636841e7121af4.mp3", "غَيْنْ": "../assets/audio/nour/f282cab4bf60a103.mp3", "ف": "../assets/audio/nour/5bb2f0c8c3db95e7.mp3", "فَاءْ": "../assets/audio/nour/65e7eab73e0a6967.mp3", "ق": "../assets/audio/nour/c4076e05c966fb82.mp3", "قَافْ": "../assets/audio/nour/1c5b46fb0791ce2a.mp3", "ك": "../assets/audio/nour/66dcc319bde32e80.mp3", "كَافْ": "../assets/audio/nour/91fdda9907b5bf2c.mp3", "ل": "../assets/audio/nour/4b4f75b8a7bdbdcf.mp3", "لَامْ": "../assets/audio/nour/8c69ce3897743eed.mp3", "م": "../assets/audio/nour/d8fe6f076d7909ff.mp3", "مِيمْ": "../assets/audio/nour/17479012892ede68.mp3", "ن": "../assets/audio/nour/178a13dd63132684.mp3", "نُونْ": "../assets/audio/nour/69c2fcd4f14bb815.mp3", "ه": "../assets/audio/nour/e9edeb603dee8147.mp3", "هَاءْ": "../assets/audio/nour/0ce5cd155399a0cd.mp3", "و": "../assets/audio/nour/304117b6c7c96221.mp3", "وَاوْ": "../assets/audio/nour/972fa496b036e092.mp3", "ء": "../assets/audio/nour/b50383c6d54cbb5e.mp3", "هَمْزَةْ": "../assets/audio/nour/f42f891ec4c50fc3.mp3", "ي": "../assets/audio/nour/f9025892e5db8194.mp3", "يَاءْ": "../assets/audio/nour/8b846a11506e24e1.mp3"};
+  var grid=document.getElementById('grid'), P=document.getElementById('player');
+  var errBox=document.getElementById('playerr'), queue=[], CUR=null;
+  function err(m){errBox.hidden=false;errBox.textContent=m;}
+  function stopHi(){if(CUR){CUR.classList.remove('playing');CUR=null;}}
+  function playNext(){
+    if(!queue.length){stopHi();return;}
+    var url=queue.shift();
+    try{P.pause();}catch(e){}
+    P.src=url; P.currentTime=0; P.volume=1;
+    var pr=P.play();
+    if(pr&&pr.catch){pr.catch(function(e){err('الصوت مش راضي يشتغل ('+((e&&e.name)||'error')+') — دوس تاني');queue=[];stopHi();});}
+  }
+  P.addEventListener('ended',playNext);
+  P.addEventListener('error',function(){err('الملف الصوتي مش بيتحمّل');});
+  CARDS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='card'; b.type='button';
+    var lt=document.createElement('span'); lt.className='lt'; lt.style.color=c.c; lt.textContent=c.l;
+    var nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.n;
+    b.appendChild(lt); b.appendChild(nm);
+    var a=AUDIO[c.l], bb=AUDIO[c.n];
+    if(!a||!bb){ b.classList.add('off'); b.disabled=true; b.title='لسه مفيش تسجيل'; }
+    else{
+      b.setAttribute('aria-label',c.n);
+      b.addEventListener('click',function(){
+        document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});
+        b.classList.add('playing'); CUR=b; errBox.hidden=true;
+        queue=[a,bb]; playNext();
+      });
+    }
+    grid.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
