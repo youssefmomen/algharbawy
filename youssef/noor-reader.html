@@ -9,8 +9,8 @@ var L=SITE_COURSES["nour-albayan"].lessons,q=new URLSearchParams(location.search
 var ar=function(x){return String(x).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
 var $=function(id){return document.getElementById(id)},esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
 $("ttl").textContent=les.title;document.title=les.title+" | نور البيان";
-var CLIPS=null,AP=null;
-fetch("../assets/audio/nour/clips.json?v=20261130f").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
+var CLIPS=null,AP=new Audio();AP.preload="auto";
+fetch("../assets/audio/nour/clips.json?v=20261205a").then(function(r){return r.json()}).then(function(j){CLIPS=j}).catch(function(){});
 function playClip(lid,gi,glyph){try{
  if(!CLIPS)return;
  var src=null;
@@ -18,7 +18,8 @@ function playClip(lid,gi,glyph){try{
  else if(gi!==null&&gi!==undefined&&CLIPS.idx&&CLIPS.idx[lid])src=CLIPS.idx[lid][String(gi)];
  if(!src)return;
  if(!AP){AP=new Audio();AP.preload="auto"}
- AP.pause();AP.src="../assets/audio/nour/"+src;AP.currentTime=0;
+ AP.pause();try{AP.currentTime=0}catch(x){}
+ AP.src="../assets/audio/nour/"+src;
  var p=AP.play();if(p&&p.catch)p.catch(function(){});
 }catch(e){}}
 function offIdx(k){var o=0;for(var j=0;j<k;j++)o+=(S[j].words||[]).length;return o}
