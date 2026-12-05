@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور البيان — تنوين الفتح (معاينة صفحة ٥٠)</title>
+<style>
+@font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--pink:#d6336c;--purple:#5b2a86;--teal:#1f7a8c;--blue:#2a6fb0;--green:#1f8a5b}
+*{box-sizing:border-box}
+body{margin:0;background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
+.wrap{width:920px;margin:16px auto}
+.hint{font-family:system-ui,sans-serif;font-size:13px;color:#5a6472;background:#fff;border-radius:8px;
+ padding:8px 14px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.page{position:relative;width:920px;min-height:1240px;background:var(--cream);border-radius:8px;
+ padding:26px 34px 64px;box-shadow:0 2px 14px rgba(0,0,0,.16)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.banner{font-size:23px;color:#fff;padding:4px 20px 6px;border-radius:5px;line-height:1.3}
+.banner.purple{background:var(--purple)} .banner.red{background:var(--red)}
+.headmid{text-align:center;flex:1}
+.title{font-size:44px;color:var(--red);margin:0;line-height:1.1;font-weight:400}
+.sub{font-size:25px;color:var(--red);margin:2px 0 0} .sub b{color:var(--teal);font-weight:400}
+.tag{display:inline-block;background:var(--green);color:#fff;font-size:19px;padding:2px 16px 4px;border-radius:4px;margin-top:4px}
+.examples{display:flex;gap:14px;margin:16px 0 18px}
+.ex{flex:1;font-family:inherit;background:#fffaf3;border:2px solid #efc7c0;border-radius:12px;
+ font-size:38px;color:var(--red);padding:8px 0 12px;cursor:pointer}
+.ex .eq{color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.letters{margin-bottom:20px}
+.box{font-family:inherit;background:#fff;border-radius:10px;text-align:center;font-size:38px;line-height:1.25;
+ padding:6px 0 10px;border:3px solid var(--blue);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.box:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.box:active{transform:translateY(0)}
+.box.playing{box-shadow:0 0 0 4px rgba(31,122,140,.35)}
+.c1{border-color:#5aa9d6;color:var(--red)} .c2{border-color:#7fc4d8;color:var(--pink)}
+.c3{border-color:#e59ab8;color:var(--pink)} .c4{border-color:#c39ad6;color:var(--purple)}
+.divider{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.divider span{font-size:26px;color:var(--purple);white-space:nowrap}
+.divider i{flex:1;height:2px;background:var(--purple);opacity:.45}
+.words .box{font-size:35px}
+.note{margin-top:20px;font-size:19px;line-height:1.95;color:#22304a;text-align:justify}
+.note b{color:var(--red);font-weight:400}
+.foot{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center}
+.pg{width:52px;height:52px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;
+ justify-content:center;font-size:26px;color:var(--red)}
+.site{position:absolute;left:30px;bottom:6px;font-size:19px;color:var(--teal)}
+.brand{position:absolute;right:30px;bottom:6px;font-size:19px;color:var(--blue)}
+@media print{body{background:#fff}.page{box-shadow:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hint"><span>معاينة تخطيط صفحة الكتاب ٥٠ — دوس على أي خانة تسمع صوتها</span><a href="noor-reader.html?l=49" style="color:#1f7a8c;text-decoration:none">افتح الدرس بصوته ←</a></div>
+<div class="page">
+  <div class="top">
+    <div class="banner purple">الوحدة الرابعة</div>
+    <div class="headmid">
+      <h1 class="title">التنوين</h1>
+      <p class="sub">١- تنوين الفتح <b>(بًا)</b> الفتحتان</p>
+      <div class="tag">اقرأ ولاحظ</div>
+    </div>
+    <div class="banner red">الدرس الأول</div>
+  </div>
+
+  <div class="examples">
+    <button class="ex" data-n="2" onclick="play(2,this)">بَنْ <span class="eq">=</span> بًا</button><button class="ex" data-n="4" onclick="play(4,this)">جَنْ <span class="eq">=</span> جًا</button><button class="ex" data-n="6" onclick="play(6,this)">دَنْ <span class="eq">=</span> دًا</button>
+  </div>
+
+  <div class="grid letters">
+    <button class="box c1" data-n="7" onclick="play(7,this)">تًا</button><button class="box c1" data-n="8" onclick="play(8,this)">ثًا</button><button class="box c1" data-n="9" onclick="play(9,this)">خًا</button><button class="box c1" data-n="10" onclick="play(10,this)">غًا</button><button class="box c1" data-n="11" onclick="play(11,this)">يًا</button>
+    <button class="box c2" data-n="12" onclick="play(12,this)">صًا</button><button class="box c2" data-n="13" onclick="play(13,this)">طًا</button><button class="box c2" data-n="14" onclick="play(14,this)">سًا</button><button class="box c2" data-n="15" onclick="play(15,this)">كًا</button><button class="box c2" data-n="16" onclick="play(16,this)">وًا</button>
+  </div>
+
+  <div class="divider"><i></i><span>تدريب (١) أمثلة قرآنية</span><i></i></div>
+
+  <div class="grid words">
+    <button class="box c1" data-n="17" onclick="play(17,this)">خَطًّا</button><button class="box c1" data-n="18" onclick="play(18,this)">وَطْئًا</button><button class="box c1" data-n="19" onclick="play(19,this)">قَرِيبًا</button><button class="box c1" data-n="20" onclick="play(20,this)">قَانِتًا</button><button class="box c1" data-n="21" onclick="play(21,this)">أَحَدًا</button><button class="box c3" data-n="22" onclick="play(22,this)">حَرَجًا</button><button class="box c3" data-n="23" onclick="play(23,this)">كَدْحًا</button><button class="box c3" data-n="24" onclick="play(24,this)">شُيُوخًا</button><button class="box c3" data-n="25" onclick="play(25,this)">أَبَدًا</button><button class="box c3" data-n="26" onclick="play(26,this)">أَثَاثًا</button><button class="box c2" data-n="27" onclick="play(27,this)">جُرُزًا</button><button class="box c2" data-n="28" onclick="play(28,this)">شَمْسًا</button><button class="box c2" data-n="29" onclick="play(29,this)">مَعَاشًا</button><button class="box c2" data-n="30" onclick="play(30,this)">قَصَصًا</button><button class="box c2" data-n="31" onclick="play(31,this)">عَرَضًا</button><button class="box c4" data-n="32" onclick="play(32,this)">بِسَاطًا</button><button class="box c4" data-n="33" onclick="play(33,this)">غَلِيظًا</button><button class="box c4" data-n="34" onclick="play(34,this)">سُوَاعًا</button><button class="box c4" data-n="35" onclick="play(35,this)">بَلَاغًا</button><button class="box c4" data-n="36" onclick="play(36,this)">صُحُفًا</button><button class="box c3" data-n="37" onclick="play(37,this)">رِكْزًا</button><button class="box c3" data-n="38" onclick="play(38,this)">دَرَكًا</button><button class="box c3" data-n="39" onclick="play(39,this)">وَكِيلًا</button><button class="box c3" data-n="40" onclick="play(40,this)">ثِقَالًا</button><button class="box c3" data-n="41" onclick="play(41,this)">مَلُومًا</button>
+  </div>
+
+  <p class="note"><b>للمعلم والآباء:</b> يعرف المتعلم أن التنوين نون ساكنة تُنطق بعد الحرف، فمثلًا (بًا = بَنْ). ويُقرأ الحرف ثم النون الساكنة، ثم تُقرأ الكلمة مرة بالهجاء ومرة بدون هجاء. ويُبيَّن أن التنوين المتتابع حكمه إخفاء أو إدغام حسب الحرف الذي بعده، وأن التنوين المتطابق حكمه الإظهار، وأن الإقلاب والإخفاء يُفصَّلان في باب أحكام التجويد.</p>
+
+  <div class="foot"><span class="site">طريق الأسرة</span><div class="pg">٥٠</div><span class="brand">نور البيان</span></div>
+</div>
+</div>
+<script>
+const A=Object.create(null);let cur=null;
+function play(n,el){
+  const src='../assets/audio/nour/l49/'+String(n).padStart(2,'0')+'.mp3';
+  if(cur){cur.pause();cur=null;}
+  document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
+  const a=A[src]||(A[src]=new Audio(src));
+  a.currentTime=0;a.play().catch(()=>{});cur=a;el.classList.add('playing');
+  a.onended=()=>el.classList.remove('playing');
+}
+</script>
+</body>
+</html>
