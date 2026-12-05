@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور البيان</title>
+<style>
+@font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--pink:#d6336c;--purple:#5b2a86;--teal:#1f7a8c;--blue:#2a6fb0;--green:#1f8a5b;--gold:#d8a72e}
+*{box-sizing:border-box}
+body{margin:0;background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
+.wrap{width:920px;margin:14px auto 40px}
+.bar{font-family:system-ui,sans-serif;font-size:13px;color:#5a6472;background:#fff;border-radius:8px;padding:8px 14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.bar a{color:var(--teal);text-decoration:none}
+.page{position:relative;width:920px;min-height:600px;background:var(--cream);border-radius:8px;padding:24px 32px 56px;box-shadow:0 2px 14px rgba(0,0,0,.16)}
+.page:before{content:"";position:absolute;inset:12px;border:2px solid rgba(216,167,46,.35);border-radius:6px;pointer-events:none}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.banner{font-size:21px;color:#fff;padding:4px 18px 6px;border-radius:5px;line-height:1.3;background:var(--purple)}
+.banner.red{background:var(--red)}
+.headmid{text-align:center;flex:1}
+.title{font-size:40px;color:var(--red);margin:0;line-height:1.15;font-weight:400}
+.sub{font-size:20px;color:var(--teal);margin:4px 0 0}
+.sec{margin-top:14px}
+.divider{display:flex;align-items:center;gap:14px;margin:16px 0 12px}
+.divider span{font-size:23px;color:var(--purple);white-space:nowrap}
+.divider i{flex:1;height:2px;background:var(--purple);opacity:.4}
+.body{font-size:19px;color:#33405c;text-align:center;margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.box{font-family:inherit;background:#fff;border-radius:10px;text-align:center;font-size:33px;line-height:1.3;padding:8px 4px 12px;border:3px solid var(--blue);color:var(--red);cursor:pointer;min-height:72px}
+.box.silent{color:#8b93a3;border-color:#dfe3ea;cursor:default}
+.box.playing{box-shadow:0 0 0 4px rgba(31,122,140,.35)}
+.box:nth-child(5n+1){border-color:#5aa9d6}
+.box:nth-child(5n+2){border-color:#e59ab8;color:var(--pink)}
+.box:nth-child(5n+3){border-color:#7fc4d8;color:var(--pink)}
+.box:nth-child(5n+4){border-color:#c39ad6;color:var(--purple)}
+.box:nth-child(5n+5){border-color:#e59ab8;color:var(--pink)}
+.foot{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center}
+.pg{width:46px;height:46px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;color:var(--red)}
+.err{font-family:system-ui,sans-serif;font-size:13px;color:#fff;background:#c62839;border-radius:6px;padding:8px 12px;margin:8px 0 0;display:none}
+@media (max-width:960px){.wrap,.page{width:96vw}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><a href="noor-index.html">→ الفهرس</a><span id="crumb">نور البيان</span><a href="noor-cover.html">الغلاف</a></div>
+  <div class="page" id="page">
+    <div class="top">
+      <div class="banner" id="unit">نور البيان</div>
+      <div class="headmid"><h1 class="title" id="ttl">…</h1><p class="sub" id="sum"></p></div>
+      <div class="banner red" id="lnum">الدرس</div>
+    </div>
+    <div id="content"></div>
+    <div class="err" id="playerr"></div>
+    <div class="foot"><div class="pg" id="pg">١</div></div>
+  </div>
+</div>
+<audio id="player" preload="auto" playsinline webkit-playsinline></audio>
+<script src="../assets/data/21-nour-albayan.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), N=parseInt(q.get('l')||'1',10)||1;
+  function ar(x){return String(x).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  var P=document.getElementById('player'), CUR=null, IDX={};
+  function fail(m){var e=document.getElementById('playerr');e.style.display='block';e.textContent=m}
+  function play(key,el){
+    var src=IDX[key]; if(!src) return;
+    if(CUR) CUR.classList.remove('playing');
+    CUR=el; el.classList.add('playing');
+    try{P.pause()}catch(e){}
+    P.src='../assets/audio/nour/'+src; P.currentTime=0; P.volume=1;
+    var pr=P.play(); if(pr&&pr.catch) pr.catch(function(){fail('الصوت مش راضي يشتغل — دوس تاني')});
+  }
+  P.addEventListener('ended',function(){if(CUR){CUR.classList.remove('playing');CUR=null}});
+  document.getElementById('lnum').textContent='الدرس '+ar(N);
+  document.getElementById('pg').textContent=ar(N);
+  fetch('../assets/audio/nour/clips.json').then(function(r){return r.json()}).catch(function(){return {idx:{}}}).then(function(clips){
+    var lessons=((window.SITE_COURSES||{})['nour-albayan']||{}).lessons||[];
+    var lesson=null;
+    for(var i=0;i<lessons.length;i++){if(lessons[i].id==='nour-albayan-'+N){lesson=lessons[i];break}}
+    if(!lesson){document.getElementById('ttl').textContent='الدرس غير موجود';return}
+    document.getElementById('ttl').textContent=lesson.title||'';
+    document.getElementById('sum').textContent=lesson.summary||'';
+    document.title='نور البيان — '+(lesson.title||'');
+    var idxAll=((clips||{}).idx||{})['nour-albayan-'+N]||{};
+    var content=document.getElementById('content'), gi=0;
+    (lesson.segments||[]).forEach(function(seg,si){
+      var sec=document.createElement('div'); sec.className='sec';
+      if(si>0){var d=document.createElement('div');d.className='divider';d.innerHTML='<i></i><span>تابع القراءة</span><i></i>';sec.appendChild(d)}
+      if(seg.body&&seg.body.length){var b=document.createElement('p');b.className='body';b.textContent=seg.body.join(' ');sec.appendChild(b)}
+      var g=document.createElement('div'); g.className='grid';
+      (seg.words||[]).forEach(function(wd){
+        var btn=document.createElement('button'); btn.className='box'; btn.textContent=wd;
+        var key=String(gi); gi++;
+        var src=idxAll[key];
+        if(src){IDX[key]=src; btn.addEventListener('click',function(){play(key,btn)})}
+        else {btn.classList.add('silent'); btn.title='مفيش تسجيل للبند ده بعد'}
+        g.appendChild(btn);
+      });
+      sec.appendChild(g); content.appendChild(sec);
+    });
+  }).catch(function(){document.getElementById('ttl').textContent='مش قادر أحمّل الدرس';fail('مش قادر أحمّل بيانات الدرس')});
+})();
+</script>
+</body>
+</html>
