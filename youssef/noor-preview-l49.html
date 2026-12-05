@@ -85,7 +85,7 @@ body{margin:0;background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
 <script>
 const A=Object.create(null);let cur=null;
 function play(n,el){
-  const src='../assets/audio/nour/l49/'+String(n).padStart(2,'0')+'.mp3';
+  const src='../assets/audio/nour/l49/'+String(n).padStart(2,'0')+'.mp3?v=20261205e';
   if(cur){cur.pause();cur=null;}
   document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
   const a=A[src]||(A[src]=new Audio(src));
