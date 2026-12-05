@@ -24,12 +24,20 @@ body{background:linear-gradient(160deg,#0f3b46 0%,#14515f 45%,#1f7a8c 100%);padd
 .name{font-size:clamp(24px,5.6vw,34px);color:var(--ink);margin:2px 0 0;text-align:center}
 .role{font-size:clamp(14px,3.4vw,18px);color:#7a869c;margin:0 0 4px;text-align:center}
 .bottom{padding:clamp(12px,3.5vw,20px) clamp(16px,4vw,26px) clamp(16px,4vw,26px)}
+
+@media(min-width:700px){
+ body{padding:10px}
+ .cover{max-width:520px;gap:clamp(6px,1.4vh,12px);padding:16px 28px 18px;max-height:calc(100dvh - 20px)}
+ img.hero{max-height:min(34dvh,320px)}
+ h1{font-size:clamp(50px,4.6vw,68px)}
+ .cta{min-height:70px}
+}
 </style></head><body>
 <div class="card">
   <div class="top"><div class="k">منصة مستر يوسف · طريق الأسرة</div><h1>نور البيان</h1></div>
   <div class="mid">
-    <img class="hero" src="assets/img/mr-youssef.png" alt="يوسف الغرباوي">
     <p class="sub">في تعليم القراءة والكتابة والقرآن الكريم</p>
+    <img class="hero" src="assets/img/mr-youssef.png" alt="يوسف الغرباوي">
     <p class="name">يوسف الغرباوي</p>
     <p class="role">معلم اللغة العربية والقرآن الكريم</p>
   </div>
