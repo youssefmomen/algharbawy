@@ -39,6 +39,7 @@ body{margin:0;background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
 .words .box{font-size:35px}
 .note{margin-top:20px;font-size:19px;line-height:1.95;color:#22304a;text-align:justify}
 .note b{color:var(--red);font-weight:400}
+.err{font-family:system-ui,sans-serif;font-size:13px;color:#fff;background:#c62839;border-radius:6px;padding:8px 12px;margin:8px 0 0}
 .foot{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center}
 .pg{width:52px;height:52px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;
  justify-content:center;font-size:26px;color:var(--red)}
@@ -68,16 +69,30 @@ body{margin:0;background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
   <div class="foot"><span class="site">طريق الأسرة</span><div class="pg">٥٠</div><span class="brand">نور البيان</span></div>
 </div>
 </div>
+<audio id="player" preload="auto" playsinline webkit-playsinline></audio>
+<div id="playerr" class="err" hidden>الصوت مش راضي يشتغل — دوس تاني</div>
 <script>
-const A=Object.create(null);let cur=null;
-function play(n,el){
-  const src='../assets/audio/nour/l49/'+String(n).padStart(2,'0')+'.mp3?v=20261205e';
-  if(cur){cur.pause();cur=null;}
-  document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
-  const a=A[src]||(A[src]=new Audio(src));
-  a.currentTime=0;a.play().catch(()=>{});cur=a;el.classList.add('playing');
-  a.onended=()=>el.classList.remove('playing');
-}
+(function(){
+  var P=document.getElementById('player'), CUR=null;
+  function play(n,el){
+    var url='../assets/audio/nour/l49/'+String(n).padStart(2,'0')+'.mp3?v=20261205e';
+    document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing')});
+    el.classList.add('playing'); CUR=el;
+    try{ P.pause(); }catch(e){}
+    P.src=url; P.currentTime=0; P.volume=1;
+    var pr=P.play();
+    if(pr&&pr.catch){ pr.catch(function(err){
+      var box=document.getElementById('playerr');
+      box.hidden=false; box.textContent='الصوت مش راضي يشتغل ('+(err&&err.name||'error')+') — دوس تاني';
+    }); }
+  }
+  P.addEventListener('ended',function(){ if(CUR){CUR.classList.remove('playing');CUR=null;} });
+  P.addEventListener('error',function(){
+    var box=document.getElementById('playerr'); box.hidden=false; box.textContent='الملف الصوتي مش بيتحمّل';
+  });
+  window.play=play;
+  window.__player=P;
+})();
 </script>
 </body>
 </html>
