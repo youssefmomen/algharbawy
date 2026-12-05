@@ -1,51 +1,45 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نور البيان — يوسف الغرباوي</title>
 <style>
 @font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
-:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--purple:#5b2a86;--teal:#1f7a8c;--green:#1f8a5b;--gold:#d8a72e}
-*{box-sizing:border-box}
-body{margin:0;background:#2b2418;font-family:"Shahrazad",serif;color:var(--ink);display:flex;justify-content:center;padding:18px}
-.book{position:relative;width:760px;min-height:1080px;background:radial-gradient(circle at 50% 0%, #fffdf6 0%, var(--cream) 55%, #f6ecd6 100%);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden;padding:34px 40px 40px}
-.book:before{content:"";position:absolute;inset:14px;border:3px double rgba(216,167,46,.55);border-radius:8px;pointer-events:none}
-.frame{position:absolute;inset:26px;border:1px solid rgba(91,42,134,.25);border-radius:6px;pointer-events:none}
-.orn{position:absolute;left:50%;transform:translateX(-50%);font-size:30px;color:var(--gold);letter-spacing:8px}
-.orn.top{top:34px}.orn.bottom{bottom:70px}
-.head{text-align:center;margin-top:26px}
-.plat{font-size:22px;color:var(--teal);letter-spacing:1px}
-.title{font-size:78px;color:var(--red);margin:6px 0 0;line-height:1;font-weight:400}
-.rule{width:230px;height:2px;background:linear-gradient(to left,transparent,var(--gold),transparent);margin:16px auto}
-.sub{font-size:24px;color:var(--purple)}
-.portrait{margin:14px auto 0;width:360px;height:400px;display:flex;align-items:flex-end;justify-content:center;position:relative}
-.portrait:before{content:"";position:absolute;inset:auto 30px 0 30px;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.18),transparent 70%);border-radius:50%}
-.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
-.name{margin-top:22px;text-align:center;font-size:40px;color:var(--ink)}
-.role{text-align:center;font-size:21px;color:#5a6472;margin-top:6px}
-.cta{display:block;width:320px;margin:26px auto 0;text-align:center;text-decoration:none;background:var(--green);color:#fff;font-family:inherit;font-size:30px;padding:10px 0 14px;border-radius:12px;box-shadow:0 4px 0 #14663f}
-.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #14663f}
-.foot{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:18px;color:#8a7b5f}
-@media print{body{background:#fff}.book{box-shadow:none}}
-</style>
-</head>
-<body>
-<div class="book">
-  <div class="frame"></div>
-  <div class="orn top">✦ ❖ ✦</div>
-  <div class="head">
-    <div class="plat">منصة مستر يوسف · طريق الأسرة</div>
-    <h1 class="title">نور البيان</h1>
-    <div class="rule"></div>
-    <div class="sub">في تعليم القراءة والكتابة والقرآن الكريم</div>
-  </div>
-  <div class="portrait"><img src="assets/img/mr-youssef.png" alt="يوسف الغرباوي"></div>
-  <div class="name">يوسف الغرباوي</div>
-  <div class="role">معلم اللغة العربية والقرآن الكريم</div>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Shahrazad",serif;min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:104px;border-radius:18px;
+ font-family:inherit;font-weight:400;font-size:clamp(38px,10vw,52px);color:#fff;text-decoration:none;
+ background:#1f8a5b;box-shadow:0 6px 0 #14663f;letter-spacing:.5px}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #14663f}
+img.hero{display:block;width:auto;max-width:64%;height:auto;max-height:30dvh;object-fit:contain;object-position:bottom;margin:0 auto}
+
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--teal:#1f7a8c;--gold:#d8a72e}
+body{background:#efe7d3;padding:12px}
+.cover{position:relative;width:100%;max-width:560px;background:var(--cream);border-radius:14px;
+ box-shadow:0 10px 30px rgba(0,0,0,.18);padding:clamp(18px,4vw,34px) clamp(16px,4vw,32px) clamp(20px,4vw,32px);
+ display:flex;flex-direction:column;gap:clamp(12px,3.4vw,18px);align-items:center;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:8px;border:2px solid rgba(216,167,46,.45);border-radius:10px;pointer-events:none}
+.plat{font-size:clamp(15px,3.6vw,20px);color:var(--teal);text-align:center}
+h1{font-size:clamp(46px,12vw,84px);line-height:1;color:var(--red);margin:0;font-weight:400;text-align:center}
+.sub{font-size:clamp(16px,3.8vw,22px);color:#5a6472;text-align:center;margin:0}
+.name{font-size:clamp(26px,6vw,40px);color:var(--ink);text-align:center;margin:0}
+.orn{color:var(--gold);letter-spacing:6px;font-size:clamp(16px,4vw,24px)}
+.heroLink{display:block;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heroLink:active{transform:scale(.985)}
+
+@media(min-width:700px){
+ body{padding:10px}
+ .cover{max-width:520px;gap:clamp(6px,1.4vh,12px);padding:16px 28px 18px;max-height:calc(100dvh - 20px)}
+ img.hero{max-height:min(30dvh,250px);max-width:60%}
+ h1{font-size:clamp(50px,4.6vw,68px)}
+ .cta{min-height:104px}
+}
+</style></head><body>
+<div class="cover">
+  <div class="orn">✦ ❖ ✦</div>
+  <div class="plat">منصة مستر يوسف · طريق الأسرة</div>
+  <h1>نور البيان</h1>
+  <p class="sub">في تعليم القراءة والكتابة والقرآن الكريم</p>
+  <a class="heroLink" href="noor-index.html" aria-label="افتح الكتاب"><img class="hero" src="assets/img/mr-youssef.png" alt="يوسف الغرباوي"></a>
+  <p class="name">يوسف الغرباوي</p>
   <a class="cta" href="noor-index.html">افتح الكتاب</a>
-  <div class="orn bottom">✦ ❖ ✦</div>
-  <div class="foot">النسخة الرقمية</div>
-</div>
-</body>
-</html>
+</div></body></html>
