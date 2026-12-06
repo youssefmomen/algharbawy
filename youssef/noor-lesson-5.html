@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نور البيان — حركة الفتح: مواضع الحروف (ص ٦)</title>
+<style>
+@font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--purple:#4b2a86;--line:#a8cfe3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:10px 10px 18px}
+.hint{font-family:system-ui,sans-serif;font-size:13px;color:#5a6472;background:#fff;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hint a{color:#1f7a8c;text-decoration:none;white-space:nowrap}
+.page{position:relative;background:var(--cream);border-radius:8px;padding:clamp(10px,2.6vw,20px) clamp(8px,2.6vw,26px) 56px;box-shadow:0 2px 14px rgba(0,0,0,.16)}
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;margin:0 0 clamp(6px,1.6vw,10px)}
+.pills{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.pills.left{align-items:flex-end}
+.pill{font-family:system-ui,sans-serif;font-size:clamp(9px,2.4vw,12px);color:#fff;padding:3px 10px;border-radius:3px;white-space:nowrap}
+.pill.read{background:#1f8a5b}
+.pill.lesson{background:var(--red)}
+.titles{text-align:center}
+.titles h1{font-size:clamp(24px,6.4vw,38px);color:var(--red);margin:0;font-weight:400;line-height:1.15;white-space:nowrap}
+.titles .sub{font-size:clamp(16px,4.4vw,26px);color:#4b2a86;margin:2px 0 0;line-height:1.25}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.6vw,12px)}
+.rect{font-family:inherit;flex:0 0 calc((100% - clamp(6px,1.6vw,12px))/2);background:#fff;border:2px solid #f0a9cd;border-radius:14px;
+ padding:clamp(4px,1.4vw,8px) clamp(4px,1.2vw,10px);cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+ gap:clamp(2px,1vw,8px);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.rect:nth-child(3n+1){border-color:#f2b28a}
+.rect:nth-child(3n+2){border-color:#f0a9cd}
+.rect:nth-child(3n){border-color:#9fd6ea}
+.rect:active{transform:scale(.97)}
+.rect span{font-size:clamp(17px,5vw,30px);line-height:1.25;white-space:nowrap}
+.rect.playing{box-shadow:0 0 0 4px rgba(31,122,140,.35)}
+.note{margin:clamp(10px,2.4vw,16px) 0 0;font-size:clamp(13px,2.6vw,18px);line-height:1.9;color:#22304a;text-align:justify}
+.note b{color:var(--red);font-weight:400}
+.err{font-family:system-ui,sans-serif;font-size:13px;color:#fff;background:#c62839;border-radius:6px;padding:8px 12px;margin:10px 0 0}
+.foot{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center}
+.pg{width:40px;height:40px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--red)}
+.site{position:absolute;right:clamp(8px,2.6vw,22px);bottom:3px;font-size:clamp(13px,2.6vw,17px);color:#e08a2e}
+.brand{position:absolute;left:clamp(8px,2.6vw,22px);bottom:3px;font-size:clamp(12px,2.4vw,16px);color:#2a6fb0;font-family:system-ui,sans-serif}
+@media(min-width:620px){
+ .wrap{max-width:min(96vw,860px)}
+ .rect{flex:0 0 calc((100% - 2*clamp(6px,1.6vw,12px))/3)}
+}
+@media print{body{background:#fff}.page{box-shadow:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hint"><span>دوس على أي مستطيل تسمع الحرف بكل أشكاله</span><a href="noor-index.html">الفهرس ←</a></div>
+<div class="page">
+  <div class="head">
+    <div class="pills"><span class="pill read">اقرأ ولا تحفظ</span></div>
+    <div class="titles"><h1>حركة الفتح</h1><p class="sub">مواضع الحروف</p></div>
+    <div class="pills left"><span class="pill lesson">الدرس الرابع</span></div>
+  </div>
+  <div class="grid" id="grid">
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/a-fatha.mp3?v=20261206b" data-rep="4" aria-label="أَ"><span style="color:#1b1b1b">أَ</span><span style="color:#c62839">ـأَ</span><span style="color:#3b3b9e">ـأَ</span><span style="color:#1f8a5b">ءَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/b-fatha.mp3?v=20261206b" data-rep="3" aria-label="بَـ"><span style="color:#1b1b1b">بَـ</span><span style="color:#c62839">ـبَـ</span><span style="color:#3b3b9e">ـبَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/t-fatha.mp3?v=20261206b" data-rep="4" aria-label="تَـ"><span style="color:#1b1b1b">تَـ</span><span style="color:#c62839">ـتَـ</span><span style="color:#3b3b9e">ـةَ</span><span style="color:#1f8a5b">ةَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/th-fatha.mp3?v=20261206b" data-rep="3" aria-label="ثَـ"><span style="color:#1b1b1b">ثَـ</span><span style="color:#c62839">ـثَـ</span><span style="color:#3b3b9e">ـثَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/j-fatha.mp3?v=20261206b" data-rep="3" aria-label="جَـ"><span style="color:#1b1b1b">جَـ</span><span style="color:#c62839">ـجَـ</span><span style="color:#3b3b9e">ـجَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/h-fatha.mp3?v=20261206b" data-rep="3" aria-label="حَـ"><span style="color:#1b1b1b">حَـ</span><span style="color:#c62839">ـحَـ</span><span style="color:#3b3b9e">ـحَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/kh-fatha.mp3?v=20261206b" data-rep="3" aria-label="خَـ"><span style="color:#1b1b1b">خَـ</span><span style="color:#c62839">ـخَـ</span><span style="color:#3b3b9e">ـخَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/d-fatha.mp3?v=20261206b" data-rep="3" aria-label="دَ"><span style="color:#1b1b1b">دَ</span><span style="color:#c62839">ـدَ</span><span style="color:#3b3b9e">ـدَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/dh-fatha.mp3?v=20261206b" data-rep="3" aria-label="ذَ"><span style="color:#1b1b1b">ذَ</span><span style="color:#c62839">ـذَ</span><span style="color:#3b3b9e">ـذَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/r-fatha.mp3?v=20261206b" data-rep="3" aria-label="رَ"><span style="color:#1b1b1b">رَ</span><span style="color:#c62839">ـرَ</span><span style="color:#3b3b9e">ـرَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/z-fatha.mp3?v=20261206b" data-rep="3" aria-label="زَ"><span style="color:#1b1b1b">زَ</span><span style="color:#c62839">ـزَ</span><span style="color:#3b3b9e">ـزَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/s-fatha.mp3?v=20261206b" data-rep="3" aria-label="سَـ"><span style="color:#1b1b1b">سَـ</span><span style="color:#c62839">ـسَـ</span><span style="color:#3b3b9e">ـسَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/sh-fatha.mp3?v=20261206b" data-rep="3" aria-label="شَـ"><span style="color:#1b1b1b">شَـ</span><span style="color:#c62839">ـشَـ</span><span style="color:#3b3b9e">ـشَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/sad-fatha.mp3?v=20261206b" data-rep="3" aria-label="صَـ"><span style="color:#1b1b1b">صَـ</span><span style="color:#c62839">ـصَـ</span><span style="color:#3b3b9e">ـصَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/dad-fatha.mp3?v=20261206b" data-rep="3" aria-label="ضَـ"><span style="color:#1b1b1b">ضَـ</span><span style="color:#c62839">ـضَـ</span><span style="color:#3b3b9e">ـضَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/ta-fatha.mp3?v=20261206b" data-rep="3" aria-label="طَـ"><span style="color:#1b1b1b">طَـ</span><span style="color:#c62839">ـطَـ</span><span style="color:#3b3b9e">ـطَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/zha-fatha.mp3?v=20261206b" data-rep="3" aria-label="ظَـ"><span style="color:#1b1b1b">ظَـ</span><span style="color:#c62839">ـظَـ</span><span style="color:#3b3b9e">ـظَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/ain-fatha.mp3?v=20261206b" data-rep="3" aria-label="عَـ"><span style="color:#1b1b1b">عَـ</span><span style="color:#c62839">ـعَـ</span><span style="color:#3b3b9e">ـعَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/ghain-fatha.mp3?v=20261206b" data-rep="3" aria-label="غَـ"><span style="color:#1b1b1b">غَـ</span><span style="color:#c62839">ـغَـ</span><span style="color:#3b3b9e">ـغَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/f-fatha.mp3?v=20261206b" data-rep="3" aria-label="فَـ"><span style="color:#1b1b1b">فَـ</span><span style="color:#c62839">ـفَـ</span><span style="color:#3b3b9e">ـفَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/q-fatha.mp3?v=20261206b" data-rep="3" aria-label="قَـ"><span style="color:#1b1b1b">قَـ</span><span style="color:#c62839">ـقَـ</span><span style="color:#3b3b9e">ـقَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/k-fatha.mp3?v=20261206b" data-rep="3" aria-label="كَـ"><span style="color:#1b1b1b">كَـ</span><span style="color:#c62839">ـكَـ</span><span style="color:#3b3b9e">ـكَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/l-fatha.mp3?v=20261206b" data-rep="3" aria-label="لَـ"><span style="color:#1b1b1b">لَـ</span><span style="color:#c62839">ـلَـ</span><span style="color:#3b3b9e">ـلَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/m-fatha.mp3?v=20261206b" data-rep="3" aria-label="مَـ"><span style="color:#1b1b1b">مَـ</span><span style="color:#c62839">ـمَـ</span><span style="color:#3b3b9e">ـمَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/n-fatha.mp3?v=20261206b" data-rep="3" aria-label="نَـ"><span style="color:#1b1b1b">نَـ</span><span style="color:#c62839">ـنَـ</span><span style="color:#3b3b9e">ـنَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/ha-fatha.mp3?v=20261206b" data-rep="4" aria-label="هَـ"><span style="color:#1b1b1b">هَـ</span><span style="color:#c62839">ـهَـ</span><span style="color:#3b3b9e">ـهَ</span><span style="color:#1f8a5b">ـهَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/waw-fatha.mp3?v=20261206b" data-rep="2" aria-label="وَ"><span style="color:#1b1b1b">وَ</span><span style="color:#c62839">ـوَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/hamza-fatha.mp3?v=20261206b" data-rep="4" aria-label="ءَ"><span style="color:#1b1b1b">ءَ</span><span style="color:#c62839">ـئَ</span><span style="color:#3b3b9e">ؤَ</span><span style="color:#1f8a5b">ئَ</span></button>
+    <button class="rect" type="button" data-src="../assets/audio/nour/fatha/ya-fatha.mp3?v=20261206b" data-rep="4" aria-label="يَـ"><span style="color:#1b1b1b">يَـ</span><span style="color:#c62839">ـيَـ</span><span style="color:#3b3b9e">ـيَ</span><span style="color:#1f8a5b">ـىَ</span></button>
+  </div>
+  <p class="note"><b>للمعلم:</b> يُعرف المتعلم أن كل مستطيل به ثلاثة أحرف أو أربعة لها صوت واحد لكنها تختلف في الشكل، ويعرف أن الهمزة التي ترسم على نبرة (ئـ) وعلى الواو وعلى الياء تنطق مثل الهمزة المفردة (ء)، ويعرف المتعلم على حروف التفخيم وهي (خص ضغط قظ) وكذلك حرف (الراء) يفخم إذا كان مفتوحًا أو مضمومًا.</p>
+  <div class="foot"><span class="site">طريق الأسرة</span><div class="pg">٦</div><span class="brand">OsraWay.com</span></div>
+</div>
+</div>
+<audio id="player" preload="auto" playsinline webkit-playsinline></audio>
+<div id="playerr" class="err" hidden></div>
+<script>
+(function(){
+  var P=document.getElementById('player'), errBox=document.getElementById('playerr');
+  var CUR=null, queue=[], GAP=150;
+  function err(m){errBox.hidden=false;errBox.textContent=m;}
+  function stopHi(){if(CUR){CUR.classList.remove('playing');CUR=null;}}
+  function playNext(){
+    if(!queue.length){stopHi();return;}
+    var url=queue.shift();
+    P.src=url; P.currentTime=0; P.volume=1;
+    var pr=P.play();
+    if(pr&&pr.catch){pr.catch(function(e){err('الصوت مش راضي يشتغل ('+((e&&e.name)||'error')+') — دوس تاني');queue=[];stopHi();});}
+  }
+  P.addEventListener('ended',function(){ if(queue.length){setTimeout(playNext,GAP);} else {stopHi();} });
+  P.addEventListener('error',function(){err('الملف الصوتي مش بيتحمّل');});
+  document.querySelectorAll('[data-src]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});
+      b.classList.add('playing'); CUR=b; errBox.hidden=true;
+      try{P.pause();}catch(e){}
+      var url=b.getAttribute('data-src'), rep=parseInt(b.getAttribute('data-rep'),10)||1;
+      queue=[]; for(var i=0;i<rep;i++) queue.push(url);
+      playNext();
+    });
+  });
+})();
+</script>
+</body>
+</html>
