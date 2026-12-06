@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نور البيان — الحركات: الحروف بحركة الفتح (ص ٣)</title>
+<style>
+@font-face{font-family:"Shahrazad";src:url("../assets/fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-display:swap}
+:root{--cream:#fdf7ea;--ink:#17233d;--red:#c62839;--pink:#d6336c;--purple:#5b2a86;--teal:#1f7a8c;--blue:#2a6fb0;--line:#a8cfe3;--green:#1f8a5b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#ece6d8;font-family:"Shahrazad",serif;color:var(--ink)}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:10px 10px 18px}
+.hint{font-family:system-ui,sans-serif;font-size:13px;color:#5a6472;background:#fff;border-radius:8px;padding:8px 12px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hint a{color:#1f7a8c;text-decoration:none;white-space:nowrap}
+.page{position:relative;background:var(--cream);border-radius:8px;padding:clamp(10px,2.6vw,20px) clamp(8px,2.6vw,26px) 56px;box-shadow:0 2px 14px rgba(0,0,0,.16)}
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;margin:0 0 clamp(6px,1.6vw,10px)}
+.pills{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.pills.left{align-items:flex-end}
+.pill{font-family:system-ui,sans-serif;font-size:clamp(9px,2.4vw,12px);color:#fff;padding:3px 10px;border-radius:3px;white-space:nowrap}
+.pill.unit{background:#4b2a86}
+.pill.read{background:#1f8a5b}
+.pill.lesson{background:var(--red)}
+.titles{text-align:center}
+.titles h1{font-size:clamp(26px,7vw,42px);color:var(--red);margin:0;font-weight:400;line-height:1.1;white-space:nowrap}
+.titles .sub{font-size:clamp(15px,4.2vw,24px);color:#4b2a86;margin:2px 0 0;line-height:1.25}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.6vw,10px)}
+.card{font-family:inherit;flex:0 0 calc((100% - clamp(6px,1.6vw,10px))/2);background:#fff;border:2px solid var(--line);border-radius:clamp(10px,2vw,16px);padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:row;align-items:stretch;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.card:active{transform:scale(.97)}
+.card .forms{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);background:#fbfdff;flex:0 0 26%}
+.card .forms .fm{display:block;text-align:center;font-size:clamp(15px,4.4vw,22px);line-height:1.5;border-bottom:1px solid #e2eef6;padding:1px 0}
+.card .forms .fm:last-child{border-bottom:0}
+.card .body{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:clamp(3px,1vw,6px)}
+.card .body img{width:100%;height:auto;object-fit:contain}
+.card .body .w{font-size:clamp(16px,4.8vw,24px);line-height:1.3;white-space:nowrap;margin-top:2px}
+.card .body .w b{color:var(--red);font-weight:400}
+.card.playing{box-shadow:0 0 0 4px rgba(31,122,140,.35)}
+.tiles{margin:clamp(10px,2.4vw,16px) 0 0;display:flex;flex-direction:column;gap:clamp(5px,1.4vw,8px)}
+.trow{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1.2vw,7px)}
+.tile{font-family:inherit;flex:0 0 calc((100% - 4*clamp(4px,1.2vw,7px))/5);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+ background:#fdeaf4;border:2px solid #f0a9cd;border-radius:4px;cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.tile:active{transform:scale(.94)}
+.tile span{font-size:clamp(24px,7.4vw,38px);line-height:1}
+.tile.playing{box-shadow:0 0 0 3px rgba(31,122,140,.4)}
+.note{margin:clamp(10px,2.4vw,16px) 0 0;font-size:clamp(13px,2.6vw,18px);line-height:1.9;color:#22304a;text-align:justify}
+.note b{color:var(--red);font-weight:400}
+.err{font-family:system-ui,sans-serif;font-size:13px;color:#fff;background:#c62839;border-radius:6px;padding:8px 12px;margin:10px 0 0}
+.foot{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center}
+.pg{width:40px;height:40px;border:2px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--red)}
+.site{position:absolute;right:clamp(8px,2.6vw,22px);bottom:3px;font-size:clamp(13px,2.6vw,17px);color:#e08a2e}
+.brand{position:absolute;left:clamp(8px,2.6vw,22px);bottom:3px;font-size:clamp(12px,2.4vw,16px);color:var(--blue);font-family:system-ui,sans-serif}
+@media(min-width:620px){
+ .wrap{max-width:min(96vw,860px)}
+ .card{flex:0 0 calc((100% - 2*clamp(6px,1.6vw,10px))/3)}
+ .tile{flex:0 0 calc((100% - 8*clamp(4px,1.2vw,7px))/9)}
+ .card .body img{max-height:150px;width:auto;max-width:100%}
+}
+@media print{body{background:#fff}.page{box-shadow:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hint"><span>دوس على أي صورة أو حرف تسمع صوته</span><a href="noor-index.html">الفهرس ←</a></div>
+<div class="page">
+  <div class="head">
+    <div class="pills"><span class="pill unit">الوحدة الأولى</span><span class="pill read">اقرأ ولا تحفظ</span></div>
+    <div class="titles"><h1>الحركات</h1><p class="sub">١- الحروف بحركة الفتح</p></div>
+    <div class="pills left"><span class="pill lesson">الدرس الأول</span></div>
+  </div>
+  <div class="grid" id="grid">
+    <button class="card" type="button" aria-label="أَقصى" data-src="../assets/audio/nour/l2/01.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">أَ</span><span class="fm" style="color:#c62839">ـأَ</span><span class="fm" style="color:#1f8a5b">ءَ</span></span><span class="body"><img src="assets/img/noor/l2/01.png" alt="أَقصى" loading="eager"><span class="w"><b>أَ</b>قصى</span></span></button>
+    <button class="card" type="button" aria-label="بَيت" data-src="../assets/audio/nour/l2/02.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">بَـ</span><span class="fm" style="color:#c62839">ـبَـ</span><span class="fm" style="color:#1f8a5b">ـبَ</span></span><span class="body"><img src="assets/img/noor/l2/02.png" alt="بَيت" loading="eager"><span class="w"><b>بَ</b>يت</span></span></button>
+    <button class="card" type="button" aria-label="تَمر" data-src="../assets/audio/nour/l2/03.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">تَـ</span><span class="fm" style="color:#c62839">ـتَـ</span><span class="fm" style="color:#1f8a5b">ـةَ ةَ</span></span><span class="body"><img src="assets/img/noor/l2/03.png" alt="تَمر" loading="eager"><span class="w"><b>تَ</b>مر</span></span></button>
+    <button class="card" type="button" aria-label="ثَلاجة" data-src="../assets/audio/nour/l2/04.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">ثَـ</span><span class="fm" style="color:#c62839">ـثَـ</span><span class="fm" style="color:#1f8a5b">ـثَ</span></span><span class="body"><img src="assets/img/noor/l2/04.png" alt="ثَلاجة" loading="eager"><span class="w"><b>ثَ</b>لاجة</span></span></button>
+    <button class="card" type="button" aria-label="جَمل" data-src="../assets/audio/nour/l2/05.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">جَـ</span><span class="fm" style="color:#c62839">ـجَـ</span><span class="fm" style="color:#1f8a5b">ـجَ</span></span><span class="body"><img src="assets/img/noor/l2/05.png" alt="جَمل" loading="eager"><span class="w"><b>جَ</b>مل</span></span></button>
+    <button class="card" type="button" aria-label="حَمامة" data-src="../assets/audio/nour/l2/06.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">حَـ</span><span class="fm" style="color:#c62839">ـحَـ</span><span class="fm" style="color:#1f8a5b">ـحَ</span></span><span class="body"><img src="assets/img/noor/l2/06.png" alt="حَمامة" loading="eager"><span class="w"><b>حَ</b>مامة</span></span></button>
+    <button class="card" type="button" aria-label="خَروف" data-src="../assets/audio/nour/l2/07.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">خَـ</span><span class="fm" style="color:#c62839">ـخَـ</span><span class="fm" style="color:#1f8a5b">ـخَ</span></span><span class="body"><img src="assets/img/noor/l2/07.png" alt="خَروف" loading="eager"><span class="w"><b>خَ</b>روف</span></span></button>
+    <button class="card" type="button" aria-label="دَائرة" data-src="../assets/audio/nour/l2/08.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">دَ</span><span class="fm" style="color:#c62839">ـدَ</span><span class="fm" style="color:#1f8a5b">ـدَ</span></span><span class="body"><img src="assets/img/noor/l2/08.png" alt="دَائرة" loading="eager"><span class="w"><b>دَ</b>ائرة</span></span></button>
+    <button class="card" type="button" aria-label="ذَيل" data-src="../assets/audio/nour/l2/09.mp3?v=20261206a"><span class="forms"><span class="fm" style="color:#4b2a86">ذَ</span><span class="fm" style="color:#c62839">ـذَ</span><span class="fm" style="color:#1f8a5b">ـذَ</span></span><span class="body"><img src="assets/img/noor/l2/09.png" alt="ذَيل" loading="eager"><span class="w"><b>ذَ</b>يل</span></span></button>
+  </div>
+  <div class="tiles" id="tiles">
+    <div class="trow"><button class="tile" type="button" data-src="../assets/audio/nour/fatha/a-fatha.mp3?v=20261206a" aria-label="أَ"><span style="color:#4b2a86">أَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/b-fatha.mp3?v=20261206a" aria-label="بَ"><span style="color:#c62839">بَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/t-fatha.mp3?v=20261206a" aria-label="تَ"><span style="color:#1f8a5b">تَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/th-fatha.mp3?v=20261206a" aria-label="ثَ"><span style="color:#1b1b1b">ثَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/j-fatha.mp3?v=20261206a" aria-label="جَ"><span style="color:#3b3b9e">جَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/h-fatha.mp3?v=20261206a" aria-label="حَ"><span style="color:#c62839">حَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/kh-fatha.mp3?v=20261206a" aria-label="خَ"><span style="color:#1f8a5b">خَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/d-fatha.mp3?v=20261206a" aria-label="دَ"><span style="color:#1b1b1b">دَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/dh-fatha.mp3?v=20261206a" aria-label="ذَ"><span style="color:#3b3b9e">ذَ</span></button></div>
+    <div class="trow"><button class="tile" type="button" data-src="../assets/audio/nour/fatha/j-fatha.mp3?v=20261206a" aria-label="جَـ"><span style="color:#c62839">جَـ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/h-fatha.mp3?v=20261206a" aria-label="حَـ"><span style="color:#1f8a5b">حَـ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/kh-fatha.mp3?v=20261206a" aria-label="خَـ"><span style="color:#3b3b9e">خَـ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/b-fatha.mp3?v=20261206a" aria-label="ـبَ"><span style="color:#c62839">ـبَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/t-fatha.mp3?v=20261206a" aria-label="ـتَ"><span style="color:#1f8a5b">ـتَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/th-fatha.mp3?v=20261206a" aria-label="ـثَ"><span style="color:#1b1b1b">ـثَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/d-fatha.mp3?v=20261206a" aria-label="ـدَ"><span style="color:#3b3b9e">ـدَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/dh-fatha.mp3?v=20261206a" aria-label="ذَ"><span style="color:#c62839">ذَ</span></button><button class="tile" type="button" data-src="../assets/audio/nour/fatha/a-fatha.mp3?v=20261206a" aria-label="ـأَ"><span style="color:#1f8a5b">ـأَ</span></button></div>
+  </div>
+  <p class="note"><b>للمعلم والآباء:</b> الحروف تُقرأ بالفتح (صوت الحرف) ويعرف المتعلم معنى الفتح: أي نفتح الفم عند النطق بالحرف، ويعرف أن الفتحة خط صغير فوق الحرف. يدرب المتعلم على قراءة الحرف بالصورة أعلى الصفحة وبدون صورة أسفل الصفحة. تنبيه: يتم تعريف المتعلم باسم الحرف من خلال الهجاء فنقول مثلاً (باء) فتحة (بَ) جيم فتحة (جَ) وهكذا.</p>
+  <div class="foot"><span class="site">طريق الأسرة</span><div class="pg">٣</div><span class="brand">OsraWay.com</span></div>
+</div>
+</div>
+<audio id="player" preload="auto" playsinline webkit-playsinline></audio>
+<div id="playerr" class="err" hidden></div>
+<script>
+(function(){
+  var P=document.getElementById('player'), errBox=document.getElementById('playerr');
+  var CUR=null;
+  function err(m){errBox.hidden=false;errBox.textContent=m;}
+  function play(btn,url){
+    document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});
+    btn.classList.add('playing'); CUR=btn; errBox.hidden=true;
+    try{P.pause();}catch(e){}
+    P.src=url; P.currentTime=0; P.volume=1;
+    var pr=P.play();
+    if(pr&&pr.catch){pr.catch(function(e){err('الصوت مش راضي يشتغل ('+((e&&e.name)||'error')+') — دوس تاني');});}
+  }
+  P.addEventListener('ended',function(){if(CUR)CUR.classList.remove('playing');CUR=null;});
+  P.addEventListener('error',function(){err('الملف الصوتي مش بيتحمّل');});
+  document.querySelectorAll('[data-src]').forEach(function(b){
+    b.addEventListener('click',function(){play(b,b.getAttribute('data-src'));});
+  });
+})();
+</script>
+</body>
+</html>
