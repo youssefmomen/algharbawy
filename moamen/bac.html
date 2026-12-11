@@ -2037,5 +2037,5 @@ render();
 
 
 window.zoom=zoom;}
-if(window.MMCMS){MMCMS.ready(TR).then(BOOT,function(){BOOT();});}else{BOOT();}
+if(window.MMCMS){MMCMS.ready(((new URLSearchParams(location.search).get('t')==='bac1')?'bac1':'bac2')).then(BOOT,function(){BOOT();});}else{BOOT();}
 </script></body></html>
