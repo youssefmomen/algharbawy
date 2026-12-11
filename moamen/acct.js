@@ -76,7 +76,11 @@ function load(){
 }
 function activate(u){
  user=u;try{localStorage.setItem(FLAG,'1');}catch(e){}
- db.collection('users').doc(u.uid).set({email:u.email||'',role:'student',lastActive:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});
+ var uref=db.collection('users').doc(u.uid),FV=firebase.firestore.FieldValue;
+ uref.get().then(function(d){
+  if(!d.exists)return uref.set({email:u.email||'',role:'student',lastActive:FV.serverTimestamp()});
+  return uref.set({email:u.email||'',lastActive:FV.serverTimestamp()},{merge:true});
+ }).catch(function(){});
  loadProfile().then(function(){return hydrate();}).then(function(h){fire();paintChip();gateOK(h);});}
 function recheck(){return load().then(function(){if(!pending)return !!user;return pending.reload().then(function(){if(pending&&pending.emailVerified){var u=pending;pending=null;activate(u);return true;}return false;});});}
 function resend(){return load().then(function(){if(!pending)throw{code:'auth/user-not-found'};return pending.sendEmailVerification();});}
