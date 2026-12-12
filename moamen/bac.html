@@ -205,7 +205,7 @@ img{-webkit-user-drag:none}
 <div class="mbar" id="mbar" hidden><button class="s" id="prevBtn" type="button">السابق ▸</button><button class="p" id="nextBtn" type="button">التالي ◂</button></div>
 <div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img id="zoom-img"></div>
 
-<script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var f=T==='bac1'?'assets/data/25-bac-tarikh-g1p2.js':'assets/data/25-bac-tarikh.js';document.write('<script src="'+f+'?t='+Math.floor(Date.now()/300000)+'"><\/script>');})();</script>
+<script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var c='t='+Math.floor(Date.now()/300000);if(T!=='bac1'){document.write('<script src="assets/data/25-bac-tarikh.js?'+c+'"><\/script>');return;}var B='assets/data/25-bac-tarikh-g1p2';document.write('<script src="'+B+'.js?'+c+'"><\/script>');var O=['u3','u4','u1','u2'];for(var i=0;i<O.length;i++){document.write('<script src="'+B+'-'+O[i]+'.js?'+c+'"><\/script>');}document.write('<script>(function(){var D=window.BAC_G1P2;if(!D)return;D.B=D.B||{};D.lessons=D.lessons||[];var U=window.BAC_G1P2_UNITS||{},O=D.order||["u3","u4","u1","u2"];for(var i=0;i<O.length;i++){var x=U[O[i]];if(!x)continue;var b=x.B||{},k;for(k in b){if(!(k in D.B))D.B[k]=b[k];}(x.lessons||[]).forEach(function(l){for(var j=0;j<D.lessons.length;j++){if(D.lessons[j].id===l.id)return;}D.lessons.push(l);});}})()<\/script>');})();</script>
 <script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var f=T==='bac1'?'assets/data/25-bac-simplify-g1p2.js':'assets/data/25-bac-simplify.js';document.write('<script src="'+f+'?t='+Math.floor(Date.now()/300000)+'"><\/script>');})();</script>
 <script src="cms.js?v=20261127a"></script>
 <script>
@@ -1747,7 +1747,8 @@ seg8:{cap:"راجع إجاباتك بنفسك",svg:
 '<text x="110" y="146">إعداد موظفين لا مواطنين واعين</text></g></svg>'}
 };
 var TR=(new URLSearchParams(location.search).get('t')==='bac1')?'bac1':'bac2';var D=(TR==='bac1'?window.BAC_G1P2:window.BAC_G2P1);
-var qL=parseInt(new URLSearchParams(location.search).get('lesson')||'',10);
+var qR=(new URLSearchParams(location.search).get('lesson')||'');var qL=parseInt(qR,10);
+if(!(qL>=1&&qL<=D.lessons.length)&&qR){for(var _qi=0;_qi<D.lessons.length;_qi++){if(D.lessons[_qi].id===qR){qL=_qi+1;break;}}}
 var LES=(qL>=1&&qL<=D.lessons.length)?D.lessons[qL-1]:null;
 var STG=LES?D.stages.filter(function(s){return s.id===LES.stage;})[0]:null;
 var PFX=TR==='bac1'?'bac-g1p2-':'bac-g2p1-',IMGD=TR==='bac1'?'assets/book/masr-hadara/L':'assets/book/taw-g2p1/L';var IMG=IMGD+(qL||1)+'/',KEY=LES?(PFX+LES.id):(PFX+'none');
