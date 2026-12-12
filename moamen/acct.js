@@ -173,16 +173,13 @@ function paintChip(){
  else{hd.insertBefore(a,hd.querySelector('.mm-snd')||hd.querySelector('.nhome'));}
 }
 /* lessons need an account: hide the page until we know, then send visitors to login (and back) */
-var GATED=/\/bac\.html$/.test(location.pathname)&&!TEST_OPEN_ALL;
+var GATED=false;
 function loginUrl(){return 'login.html?need=1&next='+encodeURIComponent('bac.html'+location.search);}
 function show(){document.documentElement.style.visibility='';}
 function gateNo(){if(GATED)location.replace(loginUrl());}
 function gateOK(h){if(!GATED)return;if(h){location.reload();return;}show();}
 function wa(){links();trackPage();var f=document.querySelector('footer .fl');if(!f||f.querySelector('.wa'))return;var x=document.createElement('a');x.className='wa';x.href='https://wa.me/201063272601';x.target='_blank';x.rel='noopener';x.textContent='تواصل مع مستر مؤمن على واتساب';f.appendChild(x);}
 function init(){paintChip();wa();if(/login\.html|profile\.html/.test(location.pathname)||GATED||localStorage.getItem(FLAG))load();}
-if(GATED){document.documentElement.style.visibility='hidden';
- if(!localStorage.getItem(FLAG)){location.replace(loginUrl());}
- else{setTimeout(function(){if(document.documentElement.style.visibility==='hidden')show();},12000);load();}}
 window.MM={load:load,hydrate:hydrate,signIn:signIn,signUp:signUp,google:google,signOut:signOut,setTrack:setTrack,track:track,tracks:TRACKS,reset:reset,recheck:recheck,resend:resend,pending:function(){return pending;},saveProfile:saveProfile,onChange:function(f){listeners.push(f);if(auth&&(user||profile))f(user,profile);},err:errMsg,stats:stats,poses:POSES,img:img,avSvg:avSvg,avIds:function(){return PRE.map(function(x,i){return 'st'+(i+1);});},avEnc:avEnc,avDec:avDec,avRand:avRand,AVO:AVO,LIM:LIM,avId:avId,user:function(){return user;},profile:function(){return profile;}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
 })();
