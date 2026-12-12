@@ -191,6 +191,7 @@ main{max-width:720px;margin:0 auto}
 *,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none}
+.ubanner.focus{outline:3px solid var(--gold,#e0a800);outline-offset:4px;border-radius:14px}
 </style><link rel="stylesheet" href="acct.css?v=20261126n"><script src="acct.js?v=20261212a"></script><script src="bubbles.js"></script><script>(function(){var orig=null;function patch(){orig=window.mmBubble;if(!orig)return;window.mmBubble=function(pose,cat,key){var lk="mm-line-"+key;try{var kept=sessionStorage.getItem(lk);if(kept)return kept;}catch(e){}var v=orig(pose,cat,cat);try{sessionStorage.setItem(lk,v);}catch(e){}return v;};}patch();})();</script><link rel="stylesheet" href="fx.css?v=20261126k"><script src="fx.js?v=20261126k" defer></script><script>document.addEventListener("selectstart",function(e){var t=e.target;if(!(t&&t.closest&&t.closest("input,textarea,[contenteditable]")))e.preventDefault();},true);document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&t.closest&&t.closest("input,textarea,[contenteditable]")))e.preventDefault();},true);</script><script src="inter.js?v=2" defer></script><script src="intro.js?v=1" defer></script></head><body>
 <div class="halftone"></div>
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual"}window.scrollTo(0,0);addEventListener("load",function(){window.scrollTo(0,0)});</script>
@@ -205,7 +206,7 @@ img{-webkit-user-drag:none}
 <div class="mbar" id="mbar" hidden><button class="s" id="prevBtn" type="button">السابق ▸</button><button class="p" id="nextBtn" type="button">التالي ◂</button></div>
 <div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img id="zoom-img"></div>
 
-<script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var c='t='+Math.floor(Date.now()/300000);if(T!=='bac1'){document.write('<script src="assets/data/25-bac-tarikh.js?'+c+'"><\/script>');return;}var B='assets/data/25-bac-tarikh-g1p2';document.write('<script src="'+B+'.js?'+c+'"><\/script>');var O=['u3','u4','u1','u2'];for(var i=0;i<O.length;i++){document.write('<script src="'+B+'-'+O[i]+'.js?'+c+'"><\/script>');}document.write('<script>(function(){var D=window.BAC_G1P2;if(!D)return;D.B=D.B||{};D.lessons=D.lessons||[];var U=window.BAC_G1P2_UNITS||{},O=D.order||["u3","u4","u1","u2"];for(var i=0;i<O.length;i++){var x=U[O[i]];if(!x)continue;var b=x.B||{},k;for(k in b){if(!(k in D.B))D.B[k]=b[k];}(x.lessons||[]).forEach(function(l){for(var j=0;j<D.lessons.length;j++){if(D.lessons[j].id===l.id)return;}D.lessons.push(l);});}})()<\/script>');})();</script>
+<script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var c='t='+((new URLSearchParams(location.search).get('r'))||Math.floor(Date.now()/300000));if(T!=='bac1'){document.write('<script src="assets/data/25-bac-tarikh.js?'+c+'"><\/script>');return;}var B='assets/data/25-bac-tarikh-g1p2';document.write('<script src="'+B+'.js?'+c+'"><\/script>');var O=['u3','u4','u1','u2'];for(var i=0;i<O.length;i++){document.write('<script src="'+B+'-'+O[i]+'.js?'+c+'"><\/script>');}document.write('<script>(function(){var D=window.BAC_G1P2;if(!D)return;D.B=D.B||{};D.lessons=D.lessons||[];var U=window.BAC_G1P2_UNITS||{},O=D.order||["u3","u4","u1","u2"];for(var i=0;i<O.length;i++){var x=U[O[i]];if(!x)continue;var b=x.B||{},k;for(k in b){if(!(k in D.B))D.B[k]=b[k];}(x.lessons||[]).forEach(function(l){for(var j=0;j<D.lessons.length;j++){if(D.lessons[j].id===l.id)return;}D.lessons.push(l);});}})()<\/script>');})();</script>
 <script>(function(){var T=new URLSearchParams(location.search).get('t')==='bac1'?'bac1':'bac2';var f=T==='bac1'?'assets/data/25-bac-simplify-g1p2.js':'assets/data/25-bac-simplify.js';document.write('<script src="'+f+'?t='+Math.floor(Date.now()/300000)+'"><\/script>');})();</script>
 <script src="cms.js?v=20261127a"></script>
 <script>
@@ -1749,7 +1750,7 @@ seg8:{cap:"راجع إجاباتك بنفسك",svg:
 var TR=(new URLSearchParams(location.search).get('t')==='bac1')?'bac1':'bac2';var D=(TR==='bac1'?window.BAC_G1P2:window.BAC_G2P1);
 var qR=(new URLSearchParams(location.search).get('lesson')||'');var qL=parseInt(qR,10);
 if(!(qL>=1&&qL<=D.lessons.length)&&qR){for(var _qi=0;_qi<D.lessons.length;_qi++){if(D.lessons[_qi].id===qR){qL=_qi+1;break;}}}
-var LES=(qL>=1&&qL<=D.lessons.length)?D.lessons[qL-1]:null;
+var LES=(qL>=1&&qL<=D.lessons.length)?D.lessons[qL-1]:null;if(qR&&!LES&&!window.__bacRetry){window.__bacRetry=1;try{var _u=new URL(location.href);if(!_u.searchParams.get('r')){_u.searchParams.set('r',Date.now());location.replace(_u.toString());return;}}catch(e){}}
 var STG=LES?D.stages.filter(function(s){return s.id===LES.stage;})[0]:null;
 var PFX=TR==='bac1'?'bac-g1p2-':'bac-g2p1-',IMGD=TR==='bac1'?'assets/book/masr-hadara/L':'assets/book/taw-g2p1/L';var IMG=IMGD+(qL||1)+'/',KEY=LES?(PFX+LES.id):(PFX+'none');
 var S={view:'map',seg:0,sub:0,done:{},seenIntro:false};
@@ -1993,7 +1994,7 @@ function renderList(){
       h+='<div class="ubanner locked"><h2>'+LOCK+' الوحدة '+ar(st.n)+': '+st.title+'</h2><p>هتظهر دروسها هنا أول ما تخلّص اللي قبلها</p></div>';
       return;
     }
-    h+='<div class="ubanner"><h2>الوحدة '+ar(st.n)+': '+st.title+'</h2></div>';
+    h+='<div class="ubanner" data-stage="'+st.id+'"><h2>الوحدة '+ar(st.n)+': '+st.title+'</h2></div>';
     var unitDone=ls.every(function(x){return lessonPc(x.l)===100;});
     ls.forEach(function(x){
       var pc=lessonPc(x.l),done=pc===100;
@@ -2011,6 +2012,8 @@ function renderList(){
   h+='</div>';
   m.innerHTML=h;
   m.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){location.href='bac.html?lesson='+b.dataset.l+'&t='+TR;};});
+  var fu=new URLSearchParams(location.search).get('u');
+  if(fu){var ub=m.querySelector('.ubanner[data-stage="'+fu+'"]');if(ub){setTimeout(function(){ub.scrollIntoView({block:'center'});ub.classList.add('focus');},60);}}
   paintAll();
 }
 function backBtn(){
@@ -2025,7 +2028,7 @@ function renderLocked(){
   var prev=D.lessons[qL-2];
   m.innerHTML='<div class="done-screen"><div class="big"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5 V7.8 a4 4 0 0 1 8 0 v2.7"/></svg></div><h2>الدرس ده لسه مقفول</h2><p>لازم تخلّص «'+(prev?prev.title:'الدرس اللي قبله')+'» كله — الشرح وكل الأسئلة — الأول، وبعدها الدرس ده هيتفتح لوحده.</p></div><div class="navrow"><button class="next" id="toList">ارجع للدروس ◂</button></div>';
   paintAll();window.scrollTo(0,0);
-  document.getElementById('toList').onclick=function(){location.href='bac.html';};
+  document.getElementById('toList').onclick=function(){location.href='bac.html?t='+TR+(LES&&LES.stage?('&u='+LES.stage):'');};
 }
 function render(){
   if(!LES){renderList();backBtn();return;}
