@@ -1808,12 +1808,14 @@ function renderMap(){
   var m=document.getElementById('main');
   var h='<div class="map">';
   var offs=[0,-34,0,34];
+  var hereSet=false;
   LES.segments.forEach(function(sg,i){
-    var done=segDone(i),unlocked=(i===0)||segDone(i-1);
-    var cls=done?'done':(unlocked?'cur':'lock');
-    var inner=done?'✓':(unlocked?ar(i+1):'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');
+    var done=segDone(i);
+    var here=!done&&!hereSet;if(here)hereSet=true;
+    var cls=done?'done':(here?'cur':'');
+    var inner=done?'✓':ar(i+1);
     h+='<div class="node" style="transform:translateX('+offs[i%4]+'px)">';
-    h+='<button class="circle '+cls+'" data-node="'+i+'" '+(unlocked?'':'disabled')+'>'+inner+'</button>';
+    h+='<button class="circle '+cls+'" data-node="'+i+'">'+inner+'</button>';
     h+='<div class="nlabel">'+sg.label.split(':')[0]+'</div>';
     h+='</div>';
     if(i<LES.segments.length-1)h+='<div class="linkline"></div>';
