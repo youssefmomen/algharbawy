@@ -1,4 +1,4 @@
-window.BAC_G1P2_BUILD="20261212d";
+window.BAC_G1P2_BUILD="20261212e";
 window.BAC_G1P2={
 course:{id:"bac-tarikh-g1p2",title:"مصر الحضارة",track:"البكالوريا المصرية — أولى ثانوي"},
 stages:[
