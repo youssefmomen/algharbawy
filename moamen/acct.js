@@ -13,7 +13,7 @@ var PFX='bac-g2p1-',DOM='@phone.mrmoamen.app',FLAG='mm-account';
    لإرجاع القفل والتسجيل: خلّي السطر اللي تحت false وبس. === */
 var TEST_OPEN_ALL=false;window.MM_TEST_OPEN_ALL=TEST_OPEN_ALL;
 var POSES={waving:'مرحبًا',thumbsup:'برافو',pointing:'ركّز',celebrating:'احتفال',trophy:'بطل',tablet:'تابلت',magnifier:'مُدقّق'};
-var TRACKS={bac2:{name:'تانية بكالوريا',live:true},bac1:{name:'أولى بكالوريا',live:false}},auth=null,db=null,loading=null,user=null,pending=null,profile=null,listeners=[];
+var OWNERS=['ysef25132@gmail.com'];var TRACKS={bac2:{name:'تانية بكالوريا',live:true},bac1:{name:'أولى بكالوريا',live:true}},auth=null,db=null,loading=null,user=null,pending=null,profile=null,listeners=[];
 
 /* student avatars: simple hand-drawn SVG faces (no photos of the teacher) */
 var K='#22303c',HC=['#1b1410','#3a2a1c','#6b3f1d','#b5651d','#d9a441','#c0456b','#2b6cb0','#7a4bb0'],SKIN=['#f9d9bd','#f1c9a5','#e8b48a','#c98e66','#8d5a3b','#5e3a26'],
@@ -92,7 +92,7 @@ function setTrack(id){if(!TRACKS[id])return Promise.reject();var u=auth&&auth.cu
 function links(){var t=track(),n=TRACKS[t].name;
  document.querySelectorAll('nav .btn[href^="track.html"],.cta .btn[href^="track.html"],.teach .btn[href^="track.html"]').forEach(function(a){a.setAttribute('href','track.html?t='+t);});
  var h=document.querySelector('.cta .btn[href^="track.html"]');if(h&&/^ابدأ من /.test(h.textContent))h.textContent='ابدأ من '+n;}
-function trackPage(){if(!/\/track\.html$/.test(location.pathname))return;var t=new URLSearchParams(location.search).get('t')||'bac2';if(t==='bac2'||!TRACKS[t])return;
+function trackPage(){if(!/\/track\.html$/.test(location.pathname))return;var t=new URLSearchParams(location.search).get('t')||'bac2';if(t==='bac2'||!TRACKS[t]||TRACKS[t].live)return;
  var c=document.querySelector('.crumbs'),h=document.querySelector('.hero h1'),u=document.getElementById('units'),tb=document.querySelector('.tabs'),dm=document.querySelector('.demo'),sj=document.querySelector('.hero .subj');
  if(c)c.textContent='الرئيسية ‹ المسارات ‹ '+TRACKS[t].name;if(h)h.innerHTML=TRACKS[t].name+'<br><em style="font-style:normal;color:var(--yellow)">قريبًا</em>';if(sj)sj.hidden=true;if(tb)tb.hidden=true;if(dm)dm.hidden=true;
  if(u)u.innerHTML='<div class="hint">المسار ده لسه قيد التجهيز. أول ما ينزل هتلاقيه هنا وتقدمك محفوظ في حسابك.<br><a class="pbtn" href="track.html?t=bac2" style="display:inline-block;width:auto;margin-top:10px;text-decoration:none">روح لتانية بكالوريا</a></div>';}
@@ -109,7 +109,7 @@ function signUp(name,id,pass){var em=toEmail(id);if(!em)return Promise.reject({c
 function google(){return load().then(function(ok){if(!ok)throw{code:'auth/network-request-failed'};return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}).then(function(){return {verified:true};});}
 function reset(id){var em=toEmail(id);if(!em)return Promise.reject({code:'auth/invalid-email'});return load().then(function(ok){if(!ok)throw{code:'auth/network-request-failed'};return auth.sendPasswordResetEmail(em);});}
 function signOut(){return load().then(function(){clearProg();pending=null;return auth.signOut();});}
-function loadProfile(){if(!user)return Promise.resolve(null);return db.collection('users').doc(user.uid).get().then(function(d){profile=d.exists?d.data():{};if(!avDec(profile.avatarId)){var nid=avId(profile,user.uid);profile.avatarId=nid;db.collection('users').doc(user.uid).set({avatarId:nid},{merge:true}).catch(function(){});}return profile;}).catch(function(){profile={};return profile;});}
+function loadProfile(){if(!user)return Promise.resolve(null);return db.collection('users').doc(user.uid).get().then(function(d){profile=d.exists?d.data():{};if(OWNERS.indexOf(String((user&&user.email)||'').toLowerCase())>=0)profile.role='teacher';if(!avDec(profile.avatarId)){var nid=avId(profile,user.uid);profile.avatarId=nid;db.collection('users').doc(user.uid).set({avatarId:nid},{merge:true}).catch(function(){});}return profile;}).catch(function(){profile={};return profile;});}
 function saveProfile(patch){if(!user)return Promise.reject();var p={};if(patch.avatarData!=null){var ad=String(patch.avatarData);if(ad.length>100000)return Promise.reject({code:'big'});p.avatarData=ad?ad:firebase.firestore.FieldValue.delete();}if(patch.name!=null)p.name=String(patch.name).slice(0,100);if(patch.avatarId)p.avatarId=String(patch.avatarId).slice(0,24);
  return db.collection('users').doc(user.uid).set(p,{merge:true}).then(function(){profile=Object.assign(profile||{},p);if(patch.avatarData!=null){if(patch.avatarData)profile.avatarData=patch.avatarData;else delete profile.avatarData;}fire();paintChip();});}
 /* ---- progress lives in the account only. In this tab it sits in sessionStorage (cleared when the tab closes),
