@@ -1,5 +1,27 @@
 <!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=color-scheme content='light dark'><meta name=supported-color-schemes content='light dark'><meta name=darkreader-lock><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261130b"><title>منصة مستر يوسف | اللغة العربية من أولى ابتدائي إلى تالتة إعدادي</title><link rel="stylesheet" href="acct.css?v=20261126k"><script src="acct.js?v=20261126n"></script><script src="cms.js?v=1"></script><link rel="stylesheet" href="fx.css?v=20261126k"><script src="fx.js?v=20261128a" defer></script><script>window.MM_INTER={prefix:'my',selectors:{mascot:'img[src*="mr-youssef"]',node:'.circle[data-node]',tile:'.strip .wrap>div'}};window.MM_HEADS=[];</script><script src="intro.js?v=20261126k" defer></script><script src="heads.js?v=20261126k" defer></script><script src="inter.js?v=2" defer></script><script src="bubbles.js?v=20261126l"></script><link rel="stylesheet" href="theme.css?v=4"><script src="theme.js?v=1"></script><script src="notify.js?v=2" defer></script><script src="board.js?v=1" defer></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffc93c"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="pwa.js?v=20261127-1" defer></script>
+<style>
+/* ===== 2026-12-13: الصفحة الرئيسية تبدأ باختيار المرحلة ===== */
+body[data-view="choose"] .hero .cta .btn.alt{display:none}
+body[data-view="choose"] #how,
+body[data-view="choose"] #about,
+body[data-view="choose"] #parents,
+body[data-view="choose"] .grp{display:none!important}
+body[data-view="stage"] .hero,
+body[data-view="full"] .hero{display:none!important}
+body[data-view="stage"] #grades{padding-top:22px}
+.sbar .sav{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--accent);object-fit:cover;object-position:50% 8%;box-shadow:2px 2px 0 var(--sh)}
+@media(max-width:760px){
+ body[data-view="choose"] .hero .wrap{padding-bottom:12px}
+ body[data-view="choose"] .hero p{margin:6px 0 10px}
+ body[data-view="choose"] .hero .cta{display:none}
+ body[data-view="choose"] .hero .char img{height:172px;width:auto;max-width:100%;object-fit:contain;margin-top:20px}
+ body[data-view="choose"] .hero .bubble{font-size:11px;max-width:138px;padding:7px 11px}
+ body[data-view="choose"] .grades .sh{margin-bottom:18px}
+ body[data-view="stage"] #grades{padding-top:12px}
+}
+</style>
 </head><body>
+<script>(function(){var h=String(location.hash||'').replace(/^#/,'');var sec=/^(how|about|parents)$/.test(h);var st=/^(stage-)?(primary|prep|azhar)$/.test(h)||/^g[1-9](az)?$/.test(h);document.body.setAttribute('data-view',sec?'full':(st?'stage':'choose'));})();</script>
 <nav><div class="wrap"><a class="brand" href="index.html"><span class="dm"><b>ي</b></span>منصة مستر يوسف</a><ul><li><a href="index.html" aria-current="page">الرئيسية</a></li><li><a href="index.html#grades">الصفوف</a></li><li><a href="index.html#how">كيف نشرح</a></li><li><a href="index.html#parents">لولي الأمر</a></li></ul><a class="btn" href="#grades">ابدأ المذاكرة</a></div></nav>
 
 <div class="hero"><div class="wrap"><div class="htxt"><h1 data-go="track.html?t=g1" role="link" tabindex="0" title="ابدأ المذاكرة">اللغة العربية ببساطة،<br><em>دون عناء</em></h1><p>شرح مبسّط لكل درس من أولى ابتدائي إلى تالتة إعدادي.</p><div class="cta"><a class="btn" href="#grades">اختر مرحلتك وابدأ</a><a class="btn alt" href="#how">كيف نشرح</a></div></div>
@@ -18,7 +40,7 @@
 </div>
 
 <div class="sview" id="sview">
-<div class="sbar"><button class="sback" id="sback" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>كل المراحل</button><b id="sname">المرحلة الابتدائية</b></div>
+<div class="sbar"><button class="sback" id="sback" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>كل المراحل</button><img class="sav" src="assets/img/mr-youssef-wave.png" alt="" aria-hidden="true"><b id="sname">المرحلة الابتدائية</b></div>
 
 <div class="rows" data-panel="primary">
 <a class="row live" id="g1" href="track.html?t=g1"><span class="n">١</span><div><b>أولى ابتدائي</b><span>حروف · قراءة · تدريبات</span></div><span class="chip">متاح الآن</span><span class="btn">ادخل</span></a>
@@ -72,7 +94,7 @@ var sh=document.querySelector('#grades .sh');
 var how=document.getElementById('how');
 function show(st,focus){
  if(!NAMES[st])return false;
- gate.hidden=true;view.hidden=false;if(sh)sh.hidden=true;if(how)how.hidden=true;
+ gate.hidden=true;view.hidden=false;if(sh)sh.hidden=true;document.body.setAttribute('data-view','stage');
  panels.forEach(function(p){p.hidden=(p.getAttribute('data-panel')!==st);});
  if(nameEl)nameEl.textContent=NAMES[st];
  try{localStorage.setItem('my-stage',st);}catch(e){}
@@ -80,7 +102,7 @@ function show(st,focus){
  return true;
 }
 function reset(){
- gate.hidden=false;view.hidden=true;if(sh)sh.hidden=false;if(how)how.hidden=false;
+ gate.hidden=false;view.hidden=true;if(sh)sh.hidden=false;document.body.setAttribute('data-view','choose');
  panels.forEach(function(p){p.hidden=true;});
  try{localStorage.removeItem('my-stage');}catch(e){}
 }
@@ -97,7 +119,17 @@ gate.addEventListener('click',function(e){
 });
 if(back)back.addEventListener('click',function(){reset();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}var t=document.getElementById('grades');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
 window.addEventListener('hashchange',fromHash);
-if(!fromHash()){gate.hidden=false;view.hidden=true;if(sh)sh.hidden=false;if(how)how.hidden=false;panels.forEach(function(p){p.hidden=true;});}
+[].forEach.call(document.querySelectorAll('nav ul a'),function(a){
+ var m=String(a.getAttribute('href')||'').match(/#(how|about|parents)$/);if(!m)return;
+ a.addEventListener('click',function(e){
+  if(document.body.getAttribute('data-view')!=='choose')return;
+  e.preventDefault();document.body.setAttribute('data-view','full');
+  var el=document.getElementById(m[1]);
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);
+  try{history.replaceState(null,'','index.html#'+m[1]);}catch(err){}
+ });
+});
+if(!fromHash()){gate.hidden=false;view.hidden=true;if(sh)sh.hidden=false;panels.forEach(function(p){p.hidden=true;});}
 })();
 </script>
 </body></html>
