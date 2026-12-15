@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4EA8DE">
+<title>حصة اليوم: البيت والغراب</title>
+<style>
+  :root{
+    --sky:#8FD3F4;
+    --sky2:#4EA8DE;
+    --sun:#FFD166;
+    --orange:#FFB703;
+    --orange2:#F48C06;
+    --cream:#FFF8EC;
+    --paper:#FFFFFF;
+    --ink:#2E2419;
+    --ink2:#6B5B45;
+    --teal:#2A9D8F;
+    --line:#FFE3B0;
+    --line2:#F3D7A6;
+    --red:#E4572E;
+    --green:#3FA34D;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;
+    background:
+      radial-gradient(700px 380px at 100% -6%, #FFF1C9 0%, transparent 62%),
+      radial-gradient(700px 400px at 0% 102%, #E4F6FF 0%, transparent 60%),
+      var(--cream);
+    color:var(--ink);
+    line-height:1.9;
+    font-size:20px;
+    font-weight:600;
+    -webkit-text-size-adjust:100%;
+  }
+  /* ===== header ===== */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg,var(--sky) 0%, var(--sky2) 100%);
+    color:#10394F;
+    padding:12px 14px 10px;
+    box-shadow:0 8px 20px rgba(78,168,222,.35);
+    border-bottom:4px solid #fff;
+  }
+  .headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1050px;margin:0 auto}
+  .brand{font-weight:800;font-size:22px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .brand .sun{font-size:24px;filter:drop-shadow(0 2px 0 rgba(255,255,255,.7))}
+  .brand small{font-weight:700;font-size:15px;background:#fff;color:#1B6C8F;padding:3px 12px;border-radius:99px}
+  .stats{display:flex;gap:8px;align-items:center}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:3px solid #FFE9AE;
+    padding:6px 14px;border-radius:99px;font-size:18px;font-weight:800;color:#B36B00;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    box-shadow:0 4px 0 #FFE9AE;
+  }
+  .chip b{font-weight:900}
+  .barwrap{max-width:1050px;margin:10px auto 0;height:12px;border-radius:99px;background:#fff;overflow:hidden;border:3px solid #fff}
+  .barwrap i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--orange));transition:width .35s ease;border-radius:99px}
+  /* ===== layout ===== */
+  main{max-width:1050px;margin:0 auto;padding:20px 14px 140px}
+  .step{display:none;animation:fade .3s ease}
+  .step.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--paper);border:4px solid var(--line);border-radius:28px;
+    padding:20px 18px 18px;box-shadow:0 10px 0 #F6E7CC, 0 14px 26px rgba(180,140,60,.12);
+    margin-bottom:18px;
+  }
+  .card.soft{background:linear-gradient(180deg,#FFFDF6,#FFF4DC)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:16px;color:#8A5A00;background:#FFF1C9;border:3px solid #FFE09B;
+    padding:4px 14px;border-radius:99px;margin-bottom:10px;font-weight:800
+  }
+  h1{font-size:clamp(26px,4vw,36px);margin:.1em 0 .35em;line-height:1.5;font-weight:900}
+  h2{font-size:clamp(23px,3.2vw,30px);margin:.1em 0 .4em;line-height:1.55;color:#B35C00;font-weight:900}
+  h3{font-size:21px;margin:1em 0 .4em;color:var(--teal);font-weight:900}
+  p{margin:.5em 0}
+  .muted{color:var(--ink2);font-size:17px;font-weight:600}
+  ul,ol{margin:.4em 0 .7em;padding-inline-start:1.4em}
+  li{margin:.3em 0}
+  /* verse */
+  .verse{
+    background:linear-gradient(180deg,#FFF6DA,#FFEFC2);
+    border:5px dashed #FFC24B;border-radius:26px;
+    padding:22px 16px;text-align:center;margin:12px 0 16px;
+    box-shadow:0 8px 0 #F3D79A;
+  }
+  .verse .line{
+    font-size:clamp(22px,4.2vw,34px);line-height:2;font-weight:900;color:#7A3E00;
+    text-wrap:balance;
+  }
+  .verse .sep{color:#E89A00;margin:8px 0;font-size:18px;line-height:1.2}
+  .who{font-size:16px;color:var(--ink2);margin-top:10px}
+  /* buttons */
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:19px;font-weight:900;
+    padding:13px 24px;border-radius:18px;transition:transform .08s ease, filter .15s;
+    min-height:56px;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:none!important}
+  .btn.primary{background:linear-gradient(180deg,#59C3F0,#2E9BD6);color:#fff;box-shadow:0 6px 0 #1F7BAE}
+  .btn.gold{background:linear-gradient(180deg,#FFD766,#FFB703);color:#5A3B00;box-shadow:0 6px 0 #D99400}
+  .btn.ghost{background:#fff;border:3px solid var(--line2);color:#B35C00;box-shadow:0 5px 0 #F3DFBE}
+  .btn.small{font-size:17px;padding:10px 16px;border-radius:14px;min-height:48px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  /* bottom nav */
+  nav.bottom{
+    position:fixed;inset-inline:0;bottom:0;z-index:25;
+    background:rgba(255,248,236,.97);
+    border-top:4px solid var(--line);padding:10px 14px;
+  }
+  .navrow{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
+  .dot{width:12px;height:12px;border-radius:99px;background:#F0DFC0;border:0;padding:0;cursor:pointer}
+  .dot.on{background:var(--orange);transform:scale(1.4)}
+  .dot.done{background:var(--sun)}
+  /* timer */
+  .timerbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .timerbar .t{
+    font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;
+    background:#E7F7FF;border:3px solid #BEE6F8;border-radius:14px;padding:5px 14px;color:#12668F
+  }
+  .timerbar .t.over{background:#FFEDE6;border-color:#F7C2AE;color:var(--red)}
+  /* MCQ */
+  .q{border-top:3px dotted var(--line);padding-top:16px;margin-top:16px}
+  .q:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+  .qtext{font-weight:900;font-size:21px;margin-bottom:12px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    text-align:start;background:#fff;border:3px solid var(--line2);border-radius:18px;
+    padding:14px 16px;font-size:19px;font-weight:700;font-family:inherit;cursor:pointer;
+    color:var(--ink);line-height:1.6;box-shadow:0 4px 0 #F3E3C8;transition:.12s;
+    min-height:56px;
+  }
+  .opt:hover{border-color:#FFC24B;background:#FFFCF2}
+  .opt.right{border-color:var(--green);background:#E9F9EC;box-shadow:0 4px 0 #BEE6C4}
+  .opt.wrong{border-color:var(--red);background:#FFEEE9;box-shadow:0 4px 0 #F6C9BB}
+  .opt:disabled{cursor:default}
+  .fb{font-size:18px;margin-top:10px;padding:12px 15px;border-radius:16px;display:none;font-weight:800}
+  .fb.show{display:block;animation:pop .45s ease}
+  .fb.ok{background:#E9F9EC;border:3px solid #BEE6C4;color:#1E6B2C}
+  .fb.no{background:#FFEEE9;border:3px solid #F6C9BB;color:#A33A18}
+  @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+  /* word game */
+  .bank,.target{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;padding:12px;border-radius:18px}
+  .bank{background:#FFF1D6;border:4px dashed #F5CE8A}
+  .target{background:#fff;border:4px solid var(--line);align-items:center}
+  .word{
+    font-size:21px;font-weight:900;padding:10px 18px;border-radius:14px;cursor:pointer;
+    background:#fff;border:3px solid #F5CE8A;color:#8A4B00;font-family:inherit;
+    box-shadow:0 4px 0 #F3DFBE;transition:.12s;min-height:52px;
+  }
+  .word:hover{background:#FFF8E6}
+  .word.used{opacity:.3;pointer-events:none}
+  .target .word{background:#E7F7FF;border-color:#BEE6F8;color:#12668F;box-shadow:0 4px 0 #CFEAF7}
+  .placeholder{color:#B9A98C;font-size:17px;padding:8px}
+  /* fill blanks */
+  .blankline{font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:2.3;text-align:center;margin:10px 0 18px;color:#7A3E00}
+  .slot{
+    display:inline-block;min-width:110px;padding:2px 12px;margin:0 4px;
+    border-bottom:5px solid var(--orange);color:#12668F;text-align:center;cursor:pointer;
+  }
+  .slot.empty{color:#C0B49C}
+  .slot.right{border-color:var(--green);color:#1E6B2C}
+  .slot.wrong{border-color:var(--red);color:#A33A18}
+  /* inputs */
+  textarea,input[type=text]{
+    width:100%;font-family:inherit;font-size:19px;font-weight:600;line-height:1.9;color:var(--ink);
+    background:#FFFDF7;border:3px solid var(--line2);border-radius:16px;padding:12px 14px;resize:vertical;
+  }
+  textarea:focus,input[type=text]:focus{outline:none;border-color:#FFC24B;background:#fff}
+  .five{display:grid;gap:11px;margin-top:10px}
+  .five .row{display:flex;gap:10px;align-items:center}
+  .five .num{
+    flex:0 0 40px;height:40px;border-radius:99px;background:#FFE9AE;color:#8A5A00;
+    display:grid;place-items:center;font-weight:900;font-size:18px;border:3px solid #FFD166
+  }
+  /* drawing */
+  .canvaswrap{position:relative;border-radius:20px;overflow:hidden;border:4px solid var(--line);background:#fff;box-shadow:0 8px 0 #F3E3C8}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#fff}
+  .tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  .swatch{width:40px;height:40px;border-radius:99px;border:4px solid #fff;box-shadow:0 0 0 3px var(--line2);cursor:pointer;padding:0}
+  .swatch.on{box-shadow:0 0 0 5px var(--orange)}
+  /* misc */
+  details{background:#FFF6E3;border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:12px}
+  details summary{cursor:pointer;font-weight:900;color:#B35C00;font-size:19px}
+  .starline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:3px dotted var(--line)}
+  .hint{background:#E7F7FF;border:3px solid #BEE6F8;border-radius:18px;padding:12px 15px;font-size:18px;margin:12px 0;color:#0F5A7D}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.two{grid-template-columns:1fr}}
+  .qitem{background:#FFFDF7;border:3px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+  .qitem b{color:#B35C00}
+  .done-msg{text-align:center;padding:28px 14px}
+  .big-stars{font-size:46px;line-height:1.3;letter-spacing:4px}
+  a{color:#12668F}
+  .pdfbtn{display:inline-block;background:#E7F7FF;border:3px solid #BEE6F8;border-radius:16px;padding:12px 18px;text-decoration:none;color:#0F5A7D;font-weight:900;font-size:19px;margin-top:8px;box-shadow:0 4px 0 #CFEAF7}
+  .lesson-plan{display:grid;gap:8px;margin:10px 0 0}
+  .lesson-plan .p{display:flex;justify-content:space-between;gap:10px;font-size:17px;border-bottom:3px dotted var(--line);padding-bottom:6px}
+  .lesson-plan .p span:last-child{color:#B35C00;font-weight:900;white-space:nowrap}
+  .ico{font-size:1.1em}
+  .iconrow{display:flex;gap:10px;justify-content:center;font-size:34px;margin:6px 0 4px}
+  @media(max-width:520px){
+    body{font-size:19px}
+    .brand{font-size:19px}
+    .chip{font-size:16px;padding:5px 11px}
+    .card{padding:16px 14px;border-radius:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="headrow">
+    <div class="brand"><span class="sun">☀️</span> حصة اليوم <small>البيت والغراب</small></div>
+    <div class="stats">
+      <div class="chip">⭐ <b id="starCount">0</b></div>
+      <div class="chip">⏱ <b id="clock">00:00</b></div>
+    </div>
+  </div>
+  <div class="barwrap"><i id="progressBar"></i></div>
+</header>
+
+<main id="main">
+
+<!-- ============ 0 ============ -->
+<section class="step on" data-min="5" data-title="سؤال افتتاحي">
+  <div class="card">
+    <span class="kicker"><span class="ico">💬</span> ١ · خمس دقائق</span>
+    <h1>ما أجمل شيء حدث لك اليوم؟</h1>
+    <div class="iconrow">🙂 🌟 🍰</div>
+    <p class="muted">يبدأ هو الكلام، وأنت تسمع فقط. لا تقاطع، ولا تصحّح.</p>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+    <div class="hint">كلّما تكلّم هو أكثر، بقي معك أطول. اسأله سؤالًا واحدًا ثم اصمت.</div>
+    <details>
+      <summary>أسئلة احتياطية إن توقّف</summary>
+      <ul>
+        <li>ما الشيء الذي أضحكك اليوم؟</li>
+        <li>من قابلت اليوم وكان لطيفًا معك؟</li>
+        <li>ما الشيء الذي فعلته أنت وأعجبك؟</li>
+      </ul>
+    </details>
+    <div class="starline">
+      <button class="btn gold small" data-star="1">⭐ أضف نجمة</button>
+      <span class="muted">نجمة على كل إجابة يحكيها بنفسه.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="step" data-min="10" data-title="البيت">
+  <div class="card">
+    <span class="kicker"><span class="ico">📖</span> ٢ · عشر دقائق</span>
+    <h2>البيت الذي نحفظه اليوم</h2>
+    <div class="verse">
+      <div class="line">فَخُذْ مِنْ سُرُورٍ مَا اسْتَطَعْتَ وَفُزْ بِهِ</div>
+      <div class="sep">◆ ◆ ◆</div>
+      <div class="line">فَإِنَّ النَّاسَ قِسْمًا شِدَّةٌ وَرَخَاءُ</div>
+    </div>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+
+    <h3>خطوات القراءة</h3>
+    <ol>
+      <li>اقرأ البيت مرّة واحدة قراءة واضحة، وهو يتابع بأصبعه على الكلمات.</li>
+      <li>اقرأه مرّة ثانية وهو يردّد وراءك شطرًا شطرًا.</li>
+      <li>اقرأه ثالثة معه بصوت واحد.</li>
+      <li>ثم اقرأه هو منفردًا، وسجّل صوته واسمعه معه.</li>
+    </ol>
+    <div class="hint">السماع أقوى من الشرح: صوته وهو يردّد يثبّت البيت أكثر من عشر دقائق كلام.</div>
+
+    <h3>شرح البيت في سطرين</h3>
+    <p>الدنيا ليست فرحًا كلّها ولا تعبًا كلّها؛ فيها شدّة وفيها رخاء. فإذا جاءك الفرح فخُذه وافرح به، واصبر إذا جاءتك الشدّة. وفي الفرح احمد الله، وفي الشدّة اصبر وارجُ ثوابه.</p>
+
+    <h3>المفردات: اختر المعنى الصحيح</h3>
+    <div id="mcq"></div>
+
+    <div class="starline">
+      <button class="btn gold small" data-star="2">⭐ أضف نجمتين</button>
+      <span class="muted">نجمتان: واحدة للقراءة، وواحدة للإجابات الصحيحة.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="step" data-min="5" data-title="لعبة الترتيب">
+  <div class="card">
+    <span class="kicker"><span class="ico">🧩</span> ٣ · خمس دقائق</span>
+    <h2>رتّب كلمات البيت</h2>
+    <p class="muted">اضغط الكلمات بالترتيب الصحيح، من أوّل الشطر إلى آخره. واضغط كلمة في السطر لتُعيدها.</p>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+
+    <h3>الشطر الأول</h3>
+    <div class="target" id="target1"><span class="placeholder">اضغط الكلمات هنا بالترتيب…</span></div>
+    <div class="bank" id="bank1"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary small" id="check1">✔ تحقّق</button>
+      <button class="btn ghost small" id="reset1">↺ من جديد</button>
+    </div>
+    <div class="fb" id="fb1"></div>
+
+    <h3>الشطر الثاني</h3>
+    <div class="target" id="target2"><span class="placeholder">اضغط الكلمات هنا بالترتيب…</span></div>
+    <div class="bank" id="bank2"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary small" id="check2">✔ تحقّق</button>
+      <button class="btn ghost small" id="reset2">↺ من جديد</button>
+    </div>
+    <div class="fb" id="fb2"></div>
+
+    <div class="starline">
+      <button class="btn gold small" data-star="2">⭐ أضف نجمتين</button>
+      <span class="muted">نجمة لكل شطر يرتّبه بنفسه.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="step" data-min="5" data-title="الفراغات">
+  <div class="card">
+    <span class="kicker"><span class="ico">✏️</span> ٤ · خمس دقائق</span>
+    <h2>املأ الفراغين</h2>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+
+    <div class="blankline">
+      فَخُذْ مِنْ <span class="slot empty" id="slot1">……</span> مَا اسْتَطَعْتَ وَ<span class="slot empty" id="slot2">……</span> بِهِ
+    </div>
+    <div class="bank" id="bank3" style="justify-content:center"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn primary small" id="checkFill">✔ تحقّق</button>
+      <button class="btn ghost small" id="resetFill">↺ من جديد</button>
+    </div>
+    <div class="fb" id="fbFill"></div>
+
+    <div class="hint">اجعله هو الذي يختار ويقول الكلمة بصوت عالٍ قبل أن يضغطها.</div>
+    <div class="starline">
+      <button class="btn gold small" data-star="1">⭐ أضف نجمة</button>
+      <span class="muted">نجمة على الإكمال الصحيح من أوّل محاولة.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="step" data-min="5" data-title="استراحة حركة">
+  <div class="card soft">
+    <span class="kicker"><span class="ico">🏃</span> ٥ · خمس دقائق</span>
+    <h1>قُمْ وأَحْضِرْ شَيْئًا مِنَ الغُرْفَةِ</h1>
+    <div class="iconrow">🏃 🚪 🎒</div>
+    <p>اضبط المؤقّت على دقيقة، واطلب منه شيئًا محدّدًا: شيئًا أحمر، أو شيئًا صغيرًا يدخل في يده، أو كتابًا.</p>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+    <h3>لماذا نستريح هنا؟</h3>
+    <p>الجسم الذي يتحرّك كل ربع ساعة لا يملّ. الاستراحة ليست مكافأة، بل جزء من الحصة.</p>
+    <ul>
+      <li>أحضر شيئًا أزرق.</li>
+      <li>أحضر شيئًا يبدأ اسمه بحرف الميم.</li>
+      <li>قف على قدم واحدة عشر ثوانٍ.</li>
+    </ul>
+    <div class="starline">
+      <button class="btn gold small" data-star="1">⭐ أضف نجمة</button>
+      <span class="muted">نجمة على النشاط الحركي.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="step" data-min="15" data-title="قصة الغراب">
+  <div class="card">
+    <span class="kicker"><span class="ico">🐦</span> ٦ · خمس عشرة دقيقة</span>
+    <h2>الغراب</h2>
+    <div class="iconrow">🐦 🍰 🖤</div>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+    <a class="pdfbtn" href="https://drive.google.com/file/d/11DO0gCfeVCxkbNAnGxOC1-r1OYko8-_s/view" target="_blank" rel="noopener">📖 افتح ملف القصة (١٢ صفحة)</a>
+
+    <h3>ملخّص القصة للمعلّم</h3>
+    <p>آدم يأكل كعكة في حديقة البيت، فيرى غرابًا أسود ينعق، فيعطيه قطعة كعك. يسأل الغرابُ: لماذا لا يحبّني الناس ولا يطعمونني؟ فيسأل آدمُ أمّه وجدّته وأباه وأخاه، ولكلّ واحد سبب. يغيّر الغراب نفسه: يترك النعيق والسرقة ونقر العصافير، ثم يظهر لكلّ واحد سبب جديد. وفي النهاية يقول له آدم: أنا أحبّك وسأظلّ أطعمك كعكًا.</p>
+
+    <h3>وقفات التوقّع: اسأله عند كل صفحة</h3>
+    <div class="qlist">
+      <div class="qitem"><b>ماذا سيفعل الغراب بعد ذلك؟</b> — اسأله قبل أن تقلب الصفحة، واسمعه يتوقّع، ثم اقلب.</div>
+      <div class="qitem"><b>لماذا قالت الأمّ ذلك؟</b> — دعْه يشرح السبب بكلماته.</div>
+      <div class="qitem"><b>وماذا سيقول الجدّة؟</b> — كلّ صفحة سؤال توقّع واحد.</div>
+      <div class="qitem"><b>هل تغيّر الغراب فعلًا؟ وما الذي تغيّر فيه؟</b> — عند منتصف القصة.</div>
+    </div>
+
+    <div class="hint">خليه هو يعمل صوت الغراب، ويعطي كلّ واحد في العائلة صوتًا مختلفًا.</div>
+
+    <h3>سؤالان بعد القصة</h3>
+    <div style="margin-top:6px">
+      <p><b>١. هل يتغيّر الإنسان لكي يحبّه الناس؟</b></p>
+      <textarea rows="3" placeholder="اكتب كلماته هنا إن أردت…"></textarea>
+      <p style="margin-top:14px"><b>٢. من يحبّك كما أنت؟</b></p>
+      <textarea rows="3" placeholder="اكتب كلماته هنا إن أردت…"></textarea>
+    </div>
+    <div class="starline">
+      <button class="btn gold small" data-star="3">⭐ أضف ٣ نجوم</button>
+      <span class="muted">نجوم على التوقّع، والأصوات، والإجابة عن السؤالين.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="step" data-min="5" data-title="احكِ في خمس جمل">
+  <div class="card">
+    <span class="kicker"><span class="ico">🗣️</span> ٧ · خمس دقائق · أهمّ تمرين</span>
+    <h2>احكِ القصة في خمس جمل</h2>
+    <p class="muted">هو يحكي، وأنت تكتب ما يقوله فقط. لا تصحّح أثناء الحكي؛ صحّح بعده.</p>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+    <div class="five" id="five">
+      <div class="row"><span class="num">١</span><input type="text" placeholder="في البداية…"></div>
+      <div class="row"><span class="num">٢</span><input type="text" placeholder="ثم…"></div>
+      <div class="row"><span class="num">٣</span><input type="text" placeholder="ثم…"></div>
+      <div class="row"><span class="num">٤</span><input type="text" placeholder="ثم…"></div>
+      <div class="row"><span class="num">٥</span><input type="text" placeholder="وفي النهاية…"></div>
+    </div>
+    <p class="muted" id="fiveCount" style="margin-top:12px">اكتبت ٠ من ٥ جمل.</p>
+    <div class="starline">
+      <button class="btn gold small" data-star="3">⭐ أضف ٣ نجوم</button>
+      <span class="muted">أعلى نجوم الحصة على هذا التمرين.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="step" data-min="5" data-title="ارسم الغراب">
+  <div class="card">
+    <span class="kicker"><span class="ico">🎨</span> ٨ · خمس دقائق</span>
+    <h2>ارسم الغراب</h2>
+    <p class="muted">لوحة بسيطة: اختر لونًا وارسم بإصبعه أو بالفأرة. الرسم في آخر الحصة يثبّت الصورة في ذاكرته.</p>
+    <div class="timerbar">
+      <span class="t" data-timer>00:00</span>
+      <button class="btn ghost small" data-tstart>▶ المؤقّت</button>
+      <button class="btn ghost small" data-treset>↺ تصفير</button>
+    </div>
+    <div class="tools">
+      <button class="swatch on" data-color="#1B1B1B" style="background:#1B1B1B" title="أسود"></button>
+      <button class="swatch" data-color="#7A5C3E" style="background:#7A5C3E" title="بنّي"></button>
+      <button class="swatch" data-color="#FFB703" style="background:#FFB703" title="برتقالي"></button>
+      <button class="swatch" data-color="#3FA34D" style="background:#3FA34D" title="أخضر"></button>
+      <button class="swatch" data-color="#2E9BD6" style="background:#2E9BD6" title="أزرق"></button>
+      <button class="swatch" data-color="#E4572E" style="background:#E4572E" title="أحمر"></button>
+      <span style="width:8px"></span>
+      <button class="btn ghost small" data-size="3">رفيع</button>
+      <button class="btn ghost small" data-size="8">متوسط</button>
+      <button class="btn ghost small" data-size="18">سميك</button>
+      <span style="flex:1"></span>
+      <button class="btn ghost small" id="clearCanvas">🧽 مسح</button>
+      <button class="btn primary small" id="saveCanvas">💾 حفظ الرسم</button>
+    </div>
+    <div class="canvaswrap"><canvas id="board" width="1000" height="620"></canvas></div>
+    <div class="starline">
+      <button class="btn gold small" data-star="1">⭐ أضف نجمة</button>
+      <span class="muted">نجمة على الرسم.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="step" data-min="2" data-title="النقاط والوعد">
+  <div class="card done-msg">
+    <span class="kicker"><span class="ico">⭐</span> ٩ · النقاط والوعد</span>
+    <h1>أحسنتَ اليوم</h1>
+    <p class="big-stars" id="finalStars">⭐</p>
+    <p style="font-size:23px">مجموع النجوم: <b id="finalCount">0</b></p>
+    <div class="card soft" style="text-align:start;margin-top:18px">
+      <h3 style="margin-top:0">الوعد بالحصة القادمة</h3>
+      <p>في الحصة القادمة: يحكي القصة من ذاكرته في خمس جمل، ويقرأ البيت من غير أن تساعده، ويأتينا بشيء جديد رسمه بنفسه.</p>
+      <h3>الواجب</h3>
+      <p>يسمع تسجيل البيت بصوته مرّة كل يوم، ويحكي القصة لأحد في البيت.</p>
+    </div>
+    <details style="text-align:start">
+      <summary>خطة الحصة كاملة (للرجوع السريع)</summary>
+      <div class="lesson-plan">
+        <div class="p"><span>سؤال افتتاحي</span><span>٥ دقائق</span></div>
+        <div class="p"><span>البيت: قراءة وشرح</span><span>١٠ دقائق</span></div>
+        <div class="p"><span>لعبة ترتيب الكلمات</span><span>٥ دقائق</span></div>
+        <div class="p"><span>فراغات البيت</span><span>٥ دقائق</span></div>
+        <div class="p"><span>استراحة حركة</span><span>٥ دقائق</span></div>
+        <div class="p"><span>قصة الغراب</span><span>١٥ دقيقة</span></div>
+        <div class="p"><span>يحكي القصة في خمس جمل</span><span>٥ دقائق</span></div>
+        <div class="p"><span>يرسم الغراب والنقاط</span><span>٥ دقائق</span></div>
+      </div>
+    </details>
+    <div class="starline" style="justify-content:center;border-top:0">
+      <button class="btn gold small" data-star="1">⭐ نجمة إضافية</button>
+      <button class="btn ghost small" id="restart">↺ ابدأ من جديد</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom">
+  <div class="navrow">
+    <button class="btn ghost" id="prevBtn">↩ السابق</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn primary" id="nextBtn">التالي ↪</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- steps nav ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var dotsBox = document.getElementById('dots');
+  var bar = document.getElementById('progressBar');
+  var idx = 0;
+
+  steps.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.className = 'dot';
+    b.setAttribute('aria-label','فقرة '+(i+1));
+    b.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function go(i){
+    if(i<0 || i>=steps.length) return;
+    steps[idx].classList.remove('on');
+    idx = i;
+    steps[idx].classList.add('on');
+    dots.forEach(function(d,k){ d.className = 'dot' + (k===idx?' on':(k<idx?' done':'')); });
+    bar.style.width = ((idx)/(steps.length-1)*100) + '%';
+    document.getElementById('prevBtn').disabled = (idx===0);
+    document.getElementById('nextBtn').textContent = (idx===steps.length-1) ? 'تمّت الحصة ✔' : 'التالي ↪';
+    window.scrollTo({top:0,behavior:'smooth'});
+    resetTimer();
+    if(idx===steps.length-1){ document.getElementById('finalCount').textContent = stars; }
+  }
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(idx < steps.length-1) go(idx+1);
+  });
+  document.getElementById('prevBtn').addEventListener('click', function(){ go(idx-1); });
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowLeft') go(idx+1);
+    if(e.key==='ArrowRight') go(idx-1);
+  });
+
+  /* ---------- stars ---------- */
+  var stars = 0;
+  var starEl = document.getElementById('starCount');
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-star]');
+    if(!t) return;
+    stars += parseInt(t.getAttribute('data-star'),10) || 1;
+    starEl.textContent = stars;
+    starEl.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:340});
+    document.getElementById('finalCount').textContent = stars;
+    document.getElementById('finalStars').textContent = new Array(Math.min(stars,12)+1).join('⭐');
+  });
+
+  /* ---------- per-step timer ---------- */
+  var clock = document.getElementById('clock');
+  var tEls = Array.prototype.slice.call(document.querySelectorAll('[data-timer]'));
+  var running = false, secs = 0, tick = null;
+
+  function fmt(s){
+    var m = Math.floor(s/60), r = s%60;
+    return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+  }
+  function paint(){
+    clock.textContent = fmt(secs);
+    var limit = (parseInt(steps[idx].getAttribute('data-min'),10)||5)*60;
+    tEls.forEach(function(t){
+      t.textContent = fmt(secs);
+      t.classList.toggle('over', secs > limit);
+    });
+  }
+  function startTimer(){ if(running) return; running = true; tick = setInterval(function(){ secs++; paint(); },1000); }
+  function resetTimer(){ secs = 0; paint(); }
+  document.addEventListener('click', function(e){
+    var s = e.target.closest('[data-tstart]');
+    if(s){
+      if(running){ clearInterval(tick); running=false; s.textContent='▶ المؤقّت'; }
+      else { startTimer(); s.textContent='⏸ إيقاف'; }
+    }
+    if(e.target.closest('[data-treset]')){ resetTimer(); }
+  });
+  paint();
+
+  /* ---------- MCQ ---------- */
+  var questions = [
+    {q:'ما معنى «سُرُور»؟', o:['الفرح والحُبور','الحزن والضيق','الخوف والقلق','التعب والإرهاق'], a:0,
+     why:'السرور هو الفرح، وضدّه الحزن.'},
+    {q:'ما معنى «فُزْ بِهِ»؟', o:['اظفَر به وخُذه واغتنمه','ارمِه بعيدًا عنك','بِعه وخذ ثمنه','انسَه ولا تذكره'], a:0,
+     why:'«فاز بالشيء» أي ظفر به وناله، والمعنى: خُذ الفرح وافرح به.'},
+    {q:'ما معنى «شِدَّة»؟', o:['الضيق والتعب والمصائب','السعة والنعيم','الفرح والسرور','السفر والترحال'], a:0,
+     why:'الشدّة هي الضيق والتعب، وضدّها الرخاء.'},
+    {q:'ما معنى «رَخاء»؟', o:['سعة العيش والنعيم','الفقر والحاجة','المرض والتعب','الغضب والخصام'], a:0,
+     why:'الرخاء هو سعة العيش ورغده.'}
+  ];
+  var mcqBox = document.getElementById('mcq');
+  questions.forEach(function(item, qi){
+    var wrap = document.createElement('div');
+    wrap.className = 'q';
+    var qt = document.createElement('div');
+    qt.className = 'qtext';
+    qt.textContent = (qi+1) + '. ' + item.q;
+    wrap.appendChild(qt);
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    var fb = document.createElement('div');
+    fb.className = 'fb';
+    item.o.forEach(function(text, oi){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = text;
+      b.addEventListener('click', function(){
+        if(wrap.getAttribute('data-done')) return;
+        wrap.setAttribute('data-done','1');
+        Array.prototype.forEach.call(opts.children, function(c,k){
+          c.disabled = true;
+          if(k===item.a) c.classList.add('right');
+        });
+        if(oi===item.a){
+          fb.className = 'fb show ok';
+          fb.textContent = '🎉 أحسنتَ، إجابة صحيحة. ' + item.why;
+        }else{
+          b.classList.add('wrong');
+          fb.className = 'fb show no';
+          fb.textContent = 'الإجابة الصحيحة: ' + item.o[item.a] + '. ' + item.why;
+        }
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    wrap.appendChild(fb);
+    mcqBox.appendChild(wrap);
+  });
+
+  /* ---------- word order game ---------- */
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function makeOrder(bankId, targetId, checkId, resetId, fbId, words, answer){
+    var bank = document.getElementById(bankId);
+    var target = document.getElementById(targetId);
+    var fb = document.getElementById(fbId);
+    var picked = [];
+
+    function render(){
+      bank.innerHTML = '';
+      var pool = shuffle(words.slice());
+      pool.forEach(function(w){
+        var b = document.createElement('button');
+        b.className = 'word';
+        b.textContent = w;
+        b.addEventListener('click', function(){
+          picked.push(w);
+          b.classList.add('used');
+          drawTarget();
+        });
+        bank.appendChild(b);
+      });
+      drawTarget();
+    }
+    function drawTarget(){
+      target.innerHTML = '';
+      if(!picked.length){
+        var ph = document.createElement('span');
+        ph.className = 'placeholder';
+        ph.textContent = 'اضغط الكلمات هنا بالترتيب…';
+        target.appendChild(ph);
+        return;
+      }
+      picked.forEach(function(w,i){
+        var b = document.createElement('button');
+        b.className = 'word';
+        b.textContent = w;
+        b.addEventListener('click', function(){
+          picked.splice(i,1);
+          var left = Array.prototype.slice.call(bank.children);
+          for(var k=0;k<left.length;k++){
+            if(left[k].textContent === w && left[k].classList.contains('used')){ left[k].classList.remove('used'); break; }
+          }
+          drawTarget();
+        });
+        target.appendChild(b);
+      });
+    }
+    document.getElementById(checkId).addEventListener('click', function(){
+      if(!picked.length){ fb.className='fb show no'; fb.textContent='رتّب الكلمات أولًا.'; return; }
+      var ok = picked.join(' ') === answer.join(' ');
+      if(ok){
+        fb.className = 'fb show ok';
+        fb.textContent = '🎉 ترتيب صحيح، بارك الله فيك.';
+      }else{
+        fb.className = 'fb show no';
+        fb.textContent = 'الترتيب الصحيح: ' + answer.join(' ');
+      }
+    });
+    document.getElementById(resetId).addEventListener('click', function(){
+      picked = [];
+      fb.className = 'fb';
+      render();
+    });
+    render();
+  }
+
+  makeOrder('bank1','target1','check1','reset1','fb1',
+    ['فَخُذْ','مِنْ','سُرُورٍ','مَا','اسْتَطَعْتَ','وَفُزْ','بِهِ'],
+    ['فَخُذْ','مِنْ','سُرُورٍ','مَا','اسْتَطَعْتَ','وَفُزْ','بِهِ']);
+
+  makeOrder('bank2','target2','check2','reset2','fb2',
+    ['فَإِنَّ','النَّاسَ','قِسْمًا','شِدَّةٌ','وَرَخَاءُ'],
+    ['فَإِنَّ','النَّاسَ','قِسْمًا','شِدَّةٌ','وَرَخَاءُ']);
+
+  /* ---------- fill blanks ---------- */
+  var slot1 = document.getElementById('slot1');
+  var slot2 = document.getElementById('slot2');
+  var bank3 = document.getElementById('bank3');
+  var fillWords = ['سُرُورٍ','فُزْ','شِدَّةٌ'];
+  var fillAnswers = ['سُرُورٍ','فُزْ'];
+  var activeSlot = slot1;
+
+  function pickSlot(s){
+    activeSlot = s;
+    slot1.style.background = (s===slot1)?'#FFF1C9':'transparent';
+    slot2.style.background = (s===slot2)?'#FFF1C9':'transparent';
+  }
+  slot1.addEventListener('click', function(){ pickSlot(slot1); });
+  slot2.addEventListener('click', function(){ pickSlot(slot2); });
+  pickSlot(slot1);
+
+  shuffle(fillWords.slice()).forEach(function(w){
+    var b = document.createElement('button');
+    b.className = 'word';
+    b.textContent = w;
+    b.addEventListener('click', function(){
+      activeSlot.textContent = w;
+      activeSlot.classList.remove('empty','right','wrong');
+      if(activeSlot === slot1) pickSlot(slot2);
+    });
+    bank3.appendChild(b);
+  });
+
+  document.getElementById('checkFill').addEventListener('click', function(){
+    var fb = document.getElementById('fbFill');
+    var v1 = slot1.textContent.trim(), v2 = slot2.textContent.trim();
+    if(v1 === '……' || v2 === '……'){
+      fb.className = 'fb show no';
+      fb.textContent = 'املأ الفراغين أولًا. اضغط على الفراغ ثم على الكلمة.';
+      return;
+    }
+    var ok1 = v1 === fillAnswers[0], ok2 = v2 === fillAnswers[1];
+    slot1.classList.toggle('right', ok1); slot1.classList.toggle('wrong', !ok1);
+    slot2.classList.toggle('right', ok2); slot2.classList.toggle('wrong', !ok2);
+    if(ok1 && ok2){
+      fb.className = 'fb show ok';
+      fb.textContent = '🎉 ممتاز: «فَخُذْ مِنْ سُرُورٍ مَا اسْتَطَعْتَ وَفُزْ بِهِ».';
+    }else{
+      fb.className = 'fb show no';
+      fb.textContent = 'الصواب: «فَخُذْ مِنْ سُرُورٍ مَا اسْتَطَعْتَ وَفُزْ بِهِ».';
+    }
+  });
+  document.getElementById('resetFill').addEventListener('click', function(){
+    slot1.textContent = '……'; slot2.textContent = '……';
+    slot1.className = 'slot empty'; slot2.className = 'slot empty';
+    document.getElementById('fbFill').className = 'fb';
+    pickSlot(slot1);
+  });
+
+  /* ---------- five sentences ---------- */
+  var fiveInputs = Array.prototype.slice.call(document.querySelectorAll('#five input'));
+  var fiveCount = document.getElementById('fiveCount');
+  function updateFive(){
+    var n = fiveInputs.filter(function(i){ return i.value.trim().length>1; }).length;
+    fiveCount.textContent = 'اكتبت ' + n + ' من ٥ جمل.';
+  }
+  fiveInputs.forEach(function(i){ i.addEventListener('input', updateFive); });
+  updateFive();
+
+  /* ---------- canvas ---------- */
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d');
+  var drawing = false, color = '#1B1B1B', size = 8, last = null;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX);
+    var cy = (e.touches ? e.touches[0].clientY : e.clientY);
+    return { x:(cx-r.left)*canvas.width/r.width, y:(cy-r.top)*canvas.height/r.height };
+  }
+  function begin(e){ e.preventDefault(); drawing = true; last = pos(e); }
+  function move(e){
+    if(!drawing) return;
+    e.preventDefault();
+    var p = pos(e);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size;
+    ctx.beginPath();
+    ctx.moveTo(last.x,last.y);
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+    last = p;
+  }
+  function end(){ drawing = false; last = null; }
+
+  canvas.addEventListener('mousedown',begin);
+  canvas.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',begin,{passive:false});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',end);
+
+  document.querySelectorAll('[data-color]').forEach(function(s){
+    s.addEventListener('click', function(){
+      document.querySelectorAll('[data-color]').forEach(function(x){ x.classList.remove('on'); });
+      s.classList.add('on');
+      color = s.getAttribute('data-color');
+    });
+  });
+  document.querySelectorAll('[data-size]').forEach(function(b){
+    b.addEventListener('click', function(){ size = parseInt(b.getAttribute('data-size'),10); });
+  });
+  document.getElementById('clearCanvas').addEventListener('click', function(){
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  });
+  document.getElementById('saveCanvas').addEventListener('click', function(){
+    var a = document.createElement('a');
+    a.download = 'رسم-الغراب.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  /* ---------- restart ---------- */
+  document.getElementById('restart').addEventListener('click', function(){
+    stars = 0; starEl.textContent = '0';
+    document.getElementById('finalCount').textContent = '0';
+    document.getElementById('finalStars').textContent = '⭐';
+    go(0);
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
