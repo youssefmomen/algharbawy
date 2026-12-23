@@ -14,6 +14,12 @@
   "use strict";
 
   var RECAPTCHA_SITE_KEY = "6Le4IDEuAAAAANYA2EvvnsJSnQwTKx3i5OzdPgcG";
+  // App Check متوقف مؤقتًا: مشروع Firebase (algharbawy) لم يُسجِّل تطبيق الويب في
+  // App Check، فكل رمز reCAPTCHA كان يُصدَر ولا يصل إلى أي تحقق (خدمة Firebase تردّ
+  // 400 «App not registered»)، وجوجل تُبلّغ عنه كأحداث غير محمية.
+  // بعد تسجيل App Check لتطبيق الويب في Firebase بمزوّد reCAPTCHA Enterprise،
+  // غيّر القيمة إلى true ليعمل التحقق فعلًا.
+  var APP_CHECK_ENABLED = false;
   var MODEL_NAME = "gemini-flash-lite-latest";
   var SDK = "https://www.gstatic.com/firebasejs/11.10.0/";
   var MAX_PER_SESSION = 30; // حد الرسائل لكل زائر في الجلسة الواحدة
@@ -72,14 +78,17 @@
       var appMod = await import(SDK + "firebase-app.js");
       var app = appMod.initializeApp(window.FIREBASE_CONFIG, "chat-widget");
 
-      // App Check للحماية من إساءة الاستخدام — اختياري: إن فشل يعمل البوت بدونه
-      try {
-        var acMod = await import(SDK + "firebase-app-check.js");
-        acMod.initializeAppCheck(app, {
-          provider: new acMod.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
-          isTokenAutoRefreshEnabled: true
-        });
-      } catch (e) { /* يعمل بدون App Check */ }
+      // App Check للحماية من إساءة الاستخدام — لا يعمل إلا إذا كان APP_CHECK_ENABLED
+      // ومسجَّلًا في Firebase؛ وإلا فالرموز تُصدَر بلا تحقق (تنبيه جوجل).
+      if (APP_CHECK_ENABLED) {
+        try {
+          var acMod = await import(SDK + "firebase-app-check.js");
+          acMod.initializeAppCheck(app, {
+            provider: new acMod.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+            isTokenAutoRefreshEnabled: true
+          });
+        } catch (e) { /* يعمل بدون App Check */ }
+      }
 
       // تجاوز حد الرسائل للمالك المسجَّل: نقارن بصمة بريده بالبصمة المحفوظة
       // (نفس أسلوب legacyAdmin في store.js — جلسة الدخول مشتركة لنفس appId)
