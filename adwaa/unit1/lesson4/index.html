@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<title>وجه الوطن — الأضواء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#0b1b2b; --ink2:#122a41; --ink3:#1b3b58;
+  --cream:#fdf6e7; --cream2:#f6ead0;
+  --gold:#f4c14b; --gold2:#ffd97a; --gold3:#b8862a;
+  --teal:#39d2c0; --teal2:#1ba79a;
+  --sky:#7fc4ff; --violet:#8b7bf7;
+  --red:#ff6b5e; --green:#3ddc97;
+  --panel:rgba(9,24,38,.72);
+  --line:rgba(255,255,255,.14);
+  --shadow:0 26px 70px rgba(0,0,0,.45);
+  --r:26px;
+  --head:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  --quran:"Amiri","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body); color:#eaf2fb; background:#08131f;
+  min-height:100dvh; overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, #1b3d5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 5% 110%, #123a3a 0%, transparent 62%),
+    linear-gradient(160deg,#07121d 0%,#0b1e2f 45%,#08161f 100%);
+}
+body::before{ /* نجوم الخلفية */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 62%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 74%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 78% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 91% 58%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 84%, #fff 50%, transparent 51%);
+  animation:twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.28}to{opacity:.7}}
+
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;isolation:isolate}
+
+/* ================= الهيدر ================= */
+.topbar{
+  display:flex;align-items:center;gap:18px;padding:12px clamp(14px,2.2vw,34px);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(6,17,27,.85),rgba(6,17,27,.35));
+  backdrop-filter:blur(9px);
+  flex:0 0 auto; z-index:6;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;font-family:var(--head);font-weight:800;
+  font-size:clamp(15px,1.15vw,19px);letter-spacing:.2px;white-space:nowrap}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gold),#e0912b);color:#2a1a00;font-size:18px;
+  box-shadow:0 8px 20px rgba(244,193,75,.28)}
+.track{flex:1 1 auto;display:flex;align-items:center;gap:12px;min-width:0}
+.seg{display:flex;gap:6px;flex:1 1 auto;min-width:0}
+.seg i{height:7px;border-radius:99px;flex:1 1 0;background:rgba(255,255,255,.13);position:relative;overflow:hidden;transition:.45s}
+.seg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 16px rgba(244,193,75,.55)}
+.seg i.done{background:rgba(57,210,192,.6)}
+.counter{font-family:var(--head);font-weight:700;font-size:13px;color:#b9cfe4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;
+  background:rgba(244,193,75,.12);border:1px solid rgba(244,193,75,.4);white-space:nowrap}
+.stars .ic{font-size:16px;line-height:1}
+.stars b{font-family:var(--head);font-size:17px;color:#fff3d0;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;min-width:16px;text-align:center}
+.stars.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.22);box-shadow:0 0 26px rgba(244,193,75,.7)}100%{transform:scale(1)}}
+.navbtns{display:flex;gap:8px}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#e7f0fa;font-size:22px;cursor:pointer;
+  display:grid;place-items:center;transition:.2s;font-family:var(--head)}
+.iconbtn:hover:not(:disabled){background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.iconbtn:disabled{opacity:.3;cursor:default}
+
+/* ================= المسرح ================= */
+.stage{flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(430px,44%) minmax(0,1fr);
+  grid-template-areas:"panel scene";
+  gap:clamp(12px,1.6vw,26px);padding:clamp(12px,1.6vw,26px);
+  position:relative;overflow:hidden}
+
+/* لوحة المشهد */
+.scene-panel{grid-area:scene;position:relative;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);min-height:0;background:#04101a;
+  display:flex;align-items:stretch}
+.scene-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease, transform .6s ease;transform:scale(1.03)}
+.scene.on{opacity:1;visibility:visible;transform:scale(1)}
+.scene svg{width:100%;height:100%;display:block}
+.cap{position:absolute;bottom:14px;right:16px;left:16px;z-index:3;
+  font-family:var(--head);font-size:clamp(12px,1vw,15px);color:#e9f3ff;
+  background:rgba(4,14,22,.55);border:1px solid var(--line);
+  padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);
+  text-align:center;width:max-content;max-width:90%;margin:0 auto}
+.guide{position:absolute;top:16px;left:16px;z-index:4;display:flex;align-items:flex-start;gap:8px;max-width:70%}
+.guide .bubble{background:var(--cream);color:#1a2a38;font-weight:500;font-size:clamp(12px,.95vw,14.5px);
+  line-height:1.6;padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(0,0,0,.35);
+  position:relative;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.guide .bubble::after{content:"";position:absolute;left:-7px;top:14px;width:0;height:0;
+  border:7px solid transparent;border-right-color:var(--cream)}
+.guide .buddy{width:clamp(44px,3.4vw,58px);height:auto;filter:drop-shadow(0 8px 18px rgba(244,193,75,.4));animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+
+/* لوحة المحتوى */
+.panel{grid-area:panel;position:relative;min-height:0;display:flex;flex-direction:column}
+.screen{display:none;height:100%;min-height:0}
+.screen.on{display:flex;flex-direction:column;animation:enter .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.scroller{overflow:auto;min-height:0;padding:clamp(16px,1.6vw,26px) clamp(16px,1.7vw,28px);
+  border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(13,33,50,.86),rgba(8,22,35,.9));
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.inner{display:flex;flex-direction:column;gap:14px;margin-block:auto;width:100%}
+.scroller::-webkit-scrollbar{width:9px}
+.scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+.badge{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:12.5px;
+  padding:5px 13px;border-radius:99px;color:#0b1b2b;
+  background:linear-gradient(120deg,var(--gold2),var(--gold));letter-spacing:.2px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,2.5vw,42px);line-height:1.22;margin:2px 0 0}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(22px,1.9vw,32px);line-height:1.25;margin:0}
+h3{font-family:var(--head);font-weight:700;font-size:clamp(16px,1.15vw,19px);margin:4px 0 0;color:var(--gold2)}
+p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
+.lead{font-size:clamp(15px,1.12vw,19px);color:#f1f7ff}
+.lead b,.scroller strong{color:var(--gold2);font-weight:700}
+
+/* كلمة في النص تفتح معناها في مكانها */
+.w{font:inherit;font-weight:700;color:#ffe9a8;background:rgba(244,193,75,.13);border:0;
+  border-bottom:2px dotted #f4c14b;border-radius:6px 6px 0 0;padding:1px 5px;margin:0 1px;cursor:pointer;
+  line-height:1.5;transition:background .15s ease}
+.w:hover{background:rgba(244,193,75,.26)}
+.w::after{content:"؟";font-size:.72em;vertical-align:super;color:#f4c14b;opacity:.85;margin-inline-start:2px}
+.wmean{display:inline-block;margin:0 6px;padding:2px 10px;border-radius:9px;
+  background:rgba(57,210,192,.16);border:1px solid rgba(57,210,192,.5);color:#d9fffa;
+  font-size:.93em;font-weight:600;animation:pop .22s ease}
+
+/* ================= الأسئلة ================= */
+.quiz{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:clamp(13px,1.1vw,18px);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;gap:11px;transition:.3s;position:relative;overflow:hidden}
+.quiz.solved{border-color:rgba(61,220,151,.55);background:linear-gradient(180deg,rgba(61,220,151,.12),rgba(61,220,151,.03))}
+.qt{font-family:var(--head);font-weight:600;font-size:clamp(15px,1.12vw,18px);line-height:1.75;margin:0;color:#fff}
+.opts{display:grid;gap:9px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  text-align:right;font-family:var(--body);font-weight:500;font-size:clamp(14px,.98vw,16.5px);
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17);
+  border-radius:14px;padding:10px 14px;cursor:pointer;transition:.18s;position:relative;
+  display:flex;align-items:center;gap:10px;line-height:1.6
+}
+.opt .k{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);font-family:var(--head);font-weight:700;font-size:13px;color:#cfe0f0}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.6);transform:translateX(-3px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:linear-gradient(120deg,rgba(61,220,151,.28),rgba(61,220,151,.12));
+  border-color:var(--green);color:#eafff5;box-shadow:0 0 0 3px rgba(61,220,151,.15),0 10px 30px rgba(61,220,151,.2)}
+.opt.correct .k{background:var(--green);color:#04231a}
+.opt.wrong{background:rgba(255,107,94,.16);border-color:rgba(255,107,94,.65);opacity:.72}
+.opt.wrong .k{background:var(--red);color:#2a0500}
+.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+.fb{font-family:var(--head);font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;animation:pop .35s}
+.fb.good{background:rgba(61,220,151,.16);color:#8ff0c2;border:1px solid rgba(61,220,151,.45)}
+.fb.bad{background:rgba(255,107,94,.14);color:#ffb4ac;border:1px solid rgba(255,107,94,.4)}
+.reveal{border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;animation:slidein .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.reveal h3{color:var(--gold2);margin-bottom:4px}
+.ayah{font-family:var(--quran);font-size:clamp(19px,1.5vw,25px);line-height:2.15;color:#ffeec2;
+  background:rgba(244,193,75,.09);border:1px solid rgba(244,193,75,.32);border-radius:16px;
+  padding:12px 16px;margin:8px 0;text-align:center}
+.ayah .src{display:block;font-family:var(--body);font-size:12.5px;color:#c9d8e6;margin-top:6px}
+.dua{font-family:var(--quran);font-size:clamp(18px,1.4vw,23px);line-height:2.1;color:#fff3d4;
+  background:rgba(255,255,255,.06);border:1px solid rgba(244,193,75,.35);border-radius:16px;padding:12px 16px}
+.dua .src{display:block;font-family:var(--body);font-size:12.5px;color:#b9cfe0;margin-top:6px}
+
+/* إدخال نصي */
+.txt{width:100%;font-family:var(--body);font-size:clamp(15px,1.05vw,17px);color:#0d2030;
+  background:var(--cream);border:2px solid transparent;border-radius:14px;padding:13px 16px;outline:none;transition:.2s}
+.txt:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,193,75,.2)}
+textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
+.hint{font-size:13.5px;color:#ffd97a;background:rgba(244,193,75,.12);border-radius:12px;padding:9px 13px;border:1px dashed rgba(244,193,75,.45)}
+
+/* أزرار */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font-family:var(--head);font-weight:800;font-size:clamp(14px,1.02vw,16.5px);
+  border:0;border-radius:16px;padding:13px 24px;cursor:pointer;transition:.2s;
+  background:linear-gradient(120deg,var(--gold2),#f0a92c);color:#2a1a00;
+  box-shadow:0 14px 34px rgba(244,193,75,.28);display:inline-flex;align-items:center;gap:9px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(244,193,75,.4)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e8f2fc;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.teal{background:linear-gradient(120deg,#5ef0dd,#18a999);color:#00302b;box-shadow:0 14px 34px rgba(57,210,192,.3)}
+.btn.hidden{display:none}
+
+/* ================= الكشف / الخلاصة ================= */
+.big-name{font-family:var(--quran);font-weight:700;font-size:clamp(52px,7vw,120px);line-height:1.1;
+  background:linear-gradient(180deg,#fff6d6,#f4c14b 55%,#c98d18);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 40px rgba(244,193,75,.45));text-align:center;margin:6px 0}
+.reveal-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3;text-align:center;padding:20px}
+.reveal-wrap .sub{font-family:var(--head);font-weight:600;color:#dbe9f6;font-size:clamp(13px,1vw,16px);margin:0}
+.rays{position:absolute;inset:-25%;z-index:1;
+  background:conic-gradient(from 0deg,rgba(244,193,75,.0) 0deg,rgba(244,193,75,.28) 12deg,rgba(244,193,75,0) 26deg,
+    rgba(244,193,75,0) 40deg,rgba(244,193,75,.24) 52deg,rgba(244,193,75,0) 66deg,
+    rgba(244,193,75,0) 90deg,rgba(244,193,75,.22) 104deg,rgba(244,193,75,0) 118deg,
+    rgba(244,193,75,0) 150deg,rgba(244,193,75,.26) 164deg,rgba(244,193,75,0) 178deg,
+    rgba(244,193,75,0) 210deg,rgba(244,193,75,.2) 224deg,rgba(244,193,75,0) 238deg,
+    rgba(244,193,75,0) 270deg,rgba(244,193,75,.24) 284deg,rgba(244,193,75,0) 298deg,
+    rgba(244,193,75,0) 330deg,rgba(244,193,75,.22) 344deg,rgba(244,193,75,0) 358deg);
+  animation:spin 40s linear infinite;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.summary{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:clamp(12.5px,.88vw,14.5px)}
+.summary th{font-family:var(--head);font-size:13px;color:#b9cfe0;text-align:right;padding:0 12px 4px}
+.summary td{background:rgba(255,255,255,.06);padding:8px 12px;vertical-align:top;line-height:1.6}
+.summary tr td:first-child{border-radius:0 14px 14px 0;font-family:var(--head);font-weight:600;color:var(--gold2);white-space:nowrap}
+.summary tr td:last-child{border-radius:14px 0 0 14px}
+.foot{text-align:center;font-size:12px;color:#8fa6bb;padding:2px 0 4px}
+
+/* ================= حركات المشاهد ================= */
+@keyframes flicker{0%,100%{opacity:.85;transform:scaleY(1)}35%{opacity:1;transform:scaleY(1.06)}70%{opacity:.78;transform:scaleY(.97)}}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes drift{to{transform:translateY(-140px)}}
+@keyframes rise{to{transform:translateY(-260px)}}
+@keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes beam{0%,100%{opacity:.35}50%{opacity:.7}}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}8%{opacity:1}60%{opacity:1}100%{transform:translate(-260px,180px);opacity:0}}
+@keyframes wave{to{transform:translateX(-120px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* ================= الشاشات الصغيرة ================= */
+@media (max-width:1080px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto;grid-template-areas:"scene" "panel";padding:12px;gap:12px}
+  .scene-panel{min-height:min(46vh,340px);order:1}
+  .panel{order:2}
+  .screen.on{height:auto}
+  .scroller{overflow:visible}
+  .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{display:none}
+  .guide{max-width:66%}.guide .bubble{font-size:11.5px;padding:8px 11px}
+  .track{order:3;flex-basis:100%}
+  .guide{bottom:44px;max-width:82%}
+  h1{font-size:26px}
+  .opts.two{grid-template-columns:1fr}
+  .foot{display:none}
+}
+@media (max-width:420px){
+  .scene-panel{min-height:38vh}
+  .cap{font-size:11px;padding:6px 10px}
+  .btn{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ================= تنظيم الخطوات ================= */
+.sect{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.2px;
+  color:#9fe6da;border:1px solid rgba(57,210,192,.45);background:rgba(57,210,192,.1);
+  padding:4px 11px;border-radius:99px}
+.stepnum{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-end:.45em;
+  border-radius:50%;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2a1a00;
+  font-size:.62em;vertical-align:.12em;box-shadow:0 6px 16px rgba(244,193,75,.3)}
+h3{margin-top:6px}
+h3:first-of-type{margin-top:2px}
+.def{background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.35);border-radius:14px;
+  padding:11px 14px;color:#eafffb}
+.def b{color:var(--gold2)}
+ul.idx{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.idx li{position:relative;padding:9px 34px 9px 12px;border-radius:13px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);font-size:clamp(13.5px,.96vw,16px);line-height:1.8;color:#dbe7f3}
+ul.idx li::before{content:"◆";position:absolute;inset-inline-end:12px;top:9px;color:var(--gold);font-size:11px}
+ul.idx li b{color:var(--gold2)}
+
+/* ================= الترتيب والتوصيل ================= */
+.qorder .orderlist{display:flex;flex-direction:column;gap:9px;margin:4px 0}
+.chip{display:flex;align-items:center;gap:10px;text-align:right;
+  font-family:var(--head);font-weight:600;font-size:clamp(14px,.98vw,16.5px);line-height:1.6;
+  color:#eef6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:11px 14px;cursor:grab;transition:.16s;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip .grip{color:#8fb0c9;font-size:15px;letter-spacing:-2px}
+.chip .ct{flex:1}
+.chip:hover{border-color:rgba(244,193,75,.6);background:rgba(255,255,255,.12)}
+.chip.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,193,75,.22);background:rgba(244,193,75,.12)}
+.chip.dragging{cursor:grabbing;border-color:var(--teal);box-shadow:0 16px 34px rgba(0,0,0,.45);background:rgba(57,210,192,.14)}
+.chip:disabled{cursor:default;opacity:.95}
+.chip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.22),rgba(61,220,151,.08));color:#eafff5}
+
+.qmatch .matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mchip{text-align:right;font-family:var(--body);font-weight:600;font-size:clamp(13.5px,.95vw,16px);line-height:1.55;
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:10px 12px;cursor:pointer;transition:.16s;touch-action:manipulation;min-height:46px}
+.mchip:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.55)}
+.mchip.selected{border-color:var(--gold);background:rgba(244,193,75,.16);box-shadow:0 0 0 3px rgba(244,193,75,.18)}
+.mchip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.26),rgba(61,220,151,.1));color:#eafff5;cursor:default}
+.mchip.done .ct::after{content:" ✓";color:#8ff0c2;font-weight:800}
+.mchip.wrong{border-color:var(--red);background:rgba(255,107,94,.16)}
+.mprog{font-family:var(--head);font-size:12.5px;color:#9fc4dd;text-align:center}
+.iconbtn.off{opacity:.55}
+@media (max-width:560px){.qmatch .matchwrap{gap:7px}.mchip{font-size:12.5px;padding:8px 9px;line-height:1.45;min-height:44px}.chip{font-size:13.5px;padding:10px 11px}}
+
+/* ================= مشاهد مصغّرة (خريطة / كشف / خلاصة) ================= */
+.art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
+.map{position:relative;width:min(92%,560px);display:grid;gap:12px}
+.node{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  font-family:var(--head);font-weight:600;font-size:clamp(13px,.95vw,15.5px);color:#eaf3fb;
+  animation:pop .5s both}
+.node .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(244,193,75,.9),rgba(224,145,43,.75));font-size:19px;color:#2a1a00}
+.node:nth-child(1){animation-delay:.05s}.node:nth-child(2){animation-delay:.15s}
+.node:nth-child(3){animation-delay:.25s}.node:nth-child(4){animation-delay:.35s}
+.node:nth-child(5){animation-delay:.45s}
+.node em{font-style:normal;color:var(--gold2);font-family:var(--body);font-weight:500;font-size:.9em;display:block;opacity:.85}
+.mapline{position:absolute;top:8px;bottom:8px;right:19px;width:2px;
+  background:linear-gradient(180deg,transparent,rgba(244,193,75,.7),transparent)}
+
+.halo-art{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.halo-art .big-name{position:relative;z-index:3}
+.halo-art .rings{position:absolute;width:min(86%,560px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(244,193,75,.28);animation:pulseRing 6s ease-in-out infinite}
+.halo-art .rings:nth-child(2){width:min(66%,430px);animation-delay:1.2s}
+.halo-art .rings:nth-child(3){width:min(46%,300px);animation-delay:2.4s}
+@keyframes pulseRing{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.03);opacity:.8}}
+
+.chart-art{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.chart-art svg{width:88%;height:auto}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold2);
+  box-shadow:0 0 12px var(--gold);pointer-events:none;animation:sparkOut .8s ease-out forwards}
+@keyframes sparkOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+.card-block{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card-block h3{margin-top:0}
+.foot{display:block}
+
+@media (max-width:820px){ .guide{top:auto;bottom:14px} .art{padding:18px 18px 158px} .cap{bottom:106px} .scene-panel:has(.map){min-height:430px} }
+
+/* صور حقيقية تملأ لوحة المشهد */
+.ph{position:absolute;inset:0;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;top:10px;right:12px;z-index:2;padding:4px 10px;border-radius:99px;
+  background:rgba(4,14,22,.66);border:1px solid var(--line);font-family:var(--body);font-size:10.5px;
+  line-height:1.5;color:#d5e9f5;backdrop-filter:blur(6px);max-width:56%;text-align:center}
+.ph figcaption b{font-weight:600;color:#fff}
+@media (max-width:820px){ .ph img{object-position:50% 30%} }
+
+/* روابط داخل الدرس */
+.idx a{color:#6ee0d2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.idx a:hover{color:#ffe9a8}
+
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../" title="رجوع إلى الأضواء"><span class="mark">&#10022;</span><span>الأضواء</span></a>
+    <div class="track">
+      <div class="seg" id="seg"></div>
+      <div class="counter" id="counter">خطوة ١ من ١٦</div>
+    </div>
+    <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
+    <div class="navbtns">
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت">🔊</button>
+      <button class="iconbtn" id="prev" aria-label="السابق" type="button">‹</button>
+      <button class="iconbtn" id="next" aria-label="التالي" type="button">›</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="scene-panel" id="scenePanel">
+      <div class="scene on" data-step="0"><figure class="ph"><img src="img/nile.jpg" alt="نهر النيل في مصر" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Envision Studio · CC BY-SA 2.0</span></figcaption></figure></div>
+<div class="scene" data-step="1"><figure class="ph"><img src="img/field.jpg" alt="نساء مصريات في الحقل — صورة أرشيفية" style="object-position:50% 45%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="2"><figure class="ph"><img src="img/woman.jpg" alt="صورة أرشيفية لامرأة مصرية" style="object-position:50% 25%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="3"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>حب الوطن في القلوب<em>نخيلًا ونيلًا وشعبًا أصيلًا</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>فداء وتضحية<em>قلاعًا من النور تحمي الكرامة</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>النيل شاهد وحارس<em>حصنًا عريقًا بصدق القلوب</em></span></div>
+    <div class="node"><span class="ic">٤</span><span>مصر في حفظ وأمان<em>يد الله ترعى سماك</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="4"><figure class="ph"><img src="img/field.jpg" alt="نساء مصريات في الحقل — صورة أرشيفية" style="object-position:50% 45%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="5"><figure class="ph"><img src="img/flag.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="6"><figure class="ph"><img src="img/nile.jpg" alt="النيل والزرع على ضفته" style="object-position:50% 60%"><figcaption>صورة: <span dir="ltr">Envision Studio · CC BY-SA 2.0</span></figcaption></figure></div>
+<div class="scene" data-step="7"><figure class="ph"><img src="img/nile.jpg" alt="النيل والزرع على ضفته" style="object-position:50% 60%"><figcaption>صورة: <span dir="ltr">Envision Studio · CC BY-SA 2.0</span></figcaption></figure></div>
+<div class="scene" data-step="8"><figure class="ph"><img src="img/flag.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="9"><figure class="ph"><img src="img/field.jpg" alt="نساء مصريات في الحقل — صورة أرشيفية" style="object-position:50% 45%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="10"><figure class="ph"><img src="img/flag.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="11"><figure class="ph"><img src="img/nile.jpg" alt="النيل والزرع على ضفته" style="object-position:50% 60%"><figcaption>صورة: <span dir="ltr">Envision Studio · CC BY-SA 2.0</span></figcaption></figure></div>
+<div class="scene" data-step="12"><figure class="ph"><img src="img/field.jpg" alt="نساء مصريات في الحقل — صورة أرشيفية" style="object-position:50% 45%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="13"><figure class="ph"><img src="img/flag.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="14"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>الوطن في القلب<em>النيل والنخيل والشعب الأصيل</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>التضحية للعروبة<em>القلوب تفتدي والجيش يحمي بدمه</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>النيل حصن<em>يشهد على البطولة ويحرس الأرض</em></span></div>
+    <div class="node"><span class="ic">٤</span><span>رعاية الله والنصر<em>خطوات مصر تمضي إلى النصر</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="15"><figure class="ph"><img src="img/felucca.jpg" alt="فلوكة على النيل" style="object-position:50% 40%"><figcaption>صورة: <span dir="ltr">The Eloquent Peasant · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="guide">
+        <svg class="buddy" viewBox="0 0 60 84" aria-hidden="true">
+          <defs><radialGradient id="buddyGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff4cc"/><stop offset="1" stop-color="#f4c14b"/></radialGradient></defs>
+          <path d="M30 2 v10" stroke="#b8862a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="30" cy="2" r="3" fill="#ffd97a"/>
+          <rect x="12" y="14" width="36" height="46" rx="12" fill="url(#buddyGlow)" stroke="#b8862a" stroke-width="2"/>
+          <rect x="18" y="22" width="24" height="26" rx="8" fill="#fff8e2" opacity=".95"/>
+          <circle cx="25" cy="34" r="3" fill="#2a1a00"/><circle cx="35" cy="34" r="3" fill="#2a1a00"/>
+          <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
+        </svg>
+        <div class="bubble" id="guideText">أنا «ضياء». الدرس ده النص الشعري «وجه الوطن» للشاعر فاروق جويدة. الطريقة زي كل درس: تقرا الأبيات، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.</div>
+      </div>
+      <div class="cap" id="capText">نهر النيل في مصر</div>
+    </div>
+    <div class="panel">
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">الوحدة الأولى · أنا مصري</span><span class="badge">الدرس الرابع</span><h1><span class="stepnum">١</span>وجه الوطن</h1><p class="lead">الدرس ده <b>نص شعري</b> عنوانه <b>«وجه الوطن»</b> للشاعر <b>فاروق جويدة</b>.</p>
+  <p>الأبيات كلها من الكتاب زي ما هي في صفحة ٧٥.</p>
+  <h3>الدرس متقسّم أربع أقسام</h3>
+  <ul class="idx">
+    <li><b>القسم الأول: مدخل الدرس</b> — التمهيد، والشاعر، وخريطة النص.</li>
+    <li><b>القسم الثاني: الأبيات كلمة كلمة</b> — أربع مجموعات من الأبيات، ومعاني كلماتها في مكانها.</li>
+    <li><b>القسم الثالث: الفهم والتحليل</b> — مواطن الجمال، والمرادف والمضاد، وصحّ وخطأ، والاختيار من متعدد، والإكمال، وأسئلة المستويات العليا.</li>
+    <li><b>القسم الرابع: الخلاصة</b> — خريطة الدرس، ثم نهاية الدرس.</li>
+  </ul>
+  <h3>والخطوات بتشتغل إزاي؟</h3>
+  <p>بتقرا الأبيات الأول، وتجاوب على سؤال الكتاب، و<b>الشرح بيظهر بعد ما تجاوب</b>. وأي كلمة ملوّنة تضغط عليها يظهر معناها في مكانها.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
+<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">تمهيد</span><h2><span class="stepnum">٢</span>عن ماذا يتحدّث النص؟</h2><h3>التمهيد كما في الكتاب</h3>
+  <p class="lead">يعبّر الشاعر في هذه الأبيات عن حبه لمصر ووطنيته الساحرة وشعبها الكريم، كما عرّفها عن التضحيات التي قدمها أبناء مصر؛ لينهضوا بها ويحفظوا عزها وكرامتها، ثم أشاد بذلك إلى تاريخ مصر العظيم وعناية الله بها التي كانت سببًا في حفظها من كل سوء، وأشاد أيضًا بجيشها العظيم الحامي للعروبة لها، والذي كان سببًا رئيسًا في استمرار مسيرة الأمجاد والبطولات.</p>
+  <h3>قبل ما نكمل</h3>
+  <p>جاوب على السؤالين دول من التمهيد اللي قريته.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">عن أي شيء يعبّر الشاعر في هذه الأبيات؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>عن حبه لمصر ووطنيته وشعبها الكريم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>عن جمال الصحراء</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>عن رحلة في النيل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>عن تاريخ بلد آخر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>التمهيد بيقول إن الشاعر بيحب مصر وشعبها الكريم، وبيتكلم عن <b>تضحيات أبناء مصر</b> عشان ينهضوا بيها ويحفظوا عزها وكرامتها، وبيشيد بـ<b>تاريخ مصر</b> و<b>عناية الله</b> بيها، وبـ<b>جيشها</b> اللي بيحمي العروبة.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما الذي كان سببًا في استمرار مسيرة الأمجاد والبطولات كما جاء في التمهيد؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>جيش مصر العظيم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>موقع مصر الجغرافي</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>كثرة السكان</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التجارة مع العالم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الشاعر ←</button></div></div></div></section>
+<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">الشاعر</span><h2><span class="stepnum">٣</span>فاروق جويدة</h2><h3>قبل ما نقرا</h3>
+  <p>جاوب على السؤالين دول، وبعدها بطاقة الشاعر كاملة هتظهر.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">وُلد الشاعر فاروق جويدة بمحافظة:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>كفر الشيخ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أسيوط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>البحيرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الشرقية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>بطاقته كما في الكتاب</h3>
+     <table class="summary">
+       <tr><td>وظيفته</td><td>شاعر مصري معاصر.</td></tr>
+       <tr><td>مكانته</td><td>من الأصوات الشعرية الصادقة والمميزة في حركة الشعر العربي المعاصر.</td></tr>
+       <tr><td>ميلاده</td><td>وُلد بمحافظة <b>كفر الشيخ</b> عام <b>١٩٤٦م</b>.</td></tr>
+       <tr><td>من أعماله</td><td>«أوراق في حديقة أكتوبر»، «آخر ليالي الحلم»، «لأني أحبك».</td></tr>
+       <tr><td>من مسرحياته الشعرية</td><td>«الوزير العاشق»، «دماء على أستار الكعبة».</td></tr>
+     </table></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">من مسرحيات فاروق جويدة الشعرية:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>«الوزير العاشق»</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>«مصر مهد العلم»</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>«رسالة إلى المرأة المصرية»</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>«أسطورة مصرية»</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>خريطة النص ←</button></div></div></div></section>
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">خريطة النص</span><h2><span class="stepnum">٤</span>أقسام النص الأربعة</h2><h3>خريطة النص</h3>
+  <ul class="idx">
+    <li><b>الأبيات ١–٢:</b> حب الوطن في القلوب.</li>
+    <li><b>الأبيات ٣–٤:</b> فداء وتضحية.</li>
+    <li><b>الأبيات ٥–٦:</b> النيل شاهد وحارس.</li>
+    <li><b>الأبيات ٧–٨:</b> مصر في حفظ وأمان.</li>
+  </ul>
+  <p>وكل مجموعة معاها معاني كلماتها من الكتاب، وهتيجي في مكانها جوّه الأبيات نفسها.</p><div class="actions"><button class="btn hidden" data-next>الأبيات ١–٢ ←</button></div></div></div></section>
+<section class="screen" id="p1"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · الأبيات كلمة كلمة</span><span class="badge">الأبيات ١–٢</span><h2><span class="stepnum">٥</span>حب الوطن في القلوب</h2><h3>نص البيتين</h3>
+  <p class="lead">رَسَمْنَا عَلَى الْقَلْبِ <button class="w" type="button" data-m="الجمع: وجوه، أوجه">وَجْهَ</button> الْوَطَنْ &nbsp; نخيلًا وَنِيلًا وَشَعْبًا <button class="w" type="button" data-m="عريقًا، والجمع: أصلاء">أَصِيلًا</button><br>
+  وَ<button class="w" type="button" data-m="حفظناك، حماك، والمضاد: ضيّعناك">صَنَّاكِ</button> يَا مِصْرُ طُولَ <button class="w" type="button" data-m="الجمع: الأزمان، الأزمن">الزَّمَنْ</button> &nbsp; لِيَبْقَى شَبَابُكِ جِيلًا فَجِيلًا</p>
+  <h3>الشرح كما في الكتاب</h3>
+  <p>١ إننا قد رسمنا في قلوبنا وخيالنا صورة جميلة للوطن الغالي يزيّنها النيل وأشجار النخيل وشعب مصر العظيم.</p>
+  <p>٢ لقد حماك أبناؤك يا مصر على مر العصور؛ لتظلي قوية مرفوعة الراية جيلًا بعد جيل.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما الصورة التي رسمها الشاعر في قلبه لوطنه؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>لوحة جميلة للوطن يزيّنها النيل وأشجار النخيل وشعب مصر العظيم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صورة للصحراء والقوافل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>صورة للقصور والمعابد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>صورة للبحار والسفن</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>الشاعر وأبناء مصر رسموا في قلوبهم <b>وجه الوطن</b>: النيل والنخيل والشعب الأصيل، وحموا مصر على مر العصور عشان تفضل قوية ورايتها مرفوعة جيل ورا جيل.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما الدور الذي قام به أبناء مصر على مر العصور؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حماية مصر والدفاع عنها ضد أي عدو طامع</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بناء القصور فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ترك البلاد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الاهتمام بالتجارة فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «صَنَّاكِ»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حفظناك وحماك</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ضيّعناك</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>زرناك</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>نسيناك</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الأبيات ٣–٤ ←</button></div></div></div></section>
+<section class="screen" id="p2"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · الأبيات كلمة كلمة</span><span class="badge">الأبيات ٣–٤</span><h2><span class="stepnum">٦</span>فداء وتضحية</h2><h3>نص البيتين</h3>
+  <p class="lead">عَلَى كُلِّ أَرْضٍ تَرَكْنَا عَلَامَةْ &nbsp; قِلَاعًا مِنَ النُّورِ <button class="w" type="button" data-m="تحرس، تصون، والمضاد: تُضيّع">تَحْمِي</button> <button class="w" type="button" data-m="العزة، والمضاد: الذل، الإهانة">الْكَرَامَةْ</button><br>
+  عُرُوبَتُنَا <button class="w" type="button" data-m="تضحي من أجلك">تَفْتَدِيكِ</button> الْقُلُوبْ &nbsp; وَيَحْمِيكِ بِالدَّمِ جَيْشُ <button class="w" type="button" data-m="وعاء السهام، والمراد: مصر">الْكِنَانَةْ</button></p>
+  <h3>الشرح كما في الكتاب</h3>
+  <p>٣ إن أبناء مصر قد شيّدوا في كل مكان قلاعًا تنشر نور العلم وتحفظ لنا كرامتنا ومجدنا.</p>
+  <p>٤ نحن مستعدون للتضحية في سبيل العروبة، وجيشنا سيحميها ويدافع عنها بروحه ودمه.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">تأثير المصريين وإبداعهم ممتد في العالم. وضّح كما فهمت من الأبيات.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حيث إنهم شيّدوا في كل مكان قلعة نور تصنع المجد وتنشر العزة والكرامة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>حيث سافروا للعمل في كل مكان</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حيث بنوا المدن في الخارج فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حيث كتبوا عن غيرهم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>أبناء مصر سابوا <b>علامة</b> على كل أرض: <b>قلاع من النور</b> بتنشر العلم وبتحفظ الكرامة، وقلوبهم <b>تفدي العروبة</b>، وجيش الكنانة (مصر) بيحميها بروحه ودمه.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">الشاعر وأبناء وطنه مخلصون للعروبة. دلّل على ذلك.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ذكر استعدادهم للتضحية في سبيل العروبة، وأن جيش مصر سيحميها بروحه ودمه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قال إنهم يتركون العروبة لغيرهم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ذكر أنهم يكتفون بالكلام</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>قال إنهم لا يهتمون بغير مصر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «الكنانة» في البيت:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>وعاء السهام، والمراد: مصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الحديقة الواسعة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>السفينة الكبيرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>القصر العالي</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الأبيات ٥–٦ ←</button></div></div></div></section>
+<section class="screen" id="p3"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · الأبيات كلمة كلمة</span><span class="badge">الأبيات ٥–٦</span><h2><span class="stepnum">٧</span>النيل شاهد وحارس</h2><h3>نص البيتين</h3>
+  <p class="lead">وَتَنْسَابُ يَا نِيلُ <button class="w" type="button" data-m="المضاد: مقيّدًا">حُرًّا</button> <button class="w" type="button" data-m="حرًّا، والجمع: طلقاء">طَلِيقًا</button> &nbsp; لِتَحْكِي <button class="w" type="button" data-m="شواطئك، والمفرد: ضفة">ضِفَافُكَ</button> مَعْنَى <button class="w" type="button" data-m="الكفاح، والمضاد: الخضوع، الاستسلام">النِّضَالْ</button><br>
+  وَتَبْقَى مَدَى الدَّهْرِ <button class="w" type="button" data-m="مكانًا منيعًا، والجمع: حصون، أحصان">حِصْنًا</button> عَرِيقًا &nbsp; بِصِدْقِ الْقُلُوبِ وَ<button class="w" type="button" data-m="صبر، جدّ">عَزْمِ</button> الرِّجَالْ</p>
+  <h3>الشرح كما في الكتاب</h3>
+  <p>٥ إن نهر النيل ينطلق على أرض مصر شاهدًا على قصص البطولة والفداء التي كتبها أبناء مصر.</p>
+  <p>٦ ستظل يا نيل حصنًا حاميًا لأرض مصر بفضل قوة أبناء مصر وثباتهم وعزيمتهم التي لا تلين وإخلاصهم في الدفاع عن الوطن.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">هناك دور عظيم نسبه الشاعر لنهر النيل في الأبيات. اذكره.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>يجري بين ربوع مصر، ويشهد على الفداء والبطولات، ويظل حصنًا حاميًا لها مع أبنائها</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>يُستخدم في الزراعة فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>يفصل بين مدن مصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>يجري خارج مصر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>النيل بيجري حر طليق على أرض مصر، وضفافه بتحكي <b>قصص البطولة والفداء</b>، ويفضل <b>حصن منيع</b> يحمي مصر بصدق قلوب أبنائها وعزم رجالها.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«ستظل مصر حصنًا منيعًا للعرب». كيف يمكن أن يتحقق ذلك؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بصدق أبنائها وعزيمتهم وإخلاصهم في الدفاع عنها</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بكثرة الحصون القديمة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>بالاتفاقيات وحدها</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>بالاعتماد على غير أبنائها</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «النضال»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الكفاح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الخضوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الاستسلام</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الراحة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الأبيات ٧–٨ ←</button></div></div></div></section>
+<section class="screen" id="p4"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · الأبيات كلمة كلمة</span><span class="badge">الأبيات ٧–٨</span><h2><span class="stepnum">٨</span>مصر في حفظ وأمان</h2><h3>نص البيتين</h3>
+  <p class="lead">يَدُ اللَّهِ يَا مِصْرُ تَرْعَى سَمَاكِ &nbsp; وَفِي سَاحَةِ الْحَقِّ يَعْلُو نِدَاكِ<br>
+  وَمَا دَامَ جَيْشُكِ يَحْمِي حِمَاكِ &nbsp; سَتَمْضِي إِلَى النَّصْرِ دَوْمًا خُطَاكِ</p>
+  <h3>الشرح كما في الكتاب</h3>
+  <p>٧ إن الله - سبحانه وتعالى - يحفظ مصر من كل سوء، وسيظل صوت مصر عاليًا مدافعًا عن الحق والعدل.</p>
+  <p>٨ وسوف تمضي مصر في طريق النصر بفضل جيشها الذي يدافع عنها ويحمي أرضها ومقدّراتها.</p>
+  <p class="note"><b>من معاني الكلمات:</b> يد الله: عناية الله ورعايته — ترعى: تحفظ، والمضاد: تضيع، تهمل — حماك: أرضك — ساحة: مكان واسع، والجمع: ساحات، ساح — يعلو: يرتفع، والمضاد: ينخفض — خطاك: المفرد: خطوة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مَن يحفظ مصر ويرعاها كما فهمت من البيت السابع؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الله سبحانه وتعالى</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الجيش وحده</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحصون القديمة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>كثرة السلاح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>البيت السابع بيقول إن <b>يد الله ترعى مصر</b> وتحفظها من كل سوء، وصوت مصر بيفضل عالي في ساحة الحق. والبيت الثامن بيقول إن مصر هتفضل ماشية في طريق النصر بفضل جيشها اللي بيحمي أرضها.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">حدد الأسباب التي جعلت مصر مصونة محفوظة على مر الزمن كما بيّن الشاعر.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>رعاية الله وحفظه لها، وجيشها العظيم الذي حقق الانتصارات والأمجاد</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>موقعها الجغرافي وكثرة سكانها</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحصون القديمة والأسوار</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التجارة والزراعة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما الأثر النفسي الذي يتركه قول الشاعر: «يد الله يا مصر ترعى سماك» في نفوس أبناء مصر؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الشعور بالأمان التام والاستقرار لأنهم في رعاية الله</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الشعور بالخوف من المستقبل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الشعور بالحيرة والتردد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الشعور بالحزن والألم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>مواطن الجمال ←</button></div></div></div></section>
+<section class="screen" id="f1"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ١</span><h2><span class="stepnum">٩</span>مواطن الجمال</h2><h3>من مواطن الجمال في النص</h3>
+  <table class="summary">
+    <tr><td>«رسمنا على القلب وجه الوطن»</td><td>تصوير جميل: صوّر الوطن بإنسان له وجه، والقلب بصفحة نرسم عليها صورة الوطن.</td></tr>
+    <tr><td>«نخيلًا ونيلًا وشعبًا أصيلًا»</td><td>تعبير يوحي بالجمال وعراقة الأصل، وعلاقتها بما قبلها: تفصيل بعد إجمال.</td></tr>
+    <tr><td>«نخيلًا ونيلًا»</td><td>كلمتان لهما نفس النهاية، مما يعطي إيقاعًا موسيقيًّا يطرب الأذن.</td></tr>
+    <tr><td>«يا مصر» و«يا نيل»</td><td>أسلوب نداء غرضه التعظيم، وتصوير لمصر والنيل بإنسان يُنادى.</td></tr>
+    <tr><td>علاقة الشطر الثاني بالشطر الأول في البيت الثاني</td><td>تعليل.</td></tr>
+    <tr><td>«على كل أرض تركنا علامة»</td><td>صوّر إبداعات المصريين وبطولاتهم بعلامات، وتوحي بالشهرة وشدة الظهور.</td></tr>
+    <tr><td>«قلاعًا من النور»</td><td>تصوير القلاع بالنور الساطع.</td></tr>
+    <tr><td>«تحمي الكرامة»</td><td>صوّر الكرامة بشيء مادي يجب علينا حمايته.</td></tr>
+    <tr><td>«عروبتنا»</td><td>استخدام ضمير المتكلمين «نا» للدلالة على الفخر والاعتزاز.</td></tr>
+    <tr><td>«تفتديك القلوب»</td><td>صوّر القلوب بأشخاص تفتدي العروبة؛ مما يدل على شدة الحب.</td></tr>
+    <tr><td>«يحميك بالدم جيش الكنانة»</td><td>تعبير يوحي بعظمة التضحية، وصوّر الدم بسلاح نحمي به الوطن.</td></tr>
+    <tr><td>«حرًّا طليقًا»</td><td>صوّر النيل بإنسان حر طليق، والكلمتان بينهما ترادف يؤكد المعنى.</td></tr>
+    <tr><td>«لتحكي ضفافك»</td><td>صوّر الضفاف بشخص يحكي، ويوحي بشهرة البطولات، وعلاقتها بما قبلها: تعليل.</td></tr>
+    <tr><td>«تبقى مدى الدهر حصنًا»</td><td>تشبيه للنيل بحصن يدافع عن الوطن.</td></tr>
+    <tr><td>«بصدق القلوب» و«عزم الرجال»</td><td>صوّر القلوب بأشخاص صادقين، ويوحي بأهمية الصدق والعزم في بقاء الأوطان قوية.</td></tr>
+    <tr><td>«يد الله يا مصر ترعى سماك»</td><td>تعبير يوحي بقداسة مصر وبركتها واستمرار الأمن فيها.</td></tr>
+    <tr><td>«ساحة الحق»</td><td>تشبيه للحق بساحة واسعة.</td></tr>
+    <tr><td>«يعلو نداءك»</td><td>صوّر مصر بإنسان ينادي بصوت عالٍ.</td></tr>
+    <tr><td>«وما دام جيشك يحمي حماك»</td><td>تعبير يدل على إخلاص جيش مصر وقيامه بواجبه في حماية أرضها.</td></tr>
+    <tr><td>«ستمضي إلى النصر دومًا خطاك»</td><td>صوّر مصر بإنسان يخطو، ويوحي بالتقدم، وعلاقتها بما قبلها: نتيجة.</td></tr>
+  </table><div class="actions"><button class="btn hidden" data-next>المرادف والمضاد ←</button></div></div></div></section>
+<section class="screen" id="f2"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٢</span><h2><span class="stepnum">١٠</span>المرادف والمضاد</h2><h3>من تدريبات الكتاب</h3>
+  <p>اختر الإجابة الصحيحة مما بين القوسين.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «أصيلًا»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>عريقًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>حديثًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>غريبًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>كثيرًا</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «صَنَّاكِ»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ضيّعناك</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>حفظناك</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حماك</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>زرناك</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «تحمي»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>تحرس وتصون</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تُضيّع</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تترك</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تبيع</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «الكرامة»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الذل والإهانة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>العزة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>المجد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الفخر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «تنساب»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>تجري</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تقف</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تُقيَّد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تجفّ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «طليقًا»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مقيّدًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>حرًّا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>سريعًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>واسعًا</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «النضال»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الكفاح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الخضوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الاستسلام</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الراحة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مفرد «ضفافك»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ضفة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ضفاف</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ضيف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ضفة صغيرة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>صحّ أم خطأ ←</button></div></div></div></section>
+<section class="screen" id="f3"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٣</span><h2><span class="stepnum">١١</span>صحّ أم خطأ</h2><h3>من تدريبات الكتاب</h3>
+  <p>ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كلام الشاعر عن أبناء مصر يعكس رحلة كفاحهم على مر العصور.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — الكتاب بيقول «صَنّاكِ يا مصر طول الزمن ليبقى شبابك جيلًا فجيلًا».">
+    <p class="qt">أجيال مصر المتعاقبة ليست متفقة على مبدأ حماية الوطن.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">تعبير «يحميك بالدم» يوحي بعظمة التضحية التي يقدمها أبناء مصر.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — «عريقًا» معناها قديم عظيم الأصل، مش حديث.">
+    <p class="qt">وصف النيل بـ«حصنًا عريقًا» يدل على أنه بناء حديث.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — البيت الأخير بيقول إن النصر بفضل جيش مصر الذي يحمي أرضها.">
+    <p class="qt">وضّح الشاعر في البيت الأخير أن تحقيق النصر معتمد على الحصون.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">صوت مصر يعلو عند الدفاع عن الحق والعدل.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">من الفكر الفرعية للنص: النيل شاهد على كفاح المصريين.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">آثار المصريين بارزة في كل أرض بالعالم.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>اختيار من متعدد ←</button></div></div></div></section>
+<section class="screen" id="f4"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٤</span><h2><span class="stepnum">١٢</span>اختيار من متعدد</h2><h3>من تدريبات الكتاب</h3>
+  <p>اختر الإجابة الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">النص للشاعر:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فاروق جويدة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أحمد شوقي</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حافظ إبراهيم</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>محمود غنيم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">رسم أبناء مصر صورة وطنهم على:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>القلوب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الجدران</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الآثار</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>النخيل</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">قلوب المصريين - كما تفهم من البيت الرابع - فداء لـ:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>العروبة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الكرامة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الإنسانية</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>العدالة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">تحكي ضفاف النيل لنا عن:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>قصص البطولة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفاتيح النصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>صفات المصريين</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>روعة الأجداد</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">يشير البيت السابع إلى أن مصر تحت رعاية:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الإله الخالق</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الجيش العظيم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>السلاح الكثير</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الحصون العتيقة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">عاطفة الشاعر تجاه أبناء وطنه:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الفخر والاعتزاز</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الإشفاق والخوف</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحسرة والألم</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التردد والحيرة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">الفكرة الرئيسة للنص:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الحث على حماية مصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ذِكرُ نِعَم مصر العديدة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحديث عن معالمها المميزة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الثناء على شعبها المجيد</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«جيش الكنانة» تعبير يشير إلى جيش:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فلسطين</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الأردن</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>العراق</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>أكمل ما يأتي ←</button></div></div></div></section>
+<section class="screen" id="f5"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٥</span><h2><span class="stepnum">١٣</span>أكمل ما يأتي</h2><h3>من تدريبات الكتاب</h3>
+  <p>أكمل ما يأتي باختيار التكملة الصحيحة:</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">اللوحة التي رسمها أبناء مصر لبلدهم يزيّنها ...... و ...... و ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>النيل والنخيل والشعب الأصيل</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>البحار والجبال والمدن</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>القصور والحدائق والأسواق</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>السفن والطرق والمصانع</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">شيّد أبناء مصر في كل مكان ...... تحفظ لنا كرامتنا.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>قلاعًا من النور</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قصورًا عالية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أسوارًا من الحجر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مصانع كبيرة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">جيش الكنانة يحمي العروبة بـ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الدم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>المال</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الكلام</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>السلاح فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">استمرار النيل كحصن منيع مرهون بـ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صدق القلوب وعزم الرجال</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>كثرة المياه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>طول المجرى</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>السدود</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">من الأسباب التي تجعل مصر مصونة ...... و ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>رعاية الله وجيشها العظيم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>موقعها ومساحتها</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تجارتها وزراعتها</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>سكانها ومدنها</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>أسئلة المستويات العليا ←</button></div></div></div></section>
+<section class="screen" id="f6"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٦</span><h2><span class="stepnum">١٤</span>أسئلة المستويات العليا</h2><h3>من أسئلة الكتاب</h3>
+  <p>اختر الإجابة الصحيحة، وبعد كل سؤال هيظهر جواب الكتاب كامل.</p>
+  <h3>وأسئلة مقالية تفكر فيها</h3>
+  <ul class="idx">
+    <li>ما حق الوطن على أبنائه كما فهمت من النص؟</li>
+    <li>علينا جميعًا واجب تجاه إخواننا العرب. وضّحه كما فهمته من النص.</li>
+    <li>حدد واجباتك تجاه وطنك وقت السِّلم.</li>
+    <li>اذكر قيمًا مستفادة من ذلك النص الذي درسته.</li>
+    <li>ماذا يقصّ النيل كما وضحت الأبيات؟</li>
+  </ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما وسيلة شباب مصر لتحقيق التقدم وحفظ الكرامة؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بذل الجهد في نشر العلم وتحقيق التقدم ورفع رأس مصر عاليًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>السفر للخارج</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الاعتماد على غيرهم</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الاكتفاء بالكلام</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>بذل الجهد في نشر العلم وتحقيق التقدم ورفع رأس مصر عاليًا.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">علام يدل استخدام الشاعر لكلمة «الكنانة» في وصف مصر؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>يدل على أنها محفوظة ومحمية من كل سوء كما تُحفظ السهام داخل الكنانة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>يدل على أنها بلد قديم فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>يدل على كثرة الأسلحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>يدل على أنها بلد زراعي</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>يدل على أنها محفوظة ومحمية من كل سوء كما تُحفظ السهام داخل الكنانة.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">دلّل من النص على أن أرض مصر أرض مقدسة.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>قول الشاعر: «يد الله يا مصر ترعى سماك»</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قول الشاعر: «نخيلًا ونيلًا وشعبًا أصيلًا»</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>قول الشاعر: «حرًّا طليقًا»</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>قول الشاعر: «جيش الكنانة»</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>قول الشاعر: «يد الله يا مصر ترعى سماك».</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«أجيال مصر المتعاقبة تسير على درب الوفاء للوطن». من أين تفهم ذلك في النص؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>من قول الشاعر: «وصانك يا مصر طول الزمن ليبقى شبابك جيلًا فجيلًا»</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>من قول الشاعر: «قلاعًا من النور»</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>من قول الشاعر: «ساحة الحق»</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>من قول الشاعر: «عزم الرجال»</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>من قول الشاعر: «وصانك يا مصر طول الزمن ليبقى شبابك جيلًا فجيلًا».</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كيف ربط الشاعر بين جيش مصر وتحقيقها الانتصارات المتتالية؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>وضّح أن جيشها العظيم الذي يدافع عنها ويحميها هو الذي يمضي بها إلى تلك الانتصارات</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قال إن الانتصارات تعتمد على الحصون</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>قال إن النصر يأتي من كثرة السلاح</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>قال إن النصر يعتمد على غير المصريين</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>وضّح أن جيشها العظيم الذي يدافع عنها ويحميها هو الذي يمضي بها إلى تلك الانتصارات.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
+<section class="screen" id="z1"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة</span><span class="badge">خلاصة</span><h2><span class="stepnum">١٥</span>خريطة الدرس</h2><h3>الفكرة الرئيسة</h3>
+  <p>حب مصر والسعي لحمايتها وتمجيد دورها.</p>
+  <h3>الفكر الفرعية</h3>
+  <ul class="idx">
+    <li>مصر عظيمة بأرضها ونيلها وشعبها.</li>
+    <li>شباب مصر يصونون أرضها.</li>
+    <li>جيش مصر المدافع عن العروبة.</li>
+    <li>النيل شاهد على كفاح المصريين.</li>
+    <li>الله يرعى مصر ويحميها.</li>
+    <li>مصر قوية بفضل جيشها.</li>
+  </ul>
+  <h3>الفن الأدبي والغرض</h3>
+  <p>فن الشعر - الشعر الوطني، وغرضه حب الوطن والفخر بأبنائه.</p>
+  <h3>الشعور العام</h3>
+  <p>تسيطر على الشاعر عاطفة حب الوطن والاعتزاز به.</p>
+  <h3>القيم التي نتعلمها</h3>
+  <p>حب الوطن — التضحية من أجل الوطن — الاعتزاز بتاريخ مصر — الاعتزاز والفخر ببطولات جيش مصر.</p><div class="actions"><button class="btn hidden" data-next>نهاية الدرس ←</button></div></div></div></section>
+<section class="screen" id="end"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة</span><span class="badge">تمّ الدرس</span><h2><span class="stepnum">١٦</span>خلصت الدرس</h2><h3>اللي خدته في الدرس ده</h3>
+  <ul class="idx">
+    <li><b>النص:</b> «وجه الوطن» للشاعر فاروق جويدة، ثمانية أبيات.</li>
+    <li><b>المفردات:</b> كلمات الأبيات بمعانيها من الكتاب، ومعاها المرادف والمضاد والمفرد.</li>
+    <li><b>التدريبات:</b> مواطن الجمال، والمرادف والمضاد، وصحّ وخطأ، والاختيار من متعدد، والإكمال، وأسئلة المستويات العليا.</li>
+  </ul>
+  <h3>وعدّد نجومك</h3>
+  <p>كل إجابة صح خدت عليها نجمة.</p>
+  <h3>مصادر الصور</h3>
+  <ul class="idx">
+    <li><b>نهر النيل في مصر</b> — <span dir="ltr">Envision Studio · CC BY-SA 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Nile_River_in_Egypt,_Sept_2019.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>نساء مصريات في الحقل (حوالي ١٨٨٠)</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Egyptian_%27fellaheen%27_women_ca._1880.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>جنود مصريون يرفعون العلم في سيناء (أكتوبر ١٩٧٣)</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Egyptian_soldiers_raising_the_Egyptian_Armed_Forces_flag_in_Sinai.png" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>صورة أرشيفية لمصر وشعبها</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:An_egyptian_woman_-_1940s.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>فلوكة على النيل</b> — <span dir="ltr">The Eloquent Peasant · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Felucca_on_the_Nile_River_Egypt,_Captain_Sinbad_fixed_the_issue_with_the_sail.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+  </ul>
+  <p>الصور كلها من ويكيميديا كومنز، وكل صورة مكتوب معاها اسم صاحبها ورخصتها. والصور القديمة صور أرشيفية، مش صور شخصية للشاعر.</p><div class="actions"><a class="btn ghost" href="../">رجوع للوحدة ←</a> <button class="btn ghost" id="restart" type="button">ابدأ من الأول</button></div></div></div></section>
+    </div>
+  </main>
+</div>
+<script>
+window.STEPS = [{"guide":"أنا «ضياء». الدرس ده النص الشعري «وجه الوطن» للشاعر فاروق جويدة. الطريقة زي كل درس: تقرا الأبيات، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.","caption":"نهر النيل في مصر"},{"guide":"اقرا التمهيد، وبعدين جاوب. المعنى هيظهر بعد ما تجاوب.","caption":"نساء مصريات في الحقل — صورة أرشيفية"},{"guide":"جاوب على السؤالين من اللي تعرفه، وبعدها بطاقة الشاعر كاملة زي ما جاءت في الكتاب.","caption":"صورة أرشيفية لمصر وشعبها"},{"guide":"قبل ما نقرا: النص ثمانية أبيات، ومتقسّم أربع مجموعات، ولكل مجموعة عنوان. شوف الخريطة دي، وبعدها هنمشي مجموعة مجموعة.","caption":"ثمانية أبيات — أربع أفكار"},{"guide":"اقرا البيتين على مهلك، واضغط على أي كلمة ملوّنة يظهر معناها في مكانها، وبعدين جاوب على أسئلة الكتاب.","caption":"نساء مصريات في الحقل — صورة أرشيفية"},{"guide":"اقرا البيتين، واضغط على الكلمات الملوّنة تشوف معناها في مكانها، وبعدين جاوب.","caption":"جنود مصريون يرفعون العلم في سيناء"},{"guide":"اقرا البيتين، واضغط على الكلمات الملوّنة، وبعدين جاوب.","caption":"النيل والزرع على ضفته"},{"guide":"آخر بيتين. اقراهما، واضغط على الكلمات الملوّنة، وبعدين جاوب.","caption":"النيل والزرع على ضفته"},{"guide":"دي مواطن الجمال زي ما جاءت في الكتاب، مجموعة واحدة تراجعها. مش فيها سؤال.","caption":"الصورة والتصوير في الأبيات"},{"guide":"دي أسئلة الكتاب نفسها. اختار الإجابة الصحيحة.","caption":"أصيل — تنساب — طليقًا — النضال"},{"guide":"العبارات دي من الكتاب. اختار صح أو خطأ.","caption":"ضع علامة صح أو خطأ"},{"guide":"اختار الإجابة الصحيحة زي ما الكتاب طالب.","caption":"أسئلة الكتاب على النص"},{"guide":"اختار التكملة الصحيحة من نص الكتاب.","caption":"من أبيات النص"},{"guide":"دي أسئلة الكتاب اللي بتخليك تفكر، مش بس تحفظ. اختار الإجابة اللي النص بيوصلها.","caption":"فهم أعمق للنص"},{"guide":"وصلت للخلاصة. شوف الخريطة دي: أربع مجموعات في أربع أفكار، وكلها إنت وصلتلها بنفسك.","caption":"وجه الوطن"},{"guide":"تمام! خلصت الدرس الرابع. تقدر ترجع لأي خطوة من الشريط فوق، أو ترجع للوحدة.","caption":"★ نجمتك الأخيرة"}];
+window.MAX_STARS = 50;
+window.LESSON_SLUG = "lesson4";
+window.STORAGE_PREFIX = "adwaa1:";
+</script>
+<script>
+(function(){
+  "use strict";
+  var steps = window.STEPS || [];
+  var total = steps.length;
+  var cur = 0;
+  var stars = 0, maxStars = window.MAX_STARS || 0;
+  var slug = window.LESSON_SLUG || (location.pathname.replace(/\/+$/,'').split('/').pop() || 'lesson');
+  var KEY = (window.STORAGE_PREFIX || 'nahw1:') + slug;
+
+  /* ================= من غير حفظ على الجهاز ================= */
+  /* مفيش تخزين لتقدم الطالب: الدرس يبدأ من الأول كل مرة، والنجوم والشريط شغالين جوه الجلسة بس */
+  var saved = {stars:0, solved:[], step:0, total:total, sound:true};
+  (function clearStored(){
+    try{
+      var pref = window.STORAGE_PREFIX || 'nahw1:';
+      for(var i = localStorage.length - 1; i >= 0; i--){
+        var k = localStorage.key(i);
+        if(k && (k === KEY || k.indexOf(pref) === 0)) localStorage.removeItem(k);
+      }
+      localStorage.removeItem(KEY);
+    }catch(e){}
+  })();
+  function persist(){ saved.total = total; }
+
+  var screens = [].slice.call(document.querySelectorAll('.screen'));
+  var scenes  = [].slice.call(document.querySelectorAll('.scene'));
+  var seg     = document.getElementById('seg');
+  var counter = document.getElementById('counter');
+  var starsEl = document.getElementById('stars');
+  var starCount = document.getElementById('starCount');
+  var prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+  var bubble  = document.getElementById('guideText');
+  var capEl   = document.getElementById('capText');
+
+  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+
+  /* ================= الصوت ================= */
+  var soundOn = saved.sound !== false;
+  var actx = null;
+  function beep(kind){
+    if(!soundOn) return;
+    try{
+      if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+      if(actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime;
+      var notes = kind === 'good' ? [[660,0],[880,.085]]
+                : kind === 'bad'  ? [[190,0],[150,.1]]
+                : [[1180,0]];
+      notes.forEach(function(n){
+        var osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = kind === 'bad' ? 'triangle' : 'sine';
+        osc.frequency.value = n[0];
+        var s = t0 + n[1];
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.10 : 0.14, s + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + (kind === 'bad' ? 0.2 : 0.17));
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(s); osc.stop(s + 0.24);
+      });
+    }catch(e){}
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound(){
+    if(!soundBtn) return;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? 'الصوت شغّال — اضغط لكتمه' : 'الصوت مقفول — اضغط لتشغيله');
+    soundBtn.title = soundBtn.getAttribute('aria-label');
+  }
+  if(soundBtn){
+    paintSound();
+    soundBtn.addEventListener('click', function(){
+      soundOn = !soundOn; saved.sound = soundOn; persist(); paintSound();
+      if(soundOn) beep('tap');
+    });
+  }
+
+  /* ================= شرائح التقدم ================= */
+  steps.forEach(function(s,i){
+    var i2=document.createElement('i'); i2.setAttribute('data-i',i); seg.appendChild(i2);
+  });
+  var segs = [].slice.call(seg.children);
+
+  function paint(){
+    segs.forEach(function(s,i){
+      s.classList.toggle('on', i===cur);
+      s.classList.toggle('done', i<cur);
+    });
+    counter.textContent = 'خطوة ' + ar(cur+1) + ' من ' + ar(total);
+    prevBtn.disabled = cur===0;
+    nextBtn.disabled = cur===total-1;
+  }
+
+  function solvedAll(screen){
+    var qs = [].slice.call(screen.querySelectorAll('[data-quiz]'));
+    return qs.every(function(q){ return q.getAttribute('data-solved')==='1'; });
+  }
+  function refreshNext(screen){
+    if(!screen) return;
+    var b = screen.querySelector('[data-next]');
+    if(b) b.classList.toggle('hidden', !solvedAll(screen));
+  }
+
+  function go(i){
+    if(i<0)i=0; if(i>total-1)i=total-1;
+    if(i===cur && screens[i].classList.contains('on')){ return; }
+    cur=i;
+    screens.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    scenes.forEach(function(s,k){
+      var on = k===i;
+      s.classList.toggle('on',on);
+      if(on){ s.style.animation='none'; void s.offsetWidth; s.style.animation=''; }
+    });
+    bubble.textContent = steps[i].guide || '';
+    capEl.textContent = steps[i].caption || '';
+    capEl.style.display = steps[i].caption ? '' : 'none';
+    paint(); refreshNext(screens[i]);
+    var sc = screens[i].querySelector('.scroller'); if(sc) sc.scrollTop = 0;
+    saved.step = i; persist();
+    try{ history.replaceState(null,'','#p'+i); }catch(e){}
+  }
+
+  /* ================= النجوم ================= */
+  function addStar(){
+    stars = Math.min(maxStars, stars+1);
+    starCount.textContent = String(stars);
+    starsEl.classList.remove('bump'); void starsEl.offsetWidth; starsEl.classList.add('bump');
+    saved.stars = stars; persist();
+  }
+  function burst(el){
+    var r = el.getBoundingClientRect();
+    for(var k=0;k<10;k++){
+      var sp=document.createElement('span');
+      sp.className='spark';
+      var a=(Math.PI*2*k)/10, d=38+Math.random()*26;
+      sp.style.left=(r.width/2)+'px'; sp.style.top=(r.height/2)+'px';
+      sp.style.setProperty('--x',(Math.cos(a)*d).toFixed(1)+'px');
+      sp.style.setProperty('--y',(Math.sin(a)*d).toFixed(1)+'px');
+      sp.style.animationDelay=(k*12)+'ms';
+      el.appendChild(sp);
+      setTimeout(function(x){ return function(){ x.remove(); }; }(sp), 900);
+    }
+  }
+
+  /* ================= إتمام سؤال ================= */
+  function solveQuiz(quiz){
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+    var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+    [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+    var qid = quiz.getAttribute('data-qid');
+    if(qid && saved.solved.indexOf(qid) < 0){ saved.solved.push(qid); }
+    addStar(); burst(quiz); beep('good');
+    refreshNext(quiz.closest('.screen'));
+  }
+  function failQuiz(quiz, msg){
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb bad'; fb.textContent = msg || 'مش صح. جرّب تاني.'; fb.hidden=false; }
+    beep('bad');
+  }
+
+  /* ================= تجهيز الأسئلة ================= */
+  var allQuizzes = [];
+  screens.forEach(function(scr, si){
+    [].forEach.call(scr.querySelectorAll('[data-quiz]'), function(q, qi){
+      q.setAttribute('data-qid', si + ':' + qi);
+      allQuizzes.push(q);
+    });
+  });
+
+  function orderList(quiz){ return quiz.querySelector('[data-order]'); }
+  function orderCorrect(list){
+    var kids = [].slice.call(list.children);
+    for(var i=0;i<kids.length;i++){ if(parseInt(kids[i].getAttribute('data-correct'),10) !== i) return false; }
+    return true;
+  }
+  function shuffleKids(col){
+    var kids = [].slice.call(col.children);
+    for(var i=kids.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = kids[i]; kids[i] = kids[j]; kids[j] = t;
+    }
+    kids.forEach(function(k){ col.appendChild(k); });
+  }
+
+  function tapChip(quiz, chip){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    var sel = list.querySelector('.chip.selected');
+    if(!sel){ chip.classList.add('selected'); beep('tap'); return; }
+    if(sel === chip){ chip.classList.remove('selected'); return; }
+    var mark = document.createElement('span');
+    sel.parentNode.insertBefore(mark, sel);
+    chip.parentNode.insertBefore(sel, chip);
+    mark.parentNode.insertBefore(chip, mark);
+    mark.remove();
+    sel.classList.remove('selected');
+    beep('tap');
+  }
+
+  function initOrder(quiz){
+    var list = orderList(quiz); if(!list) return;
+    if(quiz.getAttribute('data-solved')!=='1'){
+      var guard = 0;
+      do{ shuffleKids(list); guard++; }while(orderCorrect(list) && guard < 8);
+    }
+    [].forEach.call(list.querySelectorAll('.chip'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        if(e.pointerType === 'mouse' && e.button !== 0) return;
+        var sx = e.clientX, sy = e.clientY, moved = 0;
+        chip.classList.add('dragging');
+        try{ chip.setPointerCapture(e.pointerId); }catch(err){}
+        function move(ev){
+          moved = Math.max(moved, Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy));
+          if(moved < 6) return;
+          var kids = [].slice.call(list.children).filter(function(c){ return c !== chip; });
+          var y = ev.clientY, ref = null;
+          for(var i=0;i<kids.length;i++){
+            var r = kids[i].getBoundingClientRect();
+            if(y < r.top + r.height/2){ ref = kids[i]; break; }
+          }
+          if(ref !== chip.nextSibling){ list.insertBefore(chip, ref); }
+        }
+        function up(){
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', up);
+          chip.classList.remove('dragging');
+          if(moved < 6){ tapChip(quiz, chip); }
+          chip.setAttribute('data-moved','1');
+          setTimeout(function(){ chip.removeAttribute('data-moved'); }, 90);
+        }
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      chip.addEventListener('click', function(e){
+        if(e.detail === 0){ tapChip(quiz, chip); }   /* لوحة المفاتيح */
+      });
+    });
+  }
+
+  function matchPair(quiz, left, right){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    if(left.classList.contains('done') || right.classList.contains('done')) return;
+    if(left.getAttribute('data-pair') === right.getAttribute('data-pair')){
+      left.classList.remove('selected');
+      left.classList.add('done'); right.classList.add('done');
+      left.disabled = true; right.disabled = true;
+      beep('good');
+      var totalPairs = quiz.querySelectorAll('.mchip[data-side="l"]').length;
+      var donePairs  = quiz.querySelectorAll('.mchip[data-side="l"].done').length;
+      var mp = quiz.querySelector('.mprog');
+      if(mp) mp.textContent = ar(donePairs) + ' من ' + ar(totalPairs);
+      if(donePairs === totalPairs) solveQuiz(quiz);
+    } else {
+      beep('bad');
+      right.classList.add('wrong','shake'); left.classList.add('wrong');
+      var l = left;
+      setTimeout(function(){ right.classList.remove('wrong','shake'); l.classList.remove('wrong','selected'); }, 520);
+    }
+  }
+
+  function initMatch(quiz){
+    var rcol = quiz.querySelector('.mcol[data-side="r"]'); if(!rcol) return;
+    if(quiz.getAttribute('data-solved')!=='1') shuffleKids(rcol);
+    quiz.addEventListener('click', function(e){
+      var chip = e.target.closest && e.target.closest('.mchip');
+      if(!chip || quiz.getAttribute('data-solved')==='1') return;
+      var side = chip.getAttribute('data-side');
+      if(side === 'l'){
+        var sel = quiz.querySelector('.mchip[data-side="l"].selected');
+        if(sel === chip){ chip.classList.remove('selected'); return; }
+        if(sel) sel.classList.remove('selected');
+        chip.classList.add('selected'); beep('tap');
+        return;
+      }
+      var left = quiz.querySelector('.mchip[data-side="l"].selected');
+      if(!left){
+        chip.classList.add('shake');
+        setTimeout(function(){ chip.classList.remove('shake'); }, 430);
+        return;
+      }
+      matchPair(quiz, left, chip);
+    });
+    [].forEach.call(quiz.querySelectorAll('.mchip[data-side="l"]'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        var sx = e.clientX, sy = e.clientY;
+        function up(ev){
+          document.removeEventListener('pointerup', up);
+          if(Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy) < 12) return;
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          var t = el && el.closest && el.closest('.mchip[data-side="r"]');
+          if(t) matchPair(quiz, chip, t);
+        }
+        document.addEventListener('pointerup', up);
+      });
+    });
+  }
+
+  /* مفيش استرجاع: الجلسة بتبدأ من الأول */
+  function restore(){ return; }
+  function restoreUnused(){
+    allQuizzes.forEach(function(quiz){
+      var qid = quiz.getAttribute('data-qid');
+      if(saved.solved.indexOf(qid) < 0) return;
+      quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+      var fb = quiz.querySelector('.fb');
+      if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+      [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+      var ok = quiz.querySelector('.opt[data-ok="1"]'); if(ok) ok.classList.add('correct');
+      [].forEach.call(quiz.querySelectorAll('.mchip'), function(c){ c.classList.add('done'); });
+      var mp = quiz.querySelector('.mprog');
+      if(mp){ var n = quiz.querySelectorAll('.mchip[data-side="l"]').length; mp.textContent = ar(n) + ' من ' + ar(n); }
+      var list = orderList(quiz);
+      if(list){
+        [].slice.call(list.children).sort(function(a,b){ return (+a.getAttribute('data-correct')) - (+b.getAttribute('data-correct')); })
+          .forEach(function(c){ list.appendChild(c); });
+      }
+    });
+  }
+
+  /* ================= كلمة في النص: اضغط يظهر معناها في مكانها ================= */
+  document.addEventListener('click', function(e){
+    var w = e.target.closest && e.target.closest('.w');
+    if(!w) return;
+    var next = w.nextElementSibling;
+    if(next && next.classList && next.classList.contains('wmean')){
+      next.parentNode.removeChild(next);
+      w.setAttribute('aria-expanded','false');
+      return;
+    }
+    var span = document.createElement('span');
+    span.className = 'wmean';
+    span.textContent = w.getAttribute('data-m') || '';
+    w.parentNode.insertBefore(span, w.nextSibling);
+    w.setAttribute('aria-expanded','true');
+    beep('tap');
+  });
+
+  /* ================= اختيار من متعدد ================= */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest && e.target.closest('.opt');
+    if(!opt) return;
+    var quiz = opt.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    if(opt.getAttribute('data-ok')==='1'){
+      opt.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      opt.classList.add('wrong','shake'); opt.disabled=true;
+      setTimeout(function(){ opt.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'مش دي الإجابة. جرّب تاني.');
+    }
+  });
+
+  /* ================= تحقق من الترتيب ================= */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-check-order]');
+    if(!btn) return;
+    var quiz = btn.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    if(orderCorrect(list)){
+      list.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      list.classList.add('shake');
+      setTimeout(function(){ list.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'الترتيب لسه مش مظبوط. اسحب العنصر أو اضغط على عنصرين عشان تبدّل أماكنهم.');
+    }
+  });
+
+  /* ================= الاسم ================= */
+  function norm(s){
+    return String(s||'')
+      .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[^\u0621-\u064A]/g,'');
+  }
+  var nameQuiz = document.querySelector('[data-namequiz]');
+  var nameInput = document.getElementById('nameInput');
+  var nameHint  = document.getElementById('nameHint');
+  var nameTries = 0;
+  function checkName(){
+    if(!nameQuiz || nameQuiz.getAttribute('data-solved')==='1') return;
+    var v = norm(nameInput.value), fb = nameQuiz.querySelector('.fb');
+    if(v==='المغيث' || v==='مغيث'){
+      nameInput.disabled=true; document.getElementById('nameCheck').disabled=true;
+      solveQuiz(nameQuiz);
+    } else {
+      nameTries++;
+      failQuiz(nameQuiz, v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.');
+      if(nameTries>=2) nameHint.hidden=false;
+    }
+  }
+  if(document.getElementById('nameCheck')){
+    document.getElementById('nameCheck').addEventListener('click', checkName);
+    nameInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkName(); } });
+  }
+
+  /* ================= المعنى ================= */
+  var meaningQuiz = document.querySelector('[data-meaningquiz]');
+  if(document.getElementById('meaningCheck')){
+    document.getElementById('meaningCheck').addEventListener('click', function(){
+      if(!meaningQuiz || meaningQuiz.getAttribute('data-solved')==='1') return;
+      var t = document.getElementById('meaningInput');
+      if(!t.value.trim()){ failQuiz(meaningQuiz, 'اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'); return; }
+      t.disabled=true; document.getElementById('meaningCheck').disabled=true;
+      solveQuiz(meaningQuiz);
+    });
+  }
+
+  /* ================= التنقل ================= */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-go],[data-next]');
+    if(!t) return;
+    if(t.hasAttribute('data-next')) go(cur+1);
+    else go(parseInt(t.getAttribute('data-go'),10)||0);
+  });
+  prevBtn.addEventListener('click', function(){ go(cur-1); });
+  nextBtn.addEventListener('click', function(){ go(cur+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.matches && e.target.matches('input,textarea')) return;
+    if(e.key==='ArrowLeft') go(cur+1);
+    else if(e.key==='ArrowRight') go(cur-1);
+    else if(e.key==='Home') go(0);
+    else if(e.key==='End') go(total-1);
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.id==='restart'){
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      saved = {stars:0, solved:[], step:0, total:total, sound:soundOn};
+      location.href = location.pathname + '#p0'; location.reload();
+    }
+  });
+
+  /* ================= البدء ================= */
+  stars = Math.min(maxStars, saved.stars || 0);
+  starCount.textContent = String(stars);
+  allQuizzes.forEach(function(q){
+    if(q.getAttribute('data-type')==='order') initOrder(q);
+    else if(q.getAttribute('data-type')==='match') initMatch(q);
+  });
+  restore();
+  var m = /^#p(\d+)$/.exec(location.hash);
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : (saved.step||0));
+  screens[start] ? null : start = 0;
+  cur = -1; go(start);
+  persist({step:start});
+
+  /* ============ فحص آلي ============ */
+  if(/[?&]test=1/.test(location.search)){
+    var out=[], fails=0;
+    function log(ok,msg){ out.push((ok?'PASS ':'FAIL ')+msg); if(!ok) fails++; }
+    window.onerror=function(msg){ out.push('ERROR '+msg); fails++; };
+    for(var i=0;i<total;i++){
+      go(i);
+      var s = screens[i];
+      var qlist = [].slice.call(s.querySelectorAll('[data-quiz]'));
+      qlist.forEach(function(q,k){
+        if(q.hasAttribute('data-namequiz')){
+          var inp=q.querySelector('input'); inp.value='المغيث';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' name accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' name reveal shown');
+        } else if(q.hasAttribute('data-meaningquiz')){
+          q.querySelector('textarea').value='اللي ينقذ عباده وقت الشدة';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' meaning accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' meaning reveal shown');
+        } else if(q.getAttribute('data-type')==='order'){
+          var list=q.querySelector('[data-order]');
+          [].slice.call(list.children).sort(function(a,b){return (+a.getAttribute('data-correct'))-(+b.getAttribute('data-correct'));}).forEach(function(c){ list.appendChild(c); });
+          q.querySelector('[data-check-order]').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' order solved');
+        } else if(q.getAttribute('data-type')==='match'){
+          var ls=[].slice.call(q.querySelectorAll('.mchip[data-side="l"]'));
+          ls.forEach(function(l){
+            var r=q.querySelector('.mchip[data-side="r"][data-pair="'+l.getAttribute('data-pair')+'"]');
+            l.click(); r.click();
+          });
+          log(q.getAttribute('data-solved')==='1','s'+i+' match solved');
+        } else {
+          var wrong=q.querySelector('.opt[data-ok="0"]');
+          if(wrong){ wrong.click(); log(wrong.disabled===true && q.getAttribute('data-solved')!=='1','s'+i+' wrong rejected'); }
+          var right=q.querySelector('.opt[data-ok="1"]');
+          right.click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' quiz '+k+' solved');
+          log(!q.querySelector('.reveal') || !q.querySelector('.reveal').hidden,'s'+i+' reveal '+k+' shown');
+          log([].every.call(q.querySelectorAll('.opt'),function(b){return b.disabled;}),'s'+i+' options locked');
+        }
+      });
+      var nb=s.querySelector('[data-next]');
+      if(nb) log(!nb.classList.contains('hidden'),'s'+i+' next visible');
+      log(s.classList.contains('on'),'s'+i+' screen visible');
+      log(scenes[i].classList.contains('on'),'s'+i+' scene visible');
+    }
+    log(stars===maxStars,'stars collected '+stars+'/'+maxStars);
+    log(document.querySelectorAll('.screen.on').length===1,'one screen on');
+    log(document.querySelectorAll('.scene.on').length===1,'one scene on');
+    go(0); log(cur===0,'go(0)'); nextBtn.click(); log(cur===1,'next button');
+    prevBtn.click(); log(cur===0,'prev button');
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'})); log(cur===1,'keyboard next');
+    var pre=document.createElement('pre'); pre.id='testout';
+    pre.textContent=out.join('\n')+'\n'+(fails?('FAILURES: '+fails):'ALL PASS');
+    document.body.appendChild(pre);
+    document.title = fails?('TEST FAIL '+fails):'TEST ALL PASS';
+  }
+})();
+
+</script>
+</body>
+</html>
