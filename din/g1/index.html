@@ -143,13 +143,13 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
   radial-gradient(1000px 620px at 88% -8%, #1b3d5e 0%, transparent 62%),
   radial-gradient(800px 560px at 4% 108%, #123a3a 0%, transparent 60%),
   linear-gradient(160deg,#07121d 0%,#0b1e2f 45%,#08161f 100%)}
-.hub-head{padding:clamp(20px,3vw,44px) clamp(16px,4vw,64px) 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hub-head{padding:clamp(20px,3vw,44px) clamp(16px,4vw,64px) 0;max-width:1360px;width:100%;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hub-head .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#2a1a00;
   background:linear-gradient(150deg,#ffd97a,#e0912b);box-shadow:0 10px 26px rgba(244,193,75,.3)}
 .hub-head h1{font-family:var(--head);font-size:clamp(22px,2.2vw,34px);margin:0}
 .hub-head p{margin:4px 0 0;color:#a9c1d6;font-size:clamp(13px,.95vw,16px)}
-.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(12px,1.4vw,22px);
-  padding:clamp(18px,2.4vw,36px) clamp(16px,4vw,64px) clamp(28px,4vw,60px)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px);align-content:start;
+  padding:clamp(20px,2.6vw,40px) clamp(16px,4vw,64px) clamp(28px,4vw,60px);max-width:1360px;width:100%;margin:0 auto}
 .card-lesson{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;
   background:linear-gradient(180deg,rgba(20,44,66,.9),rgba(9,24,38,.92));border:1px solid rgba(255,255,255,.14);
   border-radius:22px;padding:clamp(16px,1.6vw,24px);box-shadow:0 20px 50px rgba(0,0,0,.35);
@@ -164,8 +164,11 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
 .card-lesson .go{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;color:#ffd97a;font-size:14px}
 .card-lesson.soon{opacity:.62;cursor:default}
 .card-lesson.soon .go{color:#8fa6bb}
-.hub-foot{margin-top:auto;padding:0 clamp(16px,4vw,64px) 24px;color:#7f95a9;font-size:12px}
-@media (max-width:600px){.hub-grid{grid-template-columns:1fr}}
+.hub-foot{margin-top:auto;padding:0 clamp(16px,4vw,64px) 24px;max-width:1360px;width:100%;margin-inline:auto;color:#7f95a9;font-size:12px}
+@media (max-width:1000px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hub-grid{grid-template-columns:1fr}}
+.card-lesson{min-height:190px}
+.card-lesson:first-child{border-color:rgba(244,193,75,.5);box-shadow:0 26px 60px rgba(244,193,75,.12)}
 
 </style>
 
@@ -184,10 +187,10 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
     <h2>من أسماء الله الحسنى (المغيث)</h2>
     <p>رحلة استنتاج من خمس قصص... وفي الآخر تكتشف الاسم بنفسك.</p>
     <span class="go">ابدأ الدرس ←</span></a>
-<div class="card-lesson soon"><span class="num">الدرس الثاني — القرآن والتفسير</span>
+<a class="card-lesson" href="./tahrim/"><span class="num">الدرس الثاني — القرآن والتفسير</span>
     <h2>سورة التحريم (الآيات ١–٥)</h2>
     <p>تلاوة وحفظ وتفسير: سبب النزول، معاني المفردات، وما ترشد إليه الآيات.</p>
-    <span class="go">قريبًا</span></div>
+    <span class="go">ابدأ الدرس ←</span></a>
 <div class="card-lesson soon"><span class="num">الدرس الثالث — التجويد</span>
     <h2>علم التجويد وأهميته وأحكام التاء</h2>
     <p>لماذا نتعلّم التجويد؟ وأحكام التاء المفتوحة والمربوطة.</p>
