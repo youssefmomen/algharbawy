@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07140d">
+<title>واجب التربية الدينية — الوحدة الأولى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07140d; --ink2:#0b2016;
+  --cream:#fdf6e7;
+  --gold:#f4c14b; --gold2:#ffd97a;
+  --teal:#39d2c0;
+  --grass1:#1d7a41; --grass2:#1a6d3a;
+  --red:#ff6b5e; --green:#3ddc97;
+  --panel:rgba(7,24,16,.72);
+  --line:rgba(255,255,255,.14);
+  --shadow:0 26px 70px rgba(0,0,0,.45);
+  --r:26px;
+  --head:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  --quran:"Amiri","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body); color:#eaf2fb; background:#07140d;
+  min-height:100dvh; overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, #14513a 0%, transparent 60%),
+    radial-gradient(900px 600px at 5% 110%, #0f3b46 0%, transparent 62%),
+    linear-gradient(160deg,#06110c 0%,#0a2018 45%,#07160f 100%);
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 62%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 74%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 78% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 91% 58%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 84%, #fff 50%, transparent 51%);
+  animation:twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.26}to{opacity:.66}}
+
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;isolation:isolate}
+
+/* ================= الهيدر ================= */
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:10px clamp(12px,2.2vw,30px);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(4,14,9,.9),rgba(4,14,9,.35));
+  backdrop-filter:blur(9px);flex:0 0 auto;z-index:6;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;
+  font-family:var(--head);font-weight:800;font-size:clamp(14px,1.1vw,18px);white-space:nowrap}
+.brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gold),#e0912b);color:#2a1a00;font-size:17px;
+  box-shadow:0 8px 20px rgba(244,193,75,.28)}
+.brand .t-short{display:none}
+.track{flex:1 1 auto;display:flex;align-items:center;gap:12px;min-width:0}
+.seg{display:flex;gap:5px;flex:1 1 auto;min-width:0}
+.seg i{height:7px;border-radius:99px;flex:1 1 0;background:rgba(255,255,255,.13);transition:.35s}
+.seg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 14px rgba(244,193,75,.5)}
+.seg i.done{background:rgba(57,210,192,.55)}
+.counter{font-family:var(--head);font-weight:700;font-size:13px;color:#b9d4c6;white-space:nowrap}
+.stars{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
+  background:rgba(244,193,75,.12);border:1px solid rgba(244,193,75,.4);white-space:nowrap}
+.stars .ic{font-size:15px;line-height:1}
+.stars b{font-family:var(--head);font-size:16px;color:#fff3d0;min-width:16px;text-align:center}
+.stars.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2);box-shadow:0 0 24px rgba(244,193,75,.65)}100%{transform:scale(1)}}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:#eaf2fb;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+
+/* ================= المسرح ================= */
+.stage{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(300px,40%) 1fr;
+  gap:clamp(12px,1.4vw,20px);padding:clamp(12px,1.4vw,20px)}
+
+/* ---------- الملعب ---------- */
+.scene-panel{position:relative;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(10,32,22,.85),rgba(6,20,13,.9));
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:16px;min-height:0}
+.pitch{position:relative;width:100%;flex:0 1 auto;aspect-ratio:16/11;max-height:100%;
+  border-radius:16px;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,var(--grass1) 0 34px,var(--grass2) 34px 68px);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.4)}
+.pitch::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 60%)}
+.pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
+.net{position:absolute;left:2.5%;top:31%;width:5%;height:38%;border-radius:4px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 7px),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 7px);
+  border:2px solid #fff;opacity:.85;transition:.2s}
+.net.hit{animation:netshake .5s ease}
+@keyframes netshake{0%,100%{transform:none}25%{transform:translateX(-4px) scaleX(1.1)}60%{transform:translateX(3px)}}
+.ball{position:absolute;left:50%;top:50%;width:clamp(22px,4.2%,34px);height:clamp(22px,4.2%,34px);
+  transform:translate(-50%,-50%);font-size:clamp(20px,3.6vw,30px);line-height:1;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:left .55s cubic-bezier(.3,.9,.3,1),top .55s cubic-bezier(.3,.9,.3,1),transform .55s;
+  display:grid;place-items:center;z-index:3}
+.ball.goal{left:4%;top:50%;transform:translate(-50%,-50%) rotate(-520deg) scale(.7)}
+.ball.miss{left:96%;top:14%;transform:translate(-50%,-50%) rotate(380deg) scale(.8)}
+.ball.kick{animation:kick .4s ease}
+@keyframes kick{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.35)}100%{transform:translate(-50%,-50%) scale(1)}}
+
+.board{position:relative;z-index:4;display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);
+  padding:8px clamp(12px,2vw,22px);border-radius:16px;border:1px solid rgba(244,193,75,.35);
+  background:linear-gradient(180deg,rgba(4,16,10,.92),rgba(6,24,15,.92));
+  box-shadow:0 12px 30px rgba(0,0,0,.45);direction:rtl}
+.board .team{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:clamp(52px,7vw,72px)}
+.board .team span{font-family:var(--head);font-size:clamp(9px,1vw,11px);letter-spacing:.3px;color:#9fc0ad}
+.board .team b{font-family:var(--head);font-size:clamp(26px,3.4vw,40px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.board .team.you b{color:var(--gold2)}
+.board .team.them b{color:#ffb3ab}
+.board .sep{font-family:var(--head);font-size:clamp(18px,2.2vw,26px);color:#5d7d6c;padding-bottom:8px}
+.board .team b.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+
+.callout{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;opacity:0}
+.callout.show{animation:callout 1.15s ease forwards}
+.callout span{font-family:var(--head);font-weight:800;font-size:clamp(26px,4vw,46px);
+  padding:8px 26px;border-radius:16px;background:rgba(4,16,10,.72);border:2px solid var(--gold);
+  color:var(--gold2);text-shadow:0 4px 18px rgba(0,0,0,.6);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.callout.bad span{border-color:var(--red);color:#ffd0cb}
+@keyframes callout{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.06)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.02)}}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2}
+.flash.good{background:radial-gradient(60% 60% at 50% 50%,rgba(61,220,151,.45),transparent 70%);animation:fl .7s ease}
+.flash.bad{background:radial-gradient(60% 60% at 50% 50%,rgba(255,107,94,.42),transparent 70%);animation:fl .7s ease}
+@keyframes fl{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.hint{font-size:12.5px;color:#8fb3a0;text-align:center;font-family:var(--head);line-height:1.7;padding:0 6px}
+
+/* ---------- اللوحة ---------- */
+.panel{position:relative;min-height:0;border-radius:var(--r);border:1px solid var(--line);
+  background:var(--panel);backdrop-filter:blur(10px);box-shadow:var(--shadow);overflow:hidden;display:flex}
+.screen{display:none;width:100%;min-height:0}
+.screen.on{display:flex;flex-direction:column}
+.scroller{overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,2.2vw,30px);flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center}
+.inner{max-width:720px;margin:0 auto;width:100%}
+.sect{display:inline-block;font-family:var(--head);font-size:11.5px;letter-spacing:.6px;color:var(--teal);
+  background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.3);padding:3px 11px;border-radius:99px}
+.badge{display:inline-block;margin-inline-start:8px;font-family:var(--head);font-size:11.5px;letter-spacing:.6px;
+  color:#2a1a00;background:linear-gradient(150deg,var(--gold),#e0912b);padding:3px 11px;border-radius:99px;font-weight:700}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(24px,3.2vw,38px);margin:14px 0 10px;color:#fff;line-height:1.25}
+h2{font-family:var(--head);font-weight:700;font-size:clamp(18px,2.1vw,25px);margin:0 0 6px;color:#fff;line-height:1.45}
+h3{font-family:var(--head);font-weight:700;font-size:clamp(15px,1.5vw,17px);margin:18px 0 8px;color:var(--gold2)}
+p{line-height:1.9;font-size:clamp(14px,1.25vw,16px);color:#dbe8e0;margin:0 0 10px}
+p.lead{font-size:clamp(15px,1.4vw,17.5px);color:#eaf5ee}
+b{color:#fff}
+.rule{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:clamp(13.5px,1.2vw,15.5px);color:#dbe8e0;line-height:1.75}
+.rule .ic{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+  background:rgba(244,193,75,.14);border:1px solid rgba(244,193,75,.3);color:var(--gold2)}
+.lessons{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.lessons li{display:flex;align-items:center;gap:9px;font-size:clamp(13.5px,1.2vw,15px);color:#dbe8e0;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.lessons li i{font-style:normal;font-family:var(--head);font-size:11px;color:#8fb3a0}
+.cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.go{font-family:var(--head);font-weight:800;font-size:clamp(15px,1.5vw,17px);cursor:pointer;
+  color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:14px;
+  padding:13px 28px;box-shadow:0 12px 30px rgba(244,193,75,.3);transition:.2s}
+button.go:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(244,193,75,.4)}
+.note{font-size:12.5px;color:#8fb3a0;line-height:1.8;margin-top:12px}
+
+/* ---------- السؤال ---------- */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lesson{font-family:var(--head);font-size:12px;color:#cfe3d7;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.qnum{font-family:var(--head);font-size:12px;color:#8fb3a0;margin-inline-start:auto}
+.qtext{font-family:var(--head);font-weight:700;font-size:clamp(17px,2vw,23px);line-height:1.65;color:#fff;margin:2px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;cursor:pointer;
+  font-family:var(--body);font-size:clamp(14px,1.35vw,16.5px);line-height:1.65;color:#eaf5ee;
+  background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:15px;padding:13px 15px;transition:.16s}
+.opt .k{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--head);font-size:13px;color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);font-weight:700}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(244,193,75,.5)}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(61,220,151,.16);border-color:var(--green);box-shadow:0 0 0 1px rgba(61,220,151,.4) inset}
+.opt.wrong{background:rgba(255,107,94,.14);border-color:var(--red)}
+.opt.dim{opacity:.5}
+.opt .tick{margin-inline-start:auto;font-size:16px}
+.tf .opt{justify-content:center;font-family:var(--head);font-weight:700;font-size:clamp(16px,1.7vw,20px)}
+.tf .opt .k{display:none}
+.fb{margin-top:14px;border-radius:14px;padding:12px 15px;font-size:clamp(13.5px,1.25vw,15.5px);line-height:1.8;display:none}
+.fb.on{display:block;animation:fbin .25s ease}
+@keyframes fbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.45);color:#c6ffe4}
+.fb.no{background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.45);color:#ffd8d3}
+.fb b{color:#fff}
+.nextwrap{margin-top:18px;display:flex;justify-content:flex-end}
+button.next{font-family:var(--head);font-weight:800;font-size:15px;cursor:pointer;color:#2a1a00;
+  background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:13px;padding:12px 26px;
+  box-shadow:0 10px 26px rgba(244,193,75,.28);visibility:hidden}
+button.next.on{visibility:visible;animation:fbin .25s ease}
+.locked{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8fb3a0;font-family:var(--head)}
+
+/* ---------- النهاية ---------- */
+.final{text-align:center;padding-top:6px}
+.endhead{margin-bottom:10px}
+.final .score{display:inline-flex;align-items:center;gap:clamp(10px,2vw,26px);direction:rtl;
+  padding:clamp(10px,1.6vw,18px) clamp(16px,3vw,34px);border-radius:20px;
+  background:linear-gradient(180deg,rgba(4,16,10,.9),rgba(6,24,15,.9));border:1px solid rgba(244,193,75,.35);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);margin:6px 0 4px}
+.final .score .t{display:flex;flex-direction:column;align-items:center;gap:2px}
+.final .score .t span{font-family:var(--head);font-size:11.5px;color:#9fc0ad;letter-spacing:.4px}
+.final .score .t b{font-family:var(--head);font-size:clamp(40px,6.4vw,66px);line-height:1;color:#fff}
+.final .score .t.you b{color:var(--gold2)}
+.final .score .t.them b{color:#ffb3ab}
+.final .score .dash{font-family:var(--head);font-size:clamp(24px,3.4vw,38px);color:#5d7d6c;padding-bottom:14px}
+.verdict{font-family:var(--head);font-weight:800;font-size:clamp(18px,2.2vw,26px);color:var(--gold2);margin:10px 0 4px}
+.pct{font-family:var(--head);font-size:clamp(14px,1.4vw,17px);color:#cfe3d7;margin-bottom:4px}
+.pct b{color:#fff;font-size:1.15em}
+.bars{display:grid;gap:8px;margin:18px 0 0;text-align:start}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:9px 13px}
+.bar .n{font-size:clamp(12.5px,1.15vw,14.5px);color:#dbe8e0}
+.bar .v{font-family:var(--head);font-size:13px;color:var(--gold2)}
+.bar .g{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar .g i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh}
+  .stage{grid-template-columns:1fr;gap:10px;padding:10px;align-items:start}
+  .scene-panel{padding:10px;gap:8px}
+  .pitch{aspect-ratio:16/7}
+  .brand .t-full{display:none}
+  .brand .t-short{display:inline}
+  .hint{display:none}
+  .panel{overflow:visible}
+  .scroller{overflow:visible;padding:16px 14px 26px}
+  .qnum{margin-inline-start:0}
+  .topbar{gap:10px;padding:8px 12px}
+  .counter{display:none}
+  .seg{display:none}
+  .stars{padding:5px 10px}
+}
+@media (max-width:520px){
+  .board{padding:6px 14px}
+  h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#" onclick="return false" title="واجب التربية الدينية"><span class="mark">⚽</span><span class="t-full">واجب التربية الدينية</span><span class="t-short">واجب الدين</span></a>
+    <div class="track">
+      <div class="seg" id="seg"></div>
+      <div class="counter" id="counter">سؤال ١ من ٢٠</div>
+    </div>
+    <div class="stars" id="stars" dir="ltr" title="النجوم"><span class="ic">★</span><b id="starCount">٠</b></div>
+    <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت" title="الصوت">🔊</button>
+  </header>
+
+  <main class="stage">
+    <div class="scene-panel" id="scenePanel">
+      <div class="pitch" id="pitch">
+        <svg class="lines" viewBox="0 0 160 110" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="3" y="3" width="154" height="104" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <line x1="80" y1="3" x2="80" y2="107" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <circle cx="80" cy="55" r="15" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <circle cx="80" cy="55" r="1.6" fill="rgba(255,255,255,.8)"/>
+          <rect x="3" y="30" width="16" height="50" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <rect x="3" y="42" width="7" height="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <rect x="141" y="30" width="16" height="50" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+          <rect x="150" y="42" width="7" height="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+        </svg>
+        <div class="net" id="net"></div>
+        <div class="ball" id="ball">⚽</div>
+        <div class="flash" id="flash"></div>
+        <div class="callout" id="callout"><span id="calloutText">هدف!</span></div>
+      </div>
+      <div class="board" id="board">
+        <div class="team you"><b id="gFor">٠</b><span>أهدافك</span></div>
+        <div class="sep">–</div>
+        <div class="team them"><b id="gAg">٠</b><span>عليك</span></div>
+      </div>
+      <div class="hint" id="hint">كل إجابة صحيحة هدف في مرمى الخصم، وكل إجابة خطأ هدف عليك</div>
+    </div>
+
+    <div class="panel">
+      <!-- ============ البداية ============ -->
+      <section class="screen on" id="sIntro">
+        <div class="scroller"><div class="inner">
+          <span class="sect">الوحدة الأولى · التربية الدينية · أولى إعدادي</span>
+          <span class="badge">٥ أسئلة لكل درس</span>
+          <h1>مباراة الواجب</h1>
+          <p class="lead">٢٠ سؤالًا في ملعب واحد: خمسة أسئلة من كل درس. تجيب صح، تسجّل هدفًا في مرمى الخصم؛ تجيب خطأ، يسجّل هو عليك.</p>
+          <div class="rule"><span class="ic">١</span><span>سؤال واحد في كل مرة، والتغذية الراجعة تظهر فور اختيارك.</span></div>
+          <div class="rule"><span class="ic">٢</span><span>بعد ما تختار الإجابة، السؤال يتقفل ومينفعش تغيّرها.</span></div>
+          <div class="rule"><span class="ic">٣</span><span>تقدّمك محفوظ: لو قفلت الصفحة ورجعت، تكمّل من مكانك وبنفس النتيجة.</span></div>
+          <div class="rule"><span class="ic">٤</span><span>في آخر المباراة تظهر نتيجتك ودرجتك من ٢٠ ونسبتك.</span></div>
+          <h3>دروس الوحدة</h3>
+          <ul class="lessons" id="lessonList"></ul>
+          <div class="cta">
+            <button class="go" id="startBtn" type="button">ابدأ المباراة</button>
+          </div>
+          <p class="note" id="introNote">ملحوظة: الإجابات بتتسجّل أول ما تختار، فخد وقتك في التفكير قبل ما تضغط.</p>
+        </div></div>
+      </section>
+
+      <!-- ============ السؤال ============ -->
+      <section class="screen" id="sQ">
+        <div class="scroller"><div class="inner">
+          <div class="qhead">
+            <span class="lesson" id="qLesson">الدرس الأول</span>
+            <span class="qnum" id="qNum">سؤال ١ من ٢٠</span>
+          </div>
+          <h2 class="qtext" id="qText"></h2>
+          <div class="opts" id="opts"></div>
+          <div class="fb" id="fb"></div>
+          <div class="nextwrap"><button class="next" id="nextBtn" type="button">السؤال التالي ›</button></div>
+        </div></div>
+      </section>
+
+      <!-- ============ النهاية ============ -->
+      <section class="screen" id="sEnd">
+        <div class="scroller"><div class="inner final">
+          <div class="endhead"><span class="sect">صافرة النهاية</span><span class="badge">النتيجة</span></div>
+          <div class="score" id="finalScore">
+            <div class="t you"><b id="fFor">٠</b><span>أهدافك</span></div>
+            <div class="dash">–</div>
+            <div class="t them"><b id="fAg">٠</b><span>عليك</span></div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+          <div class="pct" id="pctLine"></div>
+          <div class="bars" id="bars"></div>
+          <p class="note">إجاباتك محفوظة على هذا الجهاز، ومينفعش تتغيّر بعد التسجيل.</p>
+        </div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LESSONS = [
+    "من أسماء الله الحسنى (المُغيث)",
+    "علم التجويد وأهميته",
+    "صلاة الجنازة",
+    "يوسف عليه السلام في قصر العزيز"
+  ];
+  var LESSON_TAG = ["الدرس الأول","الدرس الثالث","الدرس الرابع","الدرس الخامس"];
+
+  /* بيانات الأسئلة كما هي في ورقة الواجب */
+  var Q = [
+    /* ===== الدرس الأول ===== */
+    {L:0,type:"mcq",q:"معنى اسم الله (المُغيث):",
+     o:["الذي يجيب دعاء الملهوف ويرفع عنه الكرب","القويُّ العزيز","الذي يعلم الغيب","الذي يُحيي ويُميت"],a:0},
+    {L:0,type:"mcq",q:"من أمثلة إغاثة الله لخلقه:",
+     o:["إنزال الأمطار","استجابة دعاء المضطر","تفريج كرب المكروبين","جميع ما سبق"],a:3},
+    {L:0,type:"mcq",q:"ماذا فعل الله بنبيه إبراهيم عليه السلام حين ألقاه قومه في النار؟",
+     o:["جعل النار بردًا وسلامًا","أطفأها المطر","أخرجته الملائكة من بينها","هبَّت ريحٌ فأخمدتها"],a:0},
+    {L:0,type:"tf",q:"اسم الله (المُغيث) معناه الذي يرسل المطر فقط.",a:1},
+    {L:0,type:"tf",q:"من صور إغاثة الله لعباده إنزال المطر واستجابة دعاء المضطر.",a:0},
+
+    /* ===== الدرس الثالث ===== */
+    {L:1,type:"mcq",q:"معنى التجويد لغةً:",
+     o:["التفسير","التحسين","التوضيح","الترتيب"],a:1},
+    {L:1,type:"mcq",q:"من مراتب التلاوة التي تضمن تلاوة القرآن بتمهُّل شديد مع إعطاء كل حرف حقّه:",
+     o:["التدوير","التحقيق","الحدر","جميع ما سبق"],a:1},
+    {L:1,type:"mcq",q:"الطريقة التي ينبغي اتباعها في تلاوة القرآن الكريم:",
+     o:["تلاوته بسرعة ودون تطبيق التجويد","تلاوته كما قرأها النبي ﷺ","تلاوته بأي طريقة تراها مناسبة دون تجويد","تلاوته دون الاهتمام بالقواعد والضوابط"],a:1},
+    {L:1,type:"tf",q:"التجويد يعني مجرّد تحسين النُّطق فقط.",a:1},
+    {L:1,type:"tf",q:"الحدر هو القراءة السريعة مع الحفاظ على قواعد التجويد.",a:0},
+
+    /* ===== الدرس الرابع ===== */
+    {L:2,type:"mcq",q:"عدد تكبيرات صلاة الجنازة:",
+     o:["ثلاث","أربع","اثنتان","سبع"],a:1},
+    {L:2,type:"mcq",q:"تُقرأ سورة (الفاتحة) في صلاة الجنازة بعد التكبيرة:",
+     o:["الأولى","الثانية","الثالثة","الرابعة"],a:0},
+    {L:2,type:"mcq",q:"في صلاة الجنازة:",
+     o:["ثماني سجدات","أربع سجدات","لا يوجد سجود","ست سجدات"],a:2},
+    {L:2,type:"tf",q:"صلاة الجنازة أربع تكبيرات.",a:0},
+    {L:2,type:"tf",q:"الأفضل الانصراف قبل الصلاة على الجنازة.",a:1},
+
+    /* ===== الدرس الخامس ===== */
+    {L:3,type:"mcq",q:"أوَّل مظاهر الوحي لرسول الله ﷺ كانت:",
+     o:["التكليم المباشر","الرؤيا الصادقة","نزول جبريل على صورته الحقيقية","صلصلة الجرس"],a:1},
+    {L:3,type:"mcq",q:"كان النبي ﷺ يتعبَّد قبل الوحي في:",
+     o:["غار ثور","غار حراء","المدينة المنورة","الطائف"],a:1},
+    {L:3,type:"mcq",q:"استمرَّ نزول الوحي على النبي ﷺ:",
+     o:["ثلاثًا وعشرين سنة","أربعًا وعشرين سنة","خمسًا وعشرين سنة","ستًّا وعشرين سنة"],a:0},
+    {L:3,type:"tf",q:"لم يثق عزيزُ مصر في سيدنا يوسف عليه السلام.",a:1},
+    {L:3,type:"tf",q:"آثر يوسف عليه السلام السجن على الوقوع في المعصية.",a:0}
+  ];
+
+  var KEY = "wagb-din-u1-v1";
+  var TOTAL = Q.length;
+  var KEYS = ["أ","ب","ج","د"];
+  var TF = [{t:"صح",k:"✓"},{t:"غلط",k:"✗"}];
+
+  var el = function(id){ return document.getElementById(id); };
+  var seg=el("seg"), counter=el("counter"), starCount=el("starCount"), starsBox=el("stars");
+  var sIntro=el("sIntro"), sQ=el("sQ"), sEnd=el("sEnd");
+  var qLesson=el("qLesson"), qNum=el("qNum"), qText=el("qText"), opts=el("opts"), fb=el("fb"), nextBtn=el("nextBtn");
+  var gFor=el("gFor"), gAg=el("gAg"), ball=el("ball"), net=el("net"), flash=el("flash");
+  var callout=el("callout"), calloutText=el("calloutText");
+  var fFor=el("fFor"), fAg=el("fAg"), verdict=el("verdict"), pctLine=el("pctLine"), bars=el("bars");
+  var soundBtn=el("soundBtn");
+
+  var state = load();
+  var cur = 0;
+  var soundOn = true;
+
+  function ar(n){ return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return {a:{}};
+      var o = JSON.parse(raw);
+      if(!o || typeof o!=="object" || typeof o.a!=="object" || !o.a) return {a:{}};
+      /* تنظيف: نحتفظ فقط بإجابات صحيحة الشكل */
+      var clean = {};
+      for(var k in o.a){ if(/^\d+$/.test(k) && +k>=0 && +k<TOTAL && typeof o.a[k]==="number") clean[k]=o.a[k]; }
+      return {a:clean};
+    }catch(e){ return {a:{}}; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({a:state.a})); }catch(e){}
+  }
+  function answered(i){ return Object.prototype.hasOwnProperty.call(state.a, i); }
+  function correctCount(){
+    var n=0; for(var k in state.a){ if(+state.a[k]===Q[+k].a) n++; } return n;
+  }
+  function answeredCount(){ return Object.keys(state.a).length; }
+  function firstUnanswered(){
+    for(var i=0;i<TOTAL;i++){ if(!answered(i)) return i; }
+    return -1;
+  }
+  function isCorrect(i){ return +state.a[i]===Q[i].a; }
+
+  /* ---------- أصوات ---------- */
+  var AC=null;
+  function tone(freq, when, dur, type, gain){
+    if(!soundOn) return;
+    try{
+      if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type=type||"sine"; o.frequency.value=freq;
+      o.connect(g); g.connect(AC.destination);
+      var t=AC.currentTime+when;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(gain||0.16,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.start(t); o.stop(t+dur+0.02);
+    }catch(e){}
+  }
+  function sfxGoal(){ tone(523,0,.14,"triangle",.18); tone(659,.1,.16,"triangle",.18); tone(784,.2,.24,"triangle",.16); }
+  function sfxMiss(){ tone(196,0,.22,"sawtooth",.12); tone(147,.16,.26,"sawtooth",.1); }
+  function sfxTap(){ tone(420,0,.06,"sine",.08); }
+
+  soundBtn.addEventListener("click",function(){
+    soundOn=!soundOn;
+    soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    soundBtn.setAttribute("aria-label", soundOn ? "الصوت" : "الصوت مكتوم");
+    if(soundOn) sfxTap();
+  });
+
+  /* ---------- هيدر ---------- */
+  function buildSeg(){
+    var h="";
+    for(var i=0;i<TOTAL;i++) h += '<i data-i="'+i+'"></i>';
+    seg.innerHTML=h;
+  }
+  function paintHeader(){
+    var kids = seg.children, c = answeredCount();
+    for(var i=0;i<kids.length;i++){
+      kids[i].className = answered(i) ? "done" : (i===cur ? "on" : "");
+    }
+    counter.textContent = "سؤال " + ar(Math.min(cur+1,TOTAL)) + " من " + ar(TOTAL);
+    starCount.textContent = ar(correctCount());
+    gFor.textContent = ar(correctCount());
+    gAg.textContent = ar(c - correctCount());
+  }
+
+  /* ---------- الشاشات ---------- */
+  function show(which){
+    sIntro.classList.toggle("on", which==="intro");
+    sQ.classList.toggle("on", which==="q");
+    sEnd.classList.toggle("on", which==="end");
+  }
+
+  function lessonList(){
+    var ul = el("lessonList"), h="";
+    for(var i=0;i<LESSONS.length;i++){
+      var n=0, t=0;
+      for(var j=0;j<TOTAL;j++) if(Q[j].L===i){ t++; if(answered(j)) n++; }
+      h += '<li><i>'+LESSON_TAG[i]+'</i><span>'+LESSONS[i]+'</span></li>';
+    }
+    ul.innerHTML=h;
+  }
+
+  /* ---------- رسم السؤال ---------- */
+  function renderQuestion(){
+    var q = Q[cur];
+    qLesson.textContent = LESSON_TAG[q.L] + " · " + LESSONS[q.L];
+    qNum.textContent = "سؤال " + ar(cur+1) + " من " + ar(TOTAL);
+    qText.textContent = q.q;
+    opts.className = "opts" + (q.type==="tf" ? " tf" : "");
+    opts.innerHTML = "";
+
+    var list = q.type==="tf" ? TF : q.o;
+    for(var i=0;i<list.length;i++){
+      var b=document.createElement("button");
+      b.type="button"; b.className="opt"; b.dataset.i=i;
+      if(q.type==="tf"){
+        b.innerHTML = '<span class="k"></span><span>'+(i===0?"✓ ":"✗ ")+list[i].t+'</span><span class="tick"></span>';
+      }else{
+        b.innerHTML = '<span class="k">'+KEYS[i]+'</span><span>'+list[i]+'</span><span class="tick"></span>';
+      }
+      b.addEventListener("click", onPick);
+      opts.appendChild(b);
+    }
+
+    if(answered(cur)){
+      paintLocked();
+    }else{
+      fb.className="fb"; fb.innerHTML="";
+      nextBtn.className="next";
+    }
+    paintHeader();
+  }
+
+  function paintLocked(){
+    var q=Q[cur], pick=+state.a[cur], ok=(pick===q.a);
+    var btns = opts.querySelectorAll(".opt");
+    for(var i=0;i<btns.length;i++){
+      var b=btns[i], i2=+b.dataset.i;
+      b.disabled = true;
+      if(i2===q.a){ b.classList.add("correct"); b.querySelector(".tick").textContent="✓"; }
+      else if(i2===pick){ b.classList.add("wrong"); b.querySelector(".tick").textContent="✗"; }
+      else { b.classList.add("dim"); }
+    }
+    var label = q.type==="tf" ? TF[q.a].t : q.o[q.a];
+    if(ok){
+      fb.className="fb on ok";
+      fb.innerHTML = "<b>هدف!</b> إجابة صحيحة.";
+    }else{
+      fb.className="fb on no";
+      fb.innerHTML = "<b>هدف عليك.</b> الإجابة الصحيحة: <b>"+label+"</b>";
+    }
+    nextBtn.className = "next on";
+    nextBtn.textContent = (cur===TOTAL-1) ? "شوف النتيجة ›" : "السؤال التالي ›";
+  }
+
+  function onPick(ev){
+    if(answered(cur)) return;
+    var b=ev.currentTarget, pick=+b.dataset.i, q=Q[cur], ok=(pick===q.a);
+    state.a[cur]=pick; save();
+    paintLocked();
+    paintHeader();
+    if(ok){
+      sfxGoal(); ball.classList.remove("goal","miss");
+      ball.classList.add("kick");
+      setTimeout(function(){ ball.classList.remove("kick"); ball.classList.add("goal"); },60);
+      net.classList.add("hit"); setTimeout(function(){ net.classList.remove("hit"); },600);
+      flash.className="flash"; void flash.offsetWidth; flash.className="flash good";
+      fireCallout("هدف!",false);
+      starsBox.classList.remove("bump"); void starsBox.offsetWidth; starsBox.classList.add("bump");
+      var g=el("gFor"); g.classList.remove("bump"); void g.offsetWidth; g.classList.add("bump");
+    }else{
+      sfxMiss(); ball.classList.remove("goal","miss");
+      setTimeout(function(){ ball.classList.add("miss"); },60);
+      flash.className="flash"; void flash.offsetWidth; flash.className="flash bad";
+      fireCallout("هدف عليك",true);
+      var a=el("gAg"); a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump");
+    }
+    setTimeout(function(){ ball.classList.remove("goal","miss"); },1500);
+  }
+
+  function fireCallout(txt,bad){
+    calloutText.textContent=txt;
+    callout.className="callout"+(bad?" bad":"");
+    void callout.offsetWidth;
+    callout.classList.add("show");
+    setTimeout(function(){ callout.className="callout"+(bad?" bad":""); },1250);
+  }
+
+  nextBtn.addEventListener("click", function(){
+    sfxTap();
+    var n = firstUnanswered();
+    if(n===-1){ finish(); return; }
+    cur = n;
+    renderQuestion();
+    var sc = sQ.querySelector(".scroller"); if(sc) sc.scrollTop=0;
+  });
+
+  /* ---------- النهاية ---------- */
+  function finish(){
+    var right = correctCount(), wrong = TOTAL-right, pct = Math.round(right/TOTAL*100);
+    fFor.textContent = ar(right); fAg.textContent = ar(wrong);
+    var v;
+    if(pct>=90) v = "مباراة العمر! 🏆";
+    else if(pct>=75) v = "فوز مستحق! ⭐";
+    else if(pct>=50) v = "فوز بجهد… كمّل تدريبك 💪";
+    else v = "المباراة محتاجة مراجعة للدروس 📚";
+    verdict.textContent = v;
+    pctLine.innerHTML = "صح <b>"+ar(right)+"</b> من <b>"+ar(TOTAL)+"</b> · النسبة <b>"+ar(pct)+"٪</b>";
+
+    var h="";
+    for(var i=0;i<LESSONS.length;i++){
+      var n=0,t=0;
+      for(var j=0;j<TOTAL;j++){ if(Q[j].L===i){ t++; if(answered(j) && isCorrect(j)) n++; } }
+      var w = Math.round(n/t*100);
+      h += '<div class="bar"><span class="n">'+LESSON_TAG[i]+' · '+LESSONS[i]+'</span>'+
+           '<span class="v">'+ar(n)+' من '+ar(t)+'</span>'+
+           '<span class="g"><i style="width:'+w+'%"></i></span></div>';
+    }
+    bars.innerHTML=h;
+    show("end");
+    counter.textContent = "خلصت المباراة";
+    for(var k=0;k<seg.children.length;k++) seg.children[k].className="done";
+    var sc = sEnd.querySelector(".scroller"); if(sc) sc.scrollTop=0;
+    if(pct>=75) sfxGoal(); else sfxTap();
+  }
+
+  /* ---------- البداية ---------- */
+  el("startBtn").addEventListener("click", function(){
+    sfxTap();
+    var n = firstUnanswered();
+    if(n===-1){ finish(); return; }
+    cur=n;
+    renderQuestion();
+    show("q");
+  });
+
+  function boot(){
+    buildSeg();
+    lessonList();
+    var c = answeredCount(), n = firstUnanswered();
+    if(n===-1 && c===TOTAL){
+      finish();
+      paintHeader();
+      return;
+    }
+    if(c>0){
+      var b=el("startBtn");
+      b.textContent = "أكمل من سؤال " + ar(n+1);
+      el("introNote").innerHTML = "عندك <b>"+ar(c)+"</b> إجابة مسجّلة، والنتيجة الحالية <b>"+ar(correctCount())+" – "+ar(c-correctCount())+"</b>. الإجابات القديمة مقفولة ومينفعش تتغيّر.";
+      cur=n;
+      paintHeader();
+      renderQuestion();
+      show("q");
+    }else{
+      cur=0;
+      paintHeader();
+      show("intro");
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
