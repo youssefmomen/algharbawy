@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12513f">
+<title>من أسماء الله الحسنى — رحلة استنتاج</title>
+<style>
+:root{
+  --cream:#faf3e3; --cream2:#f3e8cf; --ink:#1d2a23; --muted:#5c6b62;
+  --green:#12513f; --green2:#1c6b53; --gold:#c39a2b; --gold2:#e8c45c;
+  --red:#a8382a; --redbg:#fbe6e2; --okbg:#e2f2e6; --ok:#1c6b3f;
+  --card:#fffdf6; --shadow:0 10px 30px rgba(20,40,30,.10);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #fff8e6 0%, rgba(255,248,230,0) 60%),
+    radial-gradient(900px 500px at 10% 110%, #e9f2e8 0%, rgba(233,242,232,0) 60%),
+    var(--cream);
+  color:var(--ink);
+  font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px; line-height:1.9;
+  -webkit-text-size-adjust:100%;
+}
+.app{max-width:960px;margin:0 auto;padding:14px 14px 60px}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:10px 12px;margin:0 -14px 14px;
+  background:rgba(250,243,227,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(18,81,63,.12);
+}
+.brand{font-weight:700;color:var(--green);font-size:16px;white-space:nowrap}
+.progress-wrap{flex:1;min-width:80px}
+.progress{height:9px;border-radius:99px;background:#e4dcc6;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .5s ease}
+.step{font-size:14px;color:var(--muted);white-space:nowrap}
+.navbtns{display:flex;gap:6px}
+.iconbtn{border:1px solid rgba(18,81,63,.25);background:#fff;color:var(--green);border-radius:12px;
+  width:38px;height:38px;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.iconbtn:disabled{opacity:.35;cursor:default}
+.screen{display:none;animation:fade .45s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid rgba(18,81,63,.10);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 18px}
+h1,h2,h3{line-height:1.5;margin:0 0 10px}
+h1{font-size:30px;color:var(--green)}
+h2{font-size:25px;color:var(--green)}
+h3{font-size:21px;color:var(--green2)}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:#2a3a31}
+.muted{color:var(--muted);font-size:16px}
+.scene{position:relative;border-radius:18px;overflow:hidden;background:#0b1b33;margin:0 0 16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.scene svg{display:block;width:100%;height:auto}
+.scene .cap{display:block;background:rgba(255,253,246,.96);color:var(--green);font-size:15px;padding:7px 14px;font-weight:700;text-align:center;border-top:1px solid rgba(18,81,63,.08)}
+.qbox{border-inline-start:5px solid var(--gold);background:#fdf8ea;padding:14px 16px;border-radius:14px;margin:6px 0 14px}
+.qbox .qt{font-weight:700;font-size:20px;margin:0 0 12px;color:#24352c}
+.opts{display:grid;gap:10px}
+.opt{
+  text-align:start;font:inherit;font-size:19px;padding:14px 16px;border-radius:14px;cursor:pointer;
+  background:#fff;border:1.5px solid #d8d0ba;color:var(--ink);transition:transform .12s,border-color .2s,background .2s;
+}
+.opt:hover:not(:disabled){border-color:var(--green2);background:#f6fbf7}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.opt.wrong{border-color:#d9a79f;background:var(--redbg);color:var(--red);text-decoration:line-through;opacity:.85}
+.opt.picked{outline:3px solid rgba(195,154,43,.35)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:17px}
+.fb.bad{background:var(--redbg);color:var(--red)}
+.fb.good{background:var(--okbg);color:var(--ok)}
+.reveal{margin:14px 0 0;padding:16px;border-radius:14px;background:linear-gradient(180deg,#f2f8f3,#eef6ef);border:1px solid rgba(28,107,63,.18)}
+.reveal h3{margin:0 0 8px;font-size:19px;color:var(--ok)}
+.reveal p:last-child{margin:0}
+.ayah{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:24px;line-height:2.2;color:#0f4a38;
+  background:#f7fbf7;border:1px solid rgba(18,81,63,.15);border-radius:14px;padding:14px 16px;margin:10px 0}
+.ayah .src{display:block;font-size:15px;color:var(--muted);font-family:inherit;margin-top:6px}
+.dua{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:23px;line-height:2.1;color:#5b3d06;
+  background:#fff7df;border:1px solid rgba(195,154,43,.35);border-radius:14px;padding:14px 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  font:inherit;font-size:19px;font-weight:700;padding:14px 26px;border-radius:14px;cursor:pointer;border:none;
+  background:linear-gradient(180deg,var(--green2),var(--green));color:#fff;box-shadow:0 6px 16px rgba(18,81,63,.25);
+  transition:transform .12s,filter .2s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid rgba(18,81,63,.3);box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3b2c00;box-shadow:0 6px 16px rgba(195,154,43,.3)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.hidden{display:none !important}
+input.txt,textarea.txt{
+  font:inherit;width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #d8d0ba;background:#fff;color:var(--ink);
+}
+input.txt:focus,textarea.txt:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 4px rgba(28,107,63,.12)}
+textarea.txt{min-height:110px;resize:vertical}
+.hint{font-size:16px;color:var(--muted);margin-top:8px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0 0}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(18,81,63,.25);background:#fff;color:var(--green);
+  font-size:13px;cursor:pointer;display:grid;place-items:center}
+.dot.on{background:var(--green);color:#fff;border-color:var(--green)}
+.dot.done{border-color:var(--gold);color:#7a5c00;background:#fff6dd}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){ .grid2{grid-template-columns:1fr} body{font-size:18px} h1{font-size:25px} h2{font-size:22px} .app{padding:12px 12px 50px} }
+@media (max-width:560px){ .brand{display:none} .step{font-size:12.5px} .topbar{gap:8px;padding:8px 10px} }
+.badge{display:inline-block;background:#fff3d6;color:#7a5c00;border:1px solid rgba(195,154,43,.4);
+  border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;margin-bottom:10px}
+.summary{width:100%;border-collapse:collapse;font-size:17px}
+.summary th,.summary td{border-bottom:1px solid rgba(18,81,63,.12);padding:10px 8px;text-align:start;vertical-align:top}
+.summary th{color:var(--green);font-size:16px}
+.name-reveal{position:relative;text-align:center;padding:34px 18px 28px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,#145c48,#0b3b2d 70%);color:#fff}
+.name-reveal .halo{position:absolute;inset:auto;top:-120px;left:50%;transform:translateX(-50%);width:520px;height:520px;
+  background:radial-gradient(circle,rgba(232,196,92,.45),rgba(232,196,92,0) 65%);pointer-events:none}
+.name-reveal .nm{position:relative;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+  font-size:clamp(56px,16vw,96px);line-height:1.2;color:#f6d67a;text-shadow:0 4px 24px rgba(246,214,122,.35);margin:6px 0 4px}
+.name-reveal .sub{position:relative;color:#d9efe4;font-size:17px}
+.name-reveal .line{position:relative;width:120px;height:2px;background:linear-gradient(90deg,transparent,#f6d67a,transparent);margin:14px auto}
+.stars{position:absolute;inset:0}
+.tw{animation:tw 3.2s ease-in-out infinite}
+.tw:nth-child(2n){animation-delay:1.1s}
+.tw:nth-child(3n){animation-delay:2.2s}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.flick{animation:fl .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.flick:nth-child(2n){animation-duration:1.3s;animation-delay:.2s}
+@keyframes fl{from{transform:scaleY(1) scaleX(1);opacity:.92}to{transform:scaleY(1.06) scaleX(.96);opacity:1}}
+.wave{animation:wv 6s ease-in-out infinite alternate}
+@keyframes wv{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.bob{animation:bb 5s ease-in-out infinite alternate}
+@keyframes bb{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.rays{animation:ry 4s ease-in-out infinite alternate}
+@keyframes ry{from{opacity:.35}to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+#testout{white-space:pre-wrap;font-family:monospace;direction:ltr;text-align:left;background:#111;color:#0f0;padding:10px;border-radius:10px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">من أسماء الله الحسنى</div>
+    <div class="progress-wrap">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="step" id="step">خطوة ١ من ٩</div>
+    </div>
+    <div class="navbtns">
+      <button class="iconbtn" id="prev" aria-label="السابق">‹</button>
+      <button class="iconbtn" id="next" aria-label="التالي">›</button>
+    </div>
+  </div>
+  <!-- ===== 0: البداية ===== -->
+  <section class="screen on" id="s0">
+    <div class="card">
+      <span class="badge">الوحدة الأولى — الدرس الأول</span>
+      <h1>من أسماء الله الحسنى</h1>
+      <p class="lead">كان محمد يشاهد برنامجًا اسمه «من أسماء الله الحسنى»، وكان موضوع الحلقة عن اسم من أسماء الله، يتحدَّث عن رحمة الله بعباده.</p>
+      <p>جذب انتباه محمد ما سمعه، فحكى لأبيه وأمه ما فهمه. فقال له أبوه: تستطيع أن تُدرك معنى هذا الاسم عندما تقرأ قصص الأنبياء؛ فقد مرُّوا بلحظات بلغت فيها الشدة مُنتهاها، حتى جاءت إغاثة الله التي بدَّلت المحن إلى مِنَح عظيمة.</p>
+      <div class="qbox" style="border-color:var(--green2)">
+        <p class="qt" style="margin:0">في الرحلة دي هنمشي مع القصص واحدة واحدة. في كل مشهد هنشوف موقفًا صعبًا، ونسأل: <strong>مين اللي أنقذ؟</strong> وفي آخر الرحلة هتكتشف الاسم بنفسك.</p>
+      </div>
+      <div class="actions"><button class="btn" data-go="1">يلا نبدأ الرحلة</button></div>
+    </div>
+    <div class="dots" id="dots0"></div>
+  </section>
+  <!-- ===== 1: الجب ===== -->
+  <section class="screen" id="s1">
+    <div class="card">
+      <span class="badge">المشهد الأول</span>
+      <h2>في ظلمة الجُبّ</h2>
+      <div class="scene">
+        <svg viewBox="0 0 800 450" role="img" aria-label="مقطع في بئر عميقة تحت الأرض ويوسف وحده في قاعها">
+          <defs>
+            <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#1d3a5c"/></linearGradient>
+            <linearGradient id="sandA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5c36"/><stop offset="1" stop-color="#38261a"/></linearGradient>
+            <linearGradient id="shaftA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a20"/><stop offset=".55" stop-color="#05070a"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <linearGradient id="wallA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2a1a"/><stop offset="1" stop-color="#5c4227"/></linearGradient>
+            <radialGradient id="glowA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="beamA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfe3ff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#skyA)"/>
+          <g fill="#e9f1ff">
+            <circle class="tw" cx="90" cy="52" r="2"/><circle class="tw" cx="176" cy="96" r="1.6"/><circle class="tw" cx="262" cy="42" r="1.4"/>
+            <circle class="tw" cx="360" cy="86" r="2.2"/><circle class="tw" cx="470" cy="38" r="1.5"/><circle class="tw" cx="566" cy="92" r="1.8"/>
+            <circle class="tw" cx="650" cy="52" r="2"/><circle class="tw" cx="722" cy="112" r="1.4"/><circle class="tw" cx="132" cy="146" r="1.3"/>
+          </g>
+          <path d="M612 52a44 44 0 1 0 0 88a32 32 0 1 1 0-88z" fill="#f3e3b0" opacity=".9"/>
+          <path d="M0 146q200-26 400-8t400 2v310H0z" fill="url(#sandA)"/>
+          <path d="M0 146q200-26 400-8t400 2v16H0z" fill="#a07a46" opacity=".5"/>
+          <rect x="286" y="120" width="228" height="330" fill="url(#shaftA)"/>
+          <rect x="286" y="120" width="228" height="330" fill="url(#beamA)"/>
+          <g fill="url(#wallA)">
+            <rect x="242" y="124" width="44" height="326"/>
+            <rect x="514" y="124" width="44" height="326"/>
+          </g>
+          <g stroke="#241a10" stroke-width="2.5" opacity=".75">
+            <path d="M242 160h44M242 196h44M242 232h44M242 268h44M242 304h44M242 340h44M242 376h44M242 412h44"/>
+            <path d="M514 160h44M514 196h44M514 232h44M514 268h44M514 304h44M514 340h44M514 376h44M514 412h44"/>
+          </g>
+          <rect x="226" y="102" width="348" height="30" rx="8" fill="#5f4529"/>
+          <rect x="226" y="102" width="348" height="9" rx="4" fill="#84643c"/>
+          <path d="M400 132v128" stroke="#a07c4a" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="400" cy="266" r="8" fill="#8a6a3e"/>
+          <ellipse cx="400" cy="360" rx="150" ry="110" fill="url(#glowA)"/>
+          <circle cx="400" cy="322" r="23" fill="#0e0c09"/>
+          <path d="M354 416q46-80 92 0z" fill="#0e0c09"/>
+          <path d="M370 396q-16-20-8-38M430 396q16-20 8-38" stroke="#0e0c09" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="361" cy="352" r="6" fill="#0e0c09"/><circle cx="439" cy="352" r="6" fill="#0e0c09"/>
+          <path d="M286 424q56-22 114-10t114-6v42H286z" fill="#170f07"/>
+          <g fill="#0d0904" opacity=".9">
+            <path d="M232 168q10-22 20 0z"/><path d="M258 172q8-16 16 0z"/><path d="M560 170q9-20 18 0z"/>
+          </g>
+        </svg>
+        <span class="cap">الجُبّ — في قلب الصحراء، في ظلام الليل</span>
+      </div>
+      <p>حين هالت المحن على يوسف عليه السلام، انتُزع من أحضان أبيه ليجد نفسه وحيدًا في ظلمة الجُبّ، ثم بيع عبدًا بعد أن كان الابن المقرَّب من قلب أبيه، وزُجَّ به في السجن ظلمًا دون جريمة. ورغم ذلك لم يفقد ثقته بالله، بل ظلَّ متمسكًا بحبل الأمل.</p>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">يوسف في ظلمة الجُبّ، مفيش حد شايفه ولا سامع صوته. مين اللي قدر ينقذه؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">إخوته اللي رموه</button>
+          <button class="opt" data-ok="0">القافلة اللي عدَّت بالصدفة</button>
+          <button class="opt" data-ok="1">الله</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>صح — الله</h3>
+          <p>إخوته هم اللي رموه في الجُبّ، والقافلة شافته بالصدفة. لكن اللي أنقذه فعلًا، وأخرجه من ظلمة الجُبّ، هو الله وحده.</p>
+        </div>
+      </div>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">وطوال سنين المحن دي، إيه اللي عمله يوسف؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">فقد ثقته بالله</button>
+          <button class="opt" data-ok="1">ظلَّ متمسكًا بحبل الأمل وواثقًا في ربه</button>
+          <button class="opt" data-ok="0">يئس واستسلم</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>أحسنت</h3>
+          <p>فكانت الإغاثة الإلهية في الموعد: أخرجه الله من ظلمات الابتلاء إلى نور العِزّة وتمكين المُلك.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn hidden" data-next>المشهد التالي</button></div>
+    </div>
+  </section>
+  <!-- ===== 2: الحوت ===== -->
+  <section class="screen" id="s2">
+    <div class="card">
+      <span class="badge">المشهد الثاني</span>
+      <h2>في بطن الحوت</h2>
+      <div class="scene">
+        <svg viewBox="0 0 800 450" role="img" aria-label="حوت عظيم في أعماق البحر ويونس يدعو ربه في بطنه">
+          <defs>
+            <linearGradient id="seaB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12708c"/><stop offset=".4" stop-color="#0a3b54"/><stop offset="1" stop-color="#03121c"/></linearGradient>
+            <linearGradient id="whaleB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6d80"/><stop offset="1" stop-color="#1b3542"/></linearGradient>
+            <linearGradient id="bellyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea6b4"/><stop offset="1" stop-color="#4b7382"/></linearGradient>
+            <radialGradient id="innerB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#seaB)"/>
+          <g class="rays" fill="#c8f0ff" opacity=".12">
+            <path d="M150 0l70 450h-96z"/><path d="M360 0l46 450h-74z"/><path d="M590 0l56 450h-88z"/>
+          </g>
+          <g class="wave">
+            <path d="M0 54q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V0H0z" fill="#1a86a6" opacity=".55"/>
+            <path d="M0 40q50-18 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V0H0z" fill="#2aa3c4" opacity=".35"/>
+          </g>
+          <g class="bob">
+            <path d="M188 268q22-74 124-92q116-20 218 8q82 22 116 58l62-28q-12 54-48 74q34 18 44 62q-46-14-76-32q-26 54-128 68q-122 16-212-24q-86-38-100-94z" fill="url(#whaleB)"/>
+            <path d="M206 300q78 58 214 48q86-8 132-40q-40 62-136 74q-118 16-210-82z" fill="url(#bellyB)" opacity=".9"/>
+            <path d="M188 268q46 10 128 6" stroke="#0b2029" stroke-width="4" fill="none" opacity=".7"/>
+            <path d="M196 276q60 22 130 22" stroke="#0b2029" stroke-width="3" fill="none" opacity=".45"/>
+            <circle cx="316" cy="246" r="7.5" fill="#eaf7ff"/><circle cx="316" cy="246" r="3" fill="#08202b"/>
+            <path d="M352 336q34 40 12 74q-32-18-38-58z" fill="#22404e"/>
+            <path d="M604 300q40 6 62 30q-34 6-66-10z" fill="#22404e" opacity=".8"/>
+            <ellipse cx="430" cy="296" rx="104" ry="78" fill="url(#innerB)"/>
+            <circle cx="430" cy="292" r="66" fill="none" stroke="#ffe9b8" stroke-width="2" stroke-dasharray="7 9" opacity=".55"/>
+            <g fill="#0a1b22">
+              <circle cx="430" cy="280" r="11"/>
+              <path d="M412 322q18-34 36 0z"/>
+              <path d="M414 306q-11-18-3-32M446 306q11-18 3-32" stroke="#0a1b22" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+            <g fill="#cdf3ff" opacity=".55">
+              <circle cx="540" cy="150" r="4"/><circle cx="566" cy="120" r="2.6"/><circle cx="512" cy="122" r="3"/>
+              <circle cx="300" cy="120" r="3"/><circle cx="274" cy="146" r="2"/>
+              <circle cx="620" cy="180" r="2.6"/><circle cx="250" cy="190" r="2.2"/>
+            </g>
+          </g>
+          <g fill="#7fd0e8" opacity=".35">
+            <circle cx="120" cy="380" r="3"/><circle cx="170" cy="404" r="2"/><circle cx="680" cy="392" r="2.5"/><circle cx="716" cy="350" r="2"/>
+          </g>
+        </svg>
+        <span class="cap">في أعماق البحر، في ظلام الليل الدامس</span>
+      </div>
+      <p>حين أحاطت الظلمات بيونس عليه السلام، وجد نفسه في أعماق بحر هائج، في بطن حوت عظيم، وفي ظلام الليل الدامس، معزولًا عن العالم: لا صوت يسمعه أحد، ولا يد تمتد لنجدته، ولا بارقة أمل في النجاة. كل شيء من حوله كان يوحي بالنهاية، لكنه لم يفقد اليقين، ولم يركن إلى اليأس.</p>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">إيه اللي عمله يونس وهو في بطن الحوت؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">استسلم لليأس</button>
+          <button class="opt" data-ok="1">أطلق نداءً صادقًا من أعماق قلبه إلى ربه</button>
+          <button class="opt" data-ok="0">فضل يصرخ ويستنى حد يسمعه</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>صح</h3>
+          <p>نداء من أعماق القلب، مش صرخة يسمعها البشر.</p>
+        </div>
+      </div>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">كمّل دعاء يونس: ﴿لَا إِلَهَ إِلَّا أَنْتَ ...﴾</p>
+        <div class="opts">
+          <button class="opt" data-ok="1">سبحانك إني كنت من الظالمين</button>
+          <button class="opt" data-ok="0">أستغفرك يا رب</button>
+          <button class="opt" data-ok="0">الحمد لله رب العالمين</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>تمام</h3>
+          <div class="ayah">﴿لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ﴾<span class="src">سورة الأنبياء: ٨٧</span></div>
+          <p>نداء لم يسمعه أحد من البشر، لكنه بلغ عنان السماء، فاستجاب الله له، وأمر الحوت أن يلفظه إلى شاطئ الأمان؛ ليكون ذلك درسًا خالدًا: من لجأ إلى الله بقلب مُنيب لا يخذله الله أبدًا، حتى وإن أحاطت به الظلمات من كل جانب.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn hidden" data-next>المشهد التالي</button></div>
+    </div>
+  </section>
+  <!-- ===== 3: النار ===== -->
+  <section class="screen" id="s3">
+    <div class="card">
+      <span class="badge">المشهد الثالث</span>
+      <h2>النار التي صارت بردًا وسلامًا</h2>
+      <div class="scene">
+        <svg viewBox="0 0 800 450" role="img" aria-label="إبراهيم واقف وسط النار التي تحولت إلى برد وسلام">
+          <defs>
+            <linearGradient id="nightC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f14"/><stop offset="1" stop-color="#3c1d15"/></linearGradient>
+            <radialGradient id="coolC" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#f2fff8" stop-opacity=".95"/><stop offset=".55" stop-color="#b7eccd" stop-opacity=".5"/><stop offset="1" stop-color="#b7eccd" stop-opacity="0"/></radialGradient>
+            <linearGradient id="flameC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a12"/><stop offset=".5" stop-color="#ffa832"/><stop offset="1" stop-color="#ffdd8a"/></linearGradient>
+            <linearGradient id="flameD" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0480c"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#nightC)"/>
+          <g fill="#ffd9a0" opacity=".7">
+            <circle class="tw" cx="120" cy="80" r="2.2"/><circle class="tw" cx="250" cy="46" r="1.8"/><circle class="tw" cx="560" cy="60" r="2"/>
+            <circle class="tw" cx="680" cy="120" r="1.6"/><circle class="tw" cx="340" cy="100" r="1.4"/>
+          </g>
+          <ellipse cx="400" cy="400" rx="360" ry="40" fill="#120a08" opacity=".8"/>
+          <g fill="url(#flameD)" opacity=".9">
+            <g class="flick"><path d="M70 400q-26-104 30-160q4 54 34 74q-8-64 32-104q2 78 44 118q26 26 12 72z"/></g>
+            <g class="flick"><path d="M610 400q-24-110 34-166q2 58 34 78q-6-66 34-108q2 82 42 122q24 26 10 74z"/></g>
+          </g>
+          <g fill="url(#flameC)" opacity=".95">
+            <g class="flick"><path d="M150 400q-22-86 26-132q4 46 28 62q-6-52 28-86q2 64 36 98q22 24 10 58z"/></g>
+            <g class="flick"><path d="M540 400q-20-92 28-140q2 50 28 66q-4-56 30-92q0 68 34 104q20 24 8 62z"/></g>
+            <g class="flick"><path d="M330 400q-14-60 18-92q2 34 20 46q-4-40 18-66q2 48 24 74q14 18 6 38z"/></g>
+            <g class="flick"><path d="M452 400q-12-56 18-86q2 32 18 44q-4-38 18-62q2 46 22 70q12 16 6 34z"/></g>
+          </g>
+          <ellipse cx="400" cy="330" rx="170" ry="150" fill="url(#coolC)"/>
+          <g fill="#0d2a21">
+            <circle cx="400" cy="272" r="26"/>
+            <path d="M356 388q44-96 88 0z"/>
+            <path d="M362 350q-16-26-4-46M438 350q16-26 4-46" stroke="#0d2a21" stroke-width="9" fill="none" stroke-linecap="round"/>
+          </g>
+          <g stroke="#e9fff4" stroke-width="2" opacity=".55">
+            <path d="M400 226v-20M352 248l-16-14M448 248l16-14M368 300l-22-4M432 300l22-4"/>
+          </g>
+          <g fill="#ffcf7a" opacity=".85">
+            <circle class="tw" cx="240" cy="150" r="3"/><circle class="tw" cx="300" cy="196" r="2"/><circle class="tw" cx="520" cy="170" r="2.6"/><circle class="tw" cx="580" cy="210" r="2"/>
+          </g>
+        </svg>
+        <span class="cap">قومه رموه في النار... فماذا حدث؟</span>
+      </div>
+      <p>حين واجه إبراهيم عليه السلام قومه، انتهى به الحال إلى أن أُمسك وقُيِّد، ثم أُلقي به في النار، فلم يكن له مُعين من البشر، ولا وسيلة للنجاة، لكنه لجأ إلى ربه.</p>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">إيه اللي حصل للنار لما ربنا أمرها؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">زاد لهبها</button>
+          <button class="opt" data-ok="1">تحوَّلت إلى برد وسلام</button>
+          <button class="opt" data-ok="0">انطفت لوحدها</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>صح</h3>
+          <p>فجاءه الغوث الإلهي، وتحوَّلت ألسنة اللهب إلى برد وسلام.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn hidden" data-next>المشهد التالي</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 4: بدر ===== -->
+  <section class="screen" id="s4">
+    <div class="card">
+      <span class="badge">المشهد الرابع</span>
+      <h2>ليلة بدر</h2>
+      <div class="scene">
+        <svg viewBox="0 0 800 450" role="img" aria-label="ليلة بدر في الصحراء والمسلمون يرفعون أيديهم إلى السماء">
+          <defs>
+            <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081326"/><stop offset=".62" stop-color="#22375c"/><stop offset="1" stop-color="#5b4436"/></linearGradient>
+            <radialGradient id="rayD" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+            <g id="manD">
+              <circle cx="0" cy="-52" r="11"/>
+              <path d="M-13 -38h26l8 62h-42z"/>
+              <path d="M-18 -20q-14-22-4-40M18 -20q14-22 4-40" stroke="#0c1016" stroke-width="6" fill="none" stroke-linecap="round"/>
+            </g>
+          </defs>
+          <rect width="800" height="450" fill="url(#skyD)"/>
+          <path d="M0 0h800v250L0 200z" fill="url(#rayD)" class="rays"/>
+          <g fill="#eaf2ff">
+            <circle class="tw" cx="80" cy="66" r="2"/><circle class="tw" cx="172" cy="36" r="1.6"/><circle class="tw" cx="300" cy="74" r="2.2"/>
+            <circle class="tw" cx="470" cy="44" r="1.5"/><circle class="tw" cx="600" cy="86" r="1.8"/><circle class="tw" cx="722" cy="40" r="2"/>
+            <circle class="tw" cx="240" cy="124" r="1.2"/><circle class="tw" cx="540" cy="132" r="1.4"/><circle class="tw" cx="660" cy="152" r="1.2"/>
+          </g>
+          <path d="M664 58a42 42 0 1 0 0 84a31 31 0 1 1 0-84z" fill="#f6e6b6" opacity=".9"/>
+          <g opacity=".28" fill="none" stroke="#fff3cf" stroke-width="3">
+            <path d="M330 150q40-34 92-40"/><path d="M338 178q40-30 88-34"/><path d="M346 206q38-26 82-30"/>
+          </g>
+          <path d="M0 320q200-44 400-18t400-26v174H0z" fill="#4a3524"/>
+          <path d="M0 356q220-28 430-8t370-16v118H0z" fill="#2a1d13"/>
+          <g fill="#0c1016">
+            <use href="#manD" x="128" y="384"/>
+            <use href="#manD" x="196" y="392" transform="scale(1)"/>
+            <use href="#manD" x="256" y="386"/>
+            <g transform="translate(330 396) scale(.9)"><use href="#manD"/></g>
+            <use href="#manD" x="622" y="384"/>
+            <use href="#manD" x="690" y="392"/>
+            <use href="#manD" x="742" y="386"/>
+            <path d="M690 330v-96" stroke="#0c1016" stroke-width="5"/>
+            <path d="M690 234l40 16l-40 14z" fill="#0c1016"/>
+          </g>
+        </svg>
+        <span class="cap">قِلّة أمام جيش يفوقهم عددًا وعُدّة</span>
+      </div>
+      <p>وفي غزوة بدر وجد المسلمون أنفسهم قلةً ضعفاء في مواجهة جيش يفوقهم عددًا وعُدّة، حتى ضاقت بهم السُّبل، وارتفعت أكُفُّهم إلى السماء.</p>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">ربنا وعدهم بإيه في الآية؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="1">ألف من الملائكة مُردفين</button>
+          <button class="opt" data-ok="0">مطر غزير</button>
+          <button class="opt" data-ok="0">انسحاب العدو</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>صح</h3>
+          <div class="ayah">﴿إِذْ تَسْتَغِيثُونَ رَبَّكُمْ فَاسْتَجَابَ لَكُمْ أَنِّي مُمِدُّكُمْ بِأَلْفٍ مِنَ الْمَلَائِكَةِ مُرْدِفِينَ﴾<span class="src">سورة الأنفال: ٩</span></div>
+          <p>في اللحظة التي بدا فيها الهلاك قريبًا، جاءت الإغاثة والتأييد والنصر من الله.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn hidden" data-next>المشهد التالي</button></div>
+    </div>
+  </section>
+  <!-- ===== 5: الدعاء ===== -->
+  <section class="screen" id="s5">
+    <div class="card">
+      <span class="badge">المشهد الخامس</span>
+      <h2>دعاء الصباح والمساء</h2>
+      <div class="scene">
+        <svg viewBox="0 0 800 450" role="img" aria-label="فجر هادئ ويدان مرفوعتان بالدعاء">
+          <defs>
+            <linearGradient id="dawnE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a63"/><stop offset=".48" stop-color="#8d6b7c"/><stop offset=".78" stop-color="#e8a887"/><stop offset="1" stop-color="#f6c79c"/></linearGradient>
+            <radialGradient id="sunE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#dawnE)"/>
+          <circle cx="560" cy="300" r="110" fill="url(#sunE)"/>
+          <circle cx="560" cy="300" r="46" fill="#ffe6b4" opacity=".9"/>
+          <g fill="#fff3d6" opacity=".8">
+            <circle class="tw" cx="120" cy="56" r="2"/><circle class="tw" cx="250" cy="36" r="1.6"/><circle class="tw" cx="700" cy="70" r="1.8"/>
+          </g>
+          <g fill="#4b3346" opacity=".55">
+            <path d="M0 330h120v-30q0-26 26-26t26 26v30h44v-24q0-24 24-24t24 24v24h60v-40q0-30 30-30t30 30v40h70v-28q0-24 24-24t24 24v28h70v-52q0-46 46-46t46 46v52h124v122H0z"/>
+          </g>
+          <path d="M0 376h800v74H0z" fill="#2a1c16"/>
+          <g fill="#150f0b">
+            <g transform="translate(400 404)">
+              <rect x="-104" y="-46" width="17" height="56" rx="8"/>
+              <rect x="-82" y="-64" width="17" height="74" rx="8"/>
+              <rect x="-60" y="-56" width="17" height="66" rx="8"/>
+              <rect x="-38" y="-42" width="17" height="52" rx="8"/>
+              <rect x="-110" y="-8" width="96" height="62" rx="24"/>
+              <rect x="14" y="-46" width="17" height="56" rx="8"/>
+              <rect x="36" y="-64" width="17" height="74" rx="8"/>
+              <rect x="58" y="-56" width="17" height="66" rx="8"/>
+              <rect x="80" y="-42" width="17" height="52" rx="8"/>
+              <rect x="14" y="-8" width="96" height="62" rx="24"/>
+            </g>
+          </g>
+          <g fill="#2a1c16">
+            <path d="M120 372q16-18 32 0z"/><path d="M160 378q12-14 24 0z"/><path d="M672 372q14-16 28 0z"/>
+          </g>
+          <g fill="#3a2a20" opacity=".9">
+            <path d="M236 250q10-10 20 0q-10 6-20 0z"/><path d="M268 236q9-9 18 0q-9 6-18 0z"/>
+          </g>
+        </svg>
+        <span class="cap">كل صباح ومساء</span>
+      </div>
+      <p>كان النبي ﷺ يُعلِّم أصحابه الاستغاثة بالله في كل شأن؛ فقد أوصى ابنته فاطمة رضي الله عنها أن تقول إذا أصبحت وإذا أمسيت:</p>
+      <div class="dua">«يا حَيُّ يا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ»<span class="src" style="display:block;font-size:15px;color:var(--muted);font-family:inherit;margin-top:6px">رواه النسائي في السنن الكبرى</span></div>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">الدعاء ده بيعلّمنا إيه؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="1">نستغيث بالله في كل أمورنا، صغيرها وكبيرها</button>
+          <button class="opt" data-ok="0">نعتمد على نفسنا الأول</button>
+          <button class="opt" data-ok="0">الدعاء للشدائد الكبيرة بس</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>صح</h3>
+          <p>فما أعمق هذا الدعاء! إنه لجوء تام إلى الله حين تتعقَّد الأمور، واستغاثة بالذي لا يُخيِّب من لجأ إليه.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn hidden" data-next>المحطة الأخيرة</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 6: الاستنتاج ===== -->
+  <section class="screen" id="s6">
+    <div class="card">
+      <span class="badge">المحطة الأخيرة</span>
+      <h2>إيه اللي اتكرَّر في كل القصص؟</h2>
+      <p>عدّينا خمسة مشاهد: يوسف في الجُبّ، ويونس في بطن الحوت، وإبراهيم في النار، وأهل بدر، ودعاء النبي ﷺ. في كل مشهد كان في موقف صعب، وكل الأبواب اتقفلت... وبعدين ربنا أنقذ.</p>
+
+      <div class="qbox" data-quiz>
+        <p class="qt">إيه الفكرة المشتركة بين كل القصص دي؟</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">الأبطال أنقذوا نفسهم بقوتهم</button>
+          <button class="opt" data-ok="1">ربنا ينقذ عباده ويرحمهم وقت الشدة لما يلجأوا له</button>
+          <button class="opt" data-ok="0">الحظ هو اللي أنقذهم</button>
+        </div>
+        <div class="fb" hidden></div>
+        <div class="reveal" hidden>
+          <h3>بالظبط</h3>
+          <p>ربنا هو اللي بيغيث عباده: يستجيب لمن انقطعت به الأسباب، ويلهم الصبر حين تشتد الكروب، ويبعث الفرج بعد الشدة.</p>
+        </div>
+      </div>
+
+      <div class="qbox" data-quiz data-namequiz style="border-color:var(--gold)">
+        <p class="qt">دلوقتي إنت عرفت. اكتب الاسم اللي اكتشفته من القصص دي:</p>
+        <input class="txt" id="nameInput" type="text" placeholder="اكتب الاسم هنا..." autocomplete="off" spellcheck="false">
+        <div class="actions"><button class="btn" id="nameCheck">تحقق</button></div>
+        <div class="fb" hidden></div>
+        <div class="hint" id="nameHint" hidden>الاسم من أسماء الله الحسنى، وبيبدأ بحرف الميم، وجذره: غ و ث.</div>
+        <div class="reveal" hidden>
+          <h3>صح — الاسم هو «المُغيث»</h3>
+          <p>من أسماء الله الحسنى التي تفيض بالرحمة واللطف: <strong>المغيث</strong>.</p>
+        </div>
+      </div>
+
+      <div class="qbox" data-quiz data-meaningquiz style="border-color:var(--gold)">
+        <p class="qt">اكتب بكلماتك: إيه معنى الاسم ده؟ (مش مهم تكون إجابتك زي الكتاب، المهم تفهمها)</p>
+        <textarea class="txt" id="meaningInput" placeholder="معنى الاسم عندي هو..."></textarea>
+        <div class="actions"><button class="btn" id="meaningCheck">شوف المعنى</button></div>
+        <div class="reveal" hidden>
+          <h3>المعنى</h3>
+          <p>المغيث هو الذي ينقذ عباده حين تضيق بهم الدنيا، ويستجيب لمن انقطعت به الأسباب، ويُلهِم الصبر حين تشتد الكروب، ويبعث الفرج بعد الشدة حين يشعر الإنسان أن كل الأبواب قد أُغلقت، وأن لا ملجأ له إلا إلى الله، فتأتي إغاثة الله بلطفه الخفي، فتبدِّد المخاوف، وتفتح أبواب النجاة من حيث لا يحتسب.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="btn gold hidden" data-next>اكشف الاسم</button></div>
+    </div>
+  </section>
+  <!-- ===== 7: الكشف ===== -->
+  <section class="screen" id="s7">
+    <div class="name-reveal card" style="padding:0">
+      <div class="halo"></div>
+      <p class="sub">الاسم الذي جمعته من القصص</p>
+      <p class="nm">المُغيث</p>
+      <div class="line"></div>
+      <p class="sub">من أسماء الله الحسنى التي تفيض بالرحمة واللطف</p>
+    </div>
+    <div class="card">
+      <h3>معنى الاسم</h3>
+      <p>المغيث هو الذي ينقذ عباده حين تضيق بهم الدنيا، ويستجيب لمن انقطعت به الأسباب، ويُلهِم الصبر حين تشتد الكروب، ويبعث الفرج بعد الشدة حين يشعر الإنسان أن كل الأبواب قد أُغلقت، وأن لا ملجأ له إلا إلى الله، فتأتي إغاثة الله بلطفه الخفي، فتبدِّد المخاوف، وتفتح أبواب النجاة من حيث لا يحتسب.</p>
+      <h3>وإزاي إحنا نبقى جزءًا من إغاثة الله لعباده؟</h3>
+      <p>وكما يُحيي الله الأرض القاحلة بالمطر فتُزهر وتنبض بالحياة، كذلك يُودِع الرحمة في قلوب عباده ليُغيث بعضهم بعضًا: فتجد يدًا تمتد لتنطفئ نار الحزن في قلب مكروب، وكلمة طيبة تُعيد الأمل لروح غارقة في اليأس، وإحسانًا يمحو آثار البلاء عن مبتلًى؛ فغياث الله بهم الملهمين، ويُضاعف ثواب المحسنين، فيرفع درجة المحتاج، ويبارك له في رزقه، ويغمُره برحمته التي لا حدود لها.</p>
+      <div class="qbox" style="border-color:var(--green2)">
+        <p class="qt" style="margin:0">حقًّا ما أعظم اسم الله المغيث! وما أحوجنا إلى الإيمان والتخلُّق به.</p>
+      </div>
+      <div class="actions"><button class="btn" data-next>الخلاصة والتمارين</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 8: الخلاصة والتمارين ===== -->
+  <section class="screen" id="s8">
+    <div class="card">
+      <span class="badge">الخلاصة</span>
+      <h2>خمسة مشاهد... واسم واحد</h2>
+      <table class="summary">
+        <tr><th>المشهد</th><th>إغاثة الله</th></tr>
+        <tr><td>يوسف في الجُبّ</td><td>أخرجه من ظلمات الابتلاء إلى نور العِزّة وتمكين المُلك</td></tr>
+        <tr><td>يونس في بطن الحوت</td><td>استجاب لندائه وأمر الحوت أن يلفظه إلى شاطئ الأمان</td></tr>
+        <tr><td>إبراهيم في النار</td><td>جاءه الغوث الإلهي، وتحوَّلت ألسنة اللهب إلى برد وسلام</td></tr>
+        <tr><td>المسلمون في بدر</td><td>أمدَّهم بألف من الملائكة مُردفين، فجاء النصر</td></tr>
+        <tr><td>دعاء النبي ﷺ</td><td>علَّمنا الاستغاثة به في كل شأن</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>التمارين</h3>
+      <div class="ayah">﴿أَمَّنْ يُجِيبُ الْمُضْطَرَّ إِذَا دَعَاهُ وَيَكْشِفُ السُّوءَ وَيَجْعَلُكُمْ خُلَفَاءَ الْأَرْضِ أَإِلَهٌ مَعَ اللَّهِ قَلِيلًا مَا تَذَكَّرُونَ﴾<span class="src">سورة النمل: ٦٢</span></div>
+      <div class="qbox" data-quiz>
+        <p class="qt">١) معنى اسم الله المغيث:</p>
+        <div class="opts">
+          <button class="opt" data-ok="1">الذي يجيب دعاء الملهوف ويرفع عنه الكرب</button>
+          <button class="opt" data-ok="0">القوي العزيز</button>
+          <button class="opt" data-ok="0">الذي يعلم الغيب</button>
+          <button class="opt" data-ok="0">الذي يُحيي ويُميت</button>
+        </div>
+        <div class="fb" hidden></div>
+      </div>
+      <div class="qbox" data-quiz>
+        <p class="qt">٢) من أمثلة إغاثة الله لخلقه:</p>
+        <div class="opts">
+          <button class="opt" data-ok="0">إنزال الأمطار</button>
+          <button class="opt" data-ok="0">استجابة دعاء المضطر</button>
+          <button class="opt" data-ok="0">تفريج كرب المكروبين</button>
+          <button class="opt" data-ok="1">جميع ما سبق</button>
+        </div>
+        <div class="fb" hidden></div>
+      </div>
+      <h3 style="margin-top:20px">فكِّر وتأمَّل</h3>
+      <p>كيف ظهرت إغاثة الله في قصة سيدنا إبراهيم؟ وكيف تجلَّت في قصة يونس؟ وكيف يكون المسلم جزءًا من إغاثة الله لعباده؟</p>
+      <h3>اكتب في كراستك</h3>
+      <p>موقف من حياتك، أو من حياة غيرك، شعرت فيه بإغاثة الله. وابحث عن معنى كلمة «مُغيث» في القاموس، ثم اذكر دليلًا من القرآن أو من السنة على إغاثة الله لخلقه.</p>
+      <div class="qbox" style="border-color:var(--green2)">
+        <p class="qt" style="margin:0">تحدَّث مع أسرتك عن مواقف بعض الأنبياء مع أقوامهم، والتي تُظهر معنى اسم الله المغيث.</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="restart">من الأول</button>
+        <button class="btn ghost" data-go="6">مراجعة الاستنتاج</button>
+      </div>
+    </div>
+    <div class="dots" id="dots8"></div>
+  </section>
+
+  <p class="foot">التربية الدينية الإسلامية — الصف الأول الإعدادي — الوحدة الأولى</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var total = screens.length, cur = 0;
+  var bar = document.getElementById('bar'), step = document.getElementById('step');
+  var prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+
+  function arNum(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+
+  function buildDots(){
+    ['dots0','dots8'].forEach(function(id){
+      var box = document.getElementById(id); if(!box) return;
+      box.innerHTML = '';
+      screens.forEach(function(s, i){
+        var b = document.createElement('button');
+        b.className = 'dot'; b.type = 'button'; b.textContent = arNum(i+1);
+        b.setAttribute('aria-label', 'المشهد ' + (i+1));
+        b.addEventListener('click', function(){ go(i); });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  function syncDots(){
+    document.querySelectorAll('.dot').forEach(function(d, i){
+      d.classList.toggle('on', i === cur);
+      d.classList.toggle('done', i < cur);
+    });
+  }
+
+  function ready(screen){
+    var qs = Array.prototype.slice.call(screen.querySelectorAll('[data-quiz]'));
+    return qs.every(function(q){ return q.getAttribute('data-solved') === '1'; });
+  }
+
+  function updateNext(screen){
+    var btn = screen.querySelector('[data-next]');
+    if(btn) btn.classList.toggle('hidden', !ready(screen));
+  }
+
+  function go(i){
+    if(i < 0) i = 0;
+    if(i > total - 1) i = total - 1;
+    cur = i;
+    screens.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    bar.style.width = Math.round(((i + 1) / total) * 100) + '%';
+    step.textContent = 'خطوة ' + arNum(i + 1) + ' من ' + arNum(total);
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === total - 1);
+    syncDots();
+    updateNext(screens[i]);
+    try { history.replaceState(null, '', '#p' + i); } catch(e){}
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- اختيار من متعدد ---------- */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if(!opt) return;
+    var quiz = opt.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved') === '1') return;
+    var fb = quiz.querySelector('.fb');
+    var ok = opt.getAttribute('data-ok') === '1';
+    if(ok){
+      opt.classList.add('correct');
+      if(fb){ fb.className = 'fb good'; fb.textContent = 'إجابة صحيحة ✓'; fb.hidden = false; }
+      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden = false;
+      quiz.setAttribute('data-solved', '1');
+      Array.prototype.forEach.call(quiz.querySelectorAll('.opt'), function(b){ b.disabled = true; });
+      updateNext(quiz.closest('.screen'));
+    } else {
+      opt.classList.add('wrong','shake'); opt.disabled = true;
+      setTimeout(function(){ opt.classList.remove('shake'); }, 450);
+      if(fb){ fb.className = 'fb bad'; fb.textContent = 'مش دي الإجابة. فكّر تاني في القصص اللي شوفناها.'; fb.hidden = false; }
+    }
+  });
+
+  /* ---------- الاسم المكتوب ---------- */
+  function norm(s){
+    return String(s || '')
+      .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[^\u0621-\u064A]/g, '');
+  }
+  var nameQuiz = document.querySelector('[data-namequiz]');
+  var nameInput = document.getElementById('nameInput');
+  var nameHint = document.getElementById('nameHint');
+  var nameTries = 0;
+  function checkName(){
+    if(!nameQuiz || nameQuiz.getAttribute('data-solved') === '1') return;
+    var v = norm(nameInput.value);
+    var fb = nameQuiz.querySelector('.fb');
+    if(v === 'المغيث' || v === 'مغيث'){
+      nameQuiz.setAttribute('data-solved','1');
+      fb.className = 'fb good'; fb.textContent = 'إجابة صحيحة ✓'; fb.hidden = false;
+      nameQuiz.querySelector('.reveal').hidden = false;
+      nameInput.disabled = true;
+      updateNext(nameQuiz.closest('.screen'));
+    } else {
+      nameTries++;
+      fb.className = 'fb bad';
+      fb.textContent = v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.';
+      fb.hidden = false;
+      if(nameTries >= 2) nameHint.hidden = false;
+    }
+  }
+  document.getElementById('nameCheck').addEventListener('click', checkName);
+  nameInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); checkName(); } });
+
+  /* ---------- المعنى بكلمات الطالب ---------- */
+  var meaningQuiz = document.querySelector('[data-meaningquiz]');
+  document.getElementById('meaningCheck').addEventListener('click', function(){
+    if(!meaningQuiz || meaningQuiz.getAttribute('data-solved') === '1') return;
+    var t = document.getElementById('meaningInput');
+    var fb = meaningQuiz.querySelector('.fb');
+    if(!t.value.trim()){
+      if(!fb){ fb = document.createElement('div'); fb.className='fb'; meaningQuiz.appendChild(fb); }
+      fb.className = 'fb bad'; fb.textContent = 'اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'; fb.hidden = false;
+      return;
+    }
+    meaningQuiz.setAttribute('data-solved','1');
+    meaningQuiz.querySelector('.reveal').hidden = false;
+    t.disabled = true;
+    updateNext(meaningQuiz.closest('.screen'));
+  });
+
+  /* ---------- أزرار التنقل ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-go],[data-next]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-next')) go(cur + 1);
+    else go(parseInt(t.getAttribute('data-go'), 10) || 0);
+  });
+  prevBtn.addEventListener('click', function(){ go(cur - 1); });
+  nextBtn.addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('restart').addEventListener('click', function(){ location.href = location.pathname + '#p0'; location.reload(); });
+
+  /* ---------- بدء ---------- */
+  buildDots();
+  var m = /^#p(\d+)$/.exec(location.hash);
+  go(m ? parseInt(m[1], 10) : 0);
+  window.addEventListener('hashchange', function(){
+    var h = /^#p(\d+)$/.exec(location.hash);
+    if(h){ var n = parseInt(h[1], 10); if(n !== cur) go(n); }
+  });
+
+  /* ---------- عرض الحالة المجابة (?solved=1) ---------- */
+  if(/[?&]solved=1/.test(location.search)){
+    var sc = screens[cur];
+    Array.prototype.forEach.call(sc.querySelectorAll('[data-quiz]'), function(q){
+      if(q.hasAttribute('data-namequiz')){ q.querySelector('input').value = 'المغيث'; q.querySelector('button').click(); }
+      else if(q.hasAttribute('data-meaningquiz')){ q.querySelector('textarea').value = 'اللي ينقذ عباده وقت الشدة'; q.querySelector('button').click(); }
+      else { var r = q.querySelector('.opt[data-ok="1"]'); if(r) r.click(); }
+    });
+  }
+
+  /* ---------- فحص آلي (?test=1) ---------- */
+  if(/[?&]test=1/.test(location.search)){
+    var out = [], fails = 0;
+    window.onerror = function(m){ out.push('ERROR ' + m); document.title = 'TEST ERROR'; };
+    function log(ok, msg){ out.push((ok ? 'PASS ' : 'FAIL ') + msg); if(!ok) fails++; }
+    for(var i = 0; i < total; i++){
+      go(i);
+      var s = screens[i];
+      var qs = Array.prototype.slice.call(s.querySelectorAll('[data-quiz]'));
+      qs.forEach(function(q){
+        if(q.hasAttribute('data-namequiz')){
+          var inp = q.querySelector('input');
+          inp.value = 'المغيث';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved') === '1', 'screen ' + i + ' name accepted');
+          var rv1 = q.querySelector('.reveal'); log(!rv1 || !rv1.hidden, 'screen ' + i + ' name reveal shown');
+        } else if(q.hasAttribute('data-meaningquiz')){
+          q.querySelector('textarea').value = 'اللي ينقذ عباده وقت الشدة';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved') === '1', 'screen ' + i + ' meaning accepted');
+          var rv2 = q.querySelector('.reveal'); log(!rv2 || !rv2.hidden, 'screen ' + i + ' meaning reveal shown');
+        } else {
+          var wrong = q.querySelector('.opt[data-ok="0"]');
+          if(wrong){ wrong.click(); log(wrong.disabled === true, 'screen ' + i + ' wrong option disabled'); }
+          var right = q.querySelector('.opt[data-ok="1"]');
+          right.click();
+          log(q.getAttribute('data-solved') === '1', 'screen ' + i + ' quiz solved');
+          var rv3 = q.querySelector('.reveal'); log(!rv3 || !rv3.hidden, 'screen ' + i + ' reveal shown');
+        }
+      });
+      var nb = s.querySelector('[data-next]');
+      if(nb) log(!nb.classList.contains('hidden'), 'screen ' + i + ' next button visible');
+    }
+    log(document.querySelectorAll('.screen.on').length === 1, 'exactly one screen visible');
+    var pre = document.createElement('pre'); pre.id = 'testout';
+    pre.textContent = out.join('\n') + '\n' + (fails ? ('FAILURES: ' + fails) : 'ALL PASS');
+    document.body.appendChild(pre);
+    document.title = fails ? ('TEST FAIL ' + fails) : 'TEST ALL PASS';
+  }
+})();
+</script>
+</body>
+</html>
