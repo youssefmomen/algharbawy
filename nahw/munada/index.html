@@ -258,6 +258,34 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
 
+/* ================= الترتيب والتوصيل ================= */
+.qorder .orderlist{display:flex;flex-direction:column;gap:9px;margin:4px 0}
+.chip{display:flex;align-items:center;gap:10px;text-align:right;
+  font-family:var(--head);font-weight:600;font-size:clamp(14px,.98vw,16.5px);line-height:1.6;
+  color:#eef6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:11px 14px;cursor:grab;transition:.16s;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip .grip{color:#8fb0c9;font-size:15px;letter-spacing:-2px}
+.chip .ct{flex:1}
+.chip:hover{border-color:rgba(244,193,75,.6);background:rgba(255,255,255,.12)}
+.chip.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,193,75,.22);background:rgba(244,193,75,.12)}
+.chip.dragging{cursor:grabbing;border-color:var(--teal);box-shadow:0 16px 34px rgba(0,0,0,.45);background:rgba(57,210,192,.14)}
+.chip:disabled{cursor:default;opacity:.95}
+.chip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.22),rgba(61,220,151,.08));color:#eafff5}
+
+.qmatch .matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mchip{text-align:right;font-family:var(--body);font-weight:600;font-size:clamp(13.5px,.95vw,16px);line-height:1.55;
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:10px 12px;cursor:pointer;transition:.16s;touch-action:manipulation;min-height:46px}
+.mchip:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.55)}
+.mchip.selected{border-color:var(--gold);background:rgba(244,193,75,.16);box-shadow:0 0 0 3px rgba(244,193,75,.18)}
+.mchip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.26),rgba(61,220,151,.1));color:#eafff5;cursor:default}
+.mchip.done .ct::after{content:" ✓";color:#8ff0c2;font-weight:800}
+.mchip.wrong{border-color:var(--red);background:rgba(255,107,94,.16)}
+.mprog{font-family:var(--head);font-size:12.5px;color:#9fc4dd;text-align:center}
+.iconbtn.off{opacity:.55}
+@media (max-width:560px){.qmatch .matchwrap{gap:7px}.mchip{font-size:12.5px;padding:8px 9px;line-height:1.45;min-height:44px}.chip{font-size:13.5px;padding:10px 11px}}
+
 /* ================= مشاهد مصغّرة (خريطة / كشف / خلاصة) ================= */
 .art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
 .map{position:relative;width:min(92%,560px);display:grid;gap:12px}
@@ -307,6 +335,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     </div>
     <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
     <div class="navbtns">
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت">🔊</button>
       <button class="iconbtn" id="prev" aria-label="السابق" type="button">‹</button>
       <button class="iconbtn" id="next" aria-label="التالي" type="button">›</button>
     </div>
@@ -449,7 +478,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
       <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">النحو — باب المنادى</span><h1>باب المنادى</h1><p class="lead">النداء أسلوبٌ ننادي به من نقصده؛ لنَلفت نظره أو نستدعيه.</p>
   <p>والاسم الذي يقع بعد حرف النداء يُسمَّى <b>المنادى</b>.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
 <section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">التعريف</span><h2>تعريف المنادى</h2><p><b>المنادى</b>: اسمٌ يقع بعد حرف نداء.</p>
-  <p>مثال: «يا مُحَمَّدُ». فـ«محمد» اسمٌ وقع بعد «يا»، فهو منادى.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>مثال: «يا مُحَمَّدُ». فـ«محمد» اسمٌ وقع بعد «يا»، فهو منادى.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">ما المنادى؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>اسمٌ يقع بعد حرف نداء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعلٌ يقع بعد حرف جر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>اسمٌ يقع بعد فعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حرفٌ يقع في أول الكلام</span></button>
@@ -459,11 +488,19 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </div><div class="actions"><button class="btn hidden" data-next>أحرف النداء ←</button></div></div></div></section>
 <section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">أحرف النداء</span><h2>أحرف النداء خمسة</h2><p>أحرف النداء خمسة، وهي: <b>(يا)</b>، و<b>(الهمزة)</b>، و<b>(أيا)</b>، و<b>(أي)</b>، و<b>(هيا)</b>.</p>
   <p>ومثالها في اسمٍ واحد: «يا مُحَمَّدُ، أَمُحَمَّدُ، أَمُحَمَّدًا، أَيَا مُحَمَّدُ، أَيْ مُحَمَّدُ، هَيَا مُحَمَّدُ».</p>
-  <p>و<b>(يا)</b> حرفُ نداءٍ مبنيٌّ على السكون، لا محلَّ له من الإعراب.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>و<b>(يا)</b> حرفُ نداءٍ مبنيٌّ على السكون، لا محلَّ له من الإعراب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">كم عددُ أحرف النداء؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خمسة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ثلاثة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أربعة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ستة</span></button>
     </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz qorder" data-quiz data-type="order" data-fb="ترتيب صحيح ✓">
+    <p class="qt">رتّب أحرف النداء الخمسة على ترتيب الكتاب.</p>
+    <div class="orderlist" data-order>
+      <button class="chip" type="button" data-correct="0"><span class="grip" aria-hidden="true">⠿</span><span class="ct">يا</span></button><button class="chip" type="button" data-correct="1"><span class="grip" aria-hidden="true">⠿</span><span class="ct">الهمزة</span></button><button class="chip" type="button" data-correct="2"><span class="grip" aria-hidden="true">⠿</span><span class="ct">أيا</span></button><button class="chip" type="button" data-correct="3"><span class="grip" aria-hidden="true">⠿</span><span class="ct">أي</span></button><button class="chip" type="button" data-correct="4"><span class="grip" aria-hidden="true">⠿</span><span class="ct">هيا</span></button>
+    </div>
+    <div class="actions"><button class="btn teal" type="button" data-check-order>تحقق من الترتيب</button></div>
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>أمثلتها ←</button></div></div></div></section>
@@ -471,7 +508,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   <p><b>(الهمزة):</b> «أَبَنَيَّ لَا تَجْزَعِي كُلُّ الْأَنَامِ إِلَى ذَهَابِ».</p>
   <p><b>(أيا):</b> «أَيَا عَجَبًا كَيْفَ يُعْصَى الْإِلَهُ أَمْ كَيْفَ يَجْحَدُهُ الْجَاحِدُ!».</p>
   <p><b>(أي):</b> «أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي».</p>
-  <p><b>(هيا):</b> «هَيَا أُمَّ عَمْرٍو، هَلْ لَيَ الْيَوْمَ عِنْدَكُمْ»، و«بِفَيَّةِ أَبْصَارِ الْأُشَّاءِ سَبِيلُ».</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p><b>(هيا):</b> «هَيَا أُمَّ عَمْرٍو، هَلْ لَيَ الْيَوْمَ عِنْدَكُمْ»، و«بِفَيَّةِ أَبْصَارِ الْأُشَّاءِ سَبِيلُ».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">في قوله: «أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي» حرفُ النداء هو:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أي</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>يا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>هيا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أيا</span></button>
@@ -480,17 +517,26 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     
   </div><div class="actions"><button class="btn hidden" data-next>نوعا المنادى ←</button></div></div></div></section>
 <section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">التقسيم</span><h2>نوعا المنادى</h2><p><b>النوع الأول:</b> ما كان اسمًا واحدًا يدلُّ على معيَّن، فهو يُبنى على ما يُرفع به.</p>
-  <p><b>النوع الثاني:</b> ما سوى ذلك، وهو معربٌ منصوب.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p><b>النوع الثاني:</b> ما سوى ذلك، وهو معربٌ منصوب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">المنادى في «يا مُحَمَّدُ» يُعرب:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى مبنيٌّ على الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مبتدأٌ مرفوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فاعلٌ مرفوع</span></button>
     </div>
     <div class="fb" hidden></div>
     
+  </div><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
+    <p class="qt">وصّل كل نوع بحكمه.</p>
+    <div class="matchwrap">
+      <div class="mcol" data-side="l"><button class="mchip" type="button" data-side="l" data-pair="0"><span class="ct">النوع الأول: اسمٌ واحدٌ يدلُّ على معيَّن</span></button><button class="mchip" type="button" data-side="l" data-pair="1"><span class="ct">النوع الثاني: ما سوى ذلك</span></button></div>
+      <div class="mcol" data-side="r"><button class="mchip" type="button" data-side="r" data-pair="0"><span class="ct">مبنيٌّ على ما يُرفع به في محلِّ نصب</span></button><button class="mchip" type="button" data-side="r" data-pair="1"><span class="ct">معربٌ منصوب</span></button></div>
+    </div>
+    <div class="mprog">٠ من ٢</div>
+    <div class="fb" hidden></div>
+    
   </div><div class="actions"><button class="btn hidden" data-next>النوع الأول ←</button></div></div></div></section>
 <section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المفرد</h2><p><b>المفرد:</b> «يا مُحَمَّدُ»، «يا غَفَّارُ»، «يا اللهُ».</p>
   <p>الإعراب: منادى مبنيٌّ على الضمِّ في محلِّ نصب.</p>
-  <p>ومنه: «يا حاجُّ تَفَضَّلْ»، «يا طالبُ انتبه».</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>ومنه: «يا حاجُّ تَفَضَّلْ»، «يا طالبُ انتبه».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا حاجُّ تَفَضَّلْ» — علامةُ بناء المنادى هنا:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الضمُّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الواو</span></button>
@@ -499,7 +545,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="reveal" hidden><h3>صحيح</h3><p>المنادى المفرد يُبنى على الضمِّ في محلِّ نصب.</p></div>
   </div><div class="actions"><button class="btn hidden" data-next>المثنى والجمع ←</button></div></div></div></section>
 <section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المثنى والجمع</h2><p><b>المثنى:</b> «يا مُحَمَّدَانِ تَعَالَى»، «يا رَجُلَانِ اتَّقِيَا اللهَ» — منادى مبنيٌّ على الألف في محلِّ نصب.</p>
-  <p><b>الجمع:</b> «يا مُحَمَّدُونَ»، «يا مسلمون اتَّحِدُوا» — منادى مبنيٌّ على الواو في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الناس، وهم المسلمون.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p><b>الجمع:</b> «يا مُحَمَّدُونَ»، «يا مسلمون اتَّحِدُوا» — منادى مبنيٌّ على الواو في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الناس، وهم المسلمون.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا مسلمون اتَّحِدُوا» — المنادى مبنيٌّ على:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الواو في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الفتحة في محلِّ نصب</span></button>
@@ -509,7 +555,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </div><div class="actions"><button class="btn hidden" data-next>مثال من القرآن ←</button></div></div></div></section>
 <section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="badge">من القرآن</span><h2>﴿يَا جِبَالُ أَوِّبِي مَعَهُ﴾</h2><div class="ayah">﴿يَا جِبَالُ أَوِّبِي مَعَهُ وَالطَّيْرَ﴾<span class="src">سبأ: ١٠</span></div>
   <p>«جبالُ»: منادى مبنيٌّ على الضمة في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الجمادات، وهي الجبال.</p>
-  <p>ومثله: «يا طُلَّابُ اختبارُكم غدًا» — منادى مبنيٌّ على الضمة في محلِّ نصب، والمراد مجموعةٌ معيَّنة من الطلاب المخاطَبين.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>ومثله: «يا طُلَّابُ اختبارُكم غدًا» — منادى مبنيٌّ على الضمة في محلِّ نصب، والمراد مجموعةٌ معيَّنة من الطلاب المخاطَبين.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">إعراب «جبالُ» في الآية:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى مبنيٌّ على الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فاعلٌ مرفوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مفعولٌ به منصوب</span></button>
@@ -518,7 +564,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     
   </div><div class="actions"><button class="btn hidden" data-next>المعرفة والنكرة ←</button></div></div></div></section>
 <section class="screen" id="s8"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المعرفة المقصودة والنكرة المقصودة</h2><p>المنادى المعيَّن يشمل <b>المعرفة المقصودة</b>، مثل: «يا مُحَمَّدُ»، ومنها <b>العلم المفرد</b>: «يا زَيْدُ»، «يا هِنْدُ».</p>
-  <p>ويشمل <b>النكرة المقصودة</b> التي يُراد بها معيَّن، مثل: «يا رَجُلُ اتَّقِ اللهَ»، أي لرجلٍ بعينه.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>ويشمل <b>النكرة المقصودة</b> التي يُراد بها معيَّن، مثل: «يا رَجُلُ اتَّقِ اللهَ»، أي لرجلٍ بعينه.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا رَجُلُ اتَّقِ اللهَ» — نوعُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نكرةٌ مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نكرةٌ غير مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضاف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>شبيهٌ بالمضاف</span></button>
@@ -528,7 +574,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </div><div class="actions"><button class="btn hidden" data-next>النوع الثاني ←</button></div></div></div></section>
 <section class="screen" id="s9"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>ما كان أكثر من اسم</h2><p><b>أ- ما كان أكثر من اسم:</b> «يا عَبْدَ العَزِيزِ اطْلُبِ العِلْمَ»، «يا غَفَّارَ الذُّنُوبِ»، «يا عَبْدَ اللهِ».</p>
   <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
-  <p>والسبب: «عبد العزيز» و«غفار الذنوب» و«عبد الله» مضافٌ ومضافٌ إليه، فصار المنادى أكثرَ من اسم.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>والسبب: «عبد العزيز» و«غفار الذنوب» و«عبد الله» مضافٌ ومضافٌ إليه، فصار المنادى أكثرَ من اسم.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا عَبْدَ العَزِيزِ» — إعرابُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>منادى مبنيٌّ على الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضافٌ إليه مجرور</span></button>
@@ -538,7 +584,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </div><div class="actions"><button class="btn hidden" data-next>أمثلة أخرى ←</button></div></div></div></section>
 <section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>أمثلة على المنادى المنصوب</h2><p>«يا حارِسَ المدرسةِ»، «يا عُمَّالَ المصنعِ» — منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
   <p>«يا صديقِي أخِي»، «يا مهندِسِي الشركةِ» — منادى منصوبٌ، وعلامةُ نصبه الياء.</p>
-  <p>ومنه: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا للطلاب».</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>ومنه: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا للطلاب».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا صديقِي أخِي» — علامةُ نصب المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الياء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الضمُّ</span></button>
@@ -548,7 +594,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </div><div class="actions"><button class="btn hidden" data-next>الشبيه بالمضاف ←</button></div></div></div></section>
 <section class="screen" id="s10b"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>الشبيه بالمضاف</h2><p><b>الشبيه بالمضاف:</b> اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيصير المنادى أكثرَ من اسم.</p>
   <p>مثل: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا أباه»، «يا محمودًا فعلُه»، «يا غَفَّارًا للذُّنُوبِ»، «يا كريمًا خلقُه»، «يا مَكْرُمًا للطلاب».</p>
-  <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا رَحِيمًا بالعبادِ» — إعرابُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضافٌ إليه مجرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>نعتٌ مرفوع</span></button>
@@ -557,7 +603,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     
   </div><div class="actions"><button class="btn hidden" data-next>الأسماء الخمسة ←</button></div></div></div></section>
 <section class="screen" id="s11"><div class="scroller"><div class="inner"><span class="badge">الأسماء الخمسة</span><h2>«أَخَا الدُّنْيَا»</h2><div class="ayah">أَخَا الدُّنْيَا أَرَى دُنْيَاكَ أَقْمَى<br>تُبَدِّلُ كُلَّ آنٍ إِهَابًا</div>
-  <p>«أخا»: منادى منصوبٌ، وعلامةُ نصبه الألفُ؛ لأنه من الأسماء الخمسة.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <p>«أخا»: منادى منصوبٌ، وعلامةُ نصبه الألفُ؛ لأنه من الأسماء الخمسة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«أَخَا» في البيت السابق منصوبٌ وعلامةُ نصبه:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الألف؛ لأنه من الأسماء الخمسة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة؛ لأنه مفرد</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الياء؛ لأنه مضاف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الضمُّ؛ لأنه منادى معيَّن</span></button>
@@ -568,17 +614,25 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 <section class="screen" id="s12"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>ما كان غير معيَّن</h2><p>والنوع الثاني يشمل ثلاثة: <b>الاسم المضاف</b>، و<b>الشبيه بالمضاف</b>، و<b>النكرة غير المقصودة</b>.</p>
   <p><b>ب- ما كان غير معيَّن:</b> «يا غافِلًا اذْكُرِ اللهَ»، «يا حاجًّا احفظ حَجَّك»، «يا طالبًا اجتهد في دروسك».</p>
   <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
-  <div class="ayah">يا طَالِبًا حَقًّا بِذِلَّةِ نَفْسِهِ<br>الذُّلُّ لَيْسَ يَدُلُّ الْمَقْدُورَا</div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <div class="ayah">يا طَالِبًا حَقًّا بِذِلَّةِ نَفْسِهِ<br>الذُّلُّ لَيْسَ يَدُلُّ الْمَقْدُورَا</div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">الفرقُ بين «يا طالبُ» و«يا طالبًا»:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الأول نكرةٌ مقصودة تُبنى، والثاني نكرةٌ غير مقصودة تُنصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الأول منصوبٌ والثاني مبنيٌّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لا فرق بينهما في الإعراب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الأول مضاف والثاني شبيهٌ بالمضاف</span></button>
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>صحيح</h3><p>«يا طالبُ» لطالبٍ معيَّن فنُبني على الضم. و«يا طالبًا» لغير معيَّن فنُعرب منصوبًا بالفتحة.</p></div>
+  </div><div class="quiz qorder" data-quiz data-type="order" data-fb="ترتيب صحيح ✓">
+    <p class="qt">رتّب أنواع النوع الثاني الثلاثة كما في الكتاب.</p>
+    <div class="orderlist" data-order>
+      <button class="chip" type="button" data-correct="0"><span class="grip" aria-hidden="true">⠿</span><span class="ct">الاسم المضاف</span></button><button class="chip" type="button" data-correct="1"><span class="grip" aria-hidden="true">⠿</span><span class="ct">الشبيه بالمضاف</span></button><button class="chip" type="button" data-correct="2"><span class="grip" aria-hidden="true">⠿</span><span class="ct">النكرة غير المقصودة</span></button>
+    </div>
+    <div class="actions"><button class="btn teal" type="button" data-check-order>تحقق من الترتيب</button></div>
+    <div class="fb" hidden></div>
+    
   </div><div class="actions"><button class="btn hidden" data-next>تنبيه: أي وأية ←</button></div></div></div></section>
 <section class="screen" id="s13"><div class="scroller"><div class="inner"><span class="badge">تنبيه</span><h2>نداء «أي» و«أية»</h2><p>نداء <b>(أي)</b> و<b>(أية)</b> داخلٌ في نداء النكرة المقصودة، فيُبنيان على الضم، و«ها» معهما حرفُ تنبيه.</p>
   <p>والاسم بعدهما <b>نعتٌ</b> إن كان مشتقًّا، و<b>عطفُ بيان</b> إن كان جامدًا.</p>
-  <div class="ayah">﴿يَا أَيُّهَا الرَّسُولُ﴾ (المائدة: ٤١، ٦٧) — ﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ﴾ (البقرة: ٢١) — ﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾ (الفجر: ٢٧)</div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  <div class="ayah">﴿يَا أَيُّهَا الرَّسُولُ﴾ (المائدة: ٤١، ٦٧) — ﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ﴾ (البقرة: ٢١) — ﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾ (الفجر: ٢٧)</div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">في ﴿يَا أَيُّهَا النَّاسُ﴾: «الناسُ» تُعرب:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>عطفَ بيانٍ مرفوعًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نعتًا منصوبًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضافًا إليه مجرورًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>منادى منصوبًا</span></button>
@@ -586,18 +640,27 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>صحيح</h3><p>«الناس» جامدٌ، فيكون عطفَ بيانٍ على «أي» المبنية على الضم. ومثله ﴿يَا أَيُّهَا الرَّسُولُ﴾ فـ«الرسول» جامدٌ، فيكون عطفَ بيانٍ مرفوعًا. وإن كان الاسم بعدهما مشتقًّا فهو نعتٌ مرفوع.</p></div>
   </div><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
-<section class="screen" id="s14"><div class="scroller"><div class="inner"><span class="badge">الخلاصة</span><h2>خريطة الباب</h2><p>المنادى اسمٌ بعد حرف نداء. فإن كان اسمًا واحدًا لمعيَّن فهو مبنيٌّ على ما يُرفع به في محلِّ نصب. وما سوى ذلك معربٌ منصوب.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+<section class="screen" id="s14"><div class="scroller"><div class="inner"><span class="badge">الخلاصة</span><h2>خريطة الباب</h2><p>المنادى اسمٌ بعد حرف نداء. فإن كان اسمًا واحدًا لمعيَّن فهو مبنيٌّ على ما يُرفع به في محلِّ نصب. وما سوى ذلك معربٌ منصوب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا مُحَمَّدَانِ» — إعرابُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مبنيٌّ على الألف في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مرفوعٌ بالواو</span></button>
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا عُمَّالَ المصنعِ» — إعرابُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مبنيٌّ على الواو</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مجرورٌ بالكسرة</span></button>
     </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
+    <p class="qt">وصّل كل مثال بما يُعرب به.</p>
+    <div class="matchwrap">
+      <div class="mcol" data-side="l"><button class="mchip" type="button" data-side="l" data-pair="0"><span class="ct">يا مُحَمَّدُ</span></button><button class="mchip" type="button" data-side="l" data-pair="1"><span class="ct">يا مُحَمَّدَانِ</span></button><button class="mchip" type="button" data-side="l" data-pair="2"><span class="ct">يا عَبْدَ العَزِيزِ</span></button><button class="mchip" type="button" data-side="l" data-pair="3"><span class="ct">يا صَدِيقِي أَخِي</span></button></div>
+      <div class="mcol" data-side="r"><button class="mchip" type="button" data-side="r" data-pair="0"><span class="ct">الضمُّ</span></button><button class="mchip" type="button" data-side="r" data-pair="1"><span class="ct">الألف</span></button><button class="mchip" type="button" data-side="r" data-pair="2"><span class="ct">الفتحة</span></button><button class="mchip" type="button" data-side="r" data-pair="3"><span class="ct">الياء</span></button></div>
+    </div>
+    <div class="mprog">٠ من ٤</div>
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>تمارين الكتاب ←</button></div></div></div></section>
@@ -618,15 +681,38 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 </div>
 <script>
 window.STEPS = [{"guide":"أنا «سراج». هذا الدرس في باب المنادى: ما هو، وما أحرف النداء، وما نوعاه، وكيف نُعرب كلَّ نوع.","caption":"نداء... واسمٌ يقع بعده"},{"guide":"التعريف قصير، لكنه مفتاح الباب كله.","caption":"المنادى: اسمٌ يقع بعد حرف نداء"},{"guide":"خمسة أحرف، وكلها تؤدي المعنى نفسه. احفظها بالترتيب.","caption":"يا — الهمزة — أيا — أي — هيا"},{"guide":"شاهد كل حرف في مثالٍ حقيقي.","caption":"من القرآن والشعر"},{"guide":"كل المنادى في العربية لا يخرج عن هذين النوعين.","caption":"قسمان: مبنيٌّ، ومعربٌ منصوب"},{"guide":"لاحظ: الاسم مفردٌ ومعيَّن، فبُني على الضم.","caption":"يا مُحَمَّدُ"},{"guide":"المثنى يُبنى على الألف، والجمع على الواو.","caption":"يا مُحَمَّدَانِ — يا مُحَمَّدُونَ"},{"guide":"انظر إلى الآية، ثم إلى إعرابها.","caption":"مجموعةٌ معيَّنة من الجمادات"},{"guide":"المنادى المعيَّن يشمل المعرفةَ المقصودة والنكرةَ المقصودة.","caption":"يا رَجُلُ اتَّقِ اللهَ"},{"guide":"هنا المنادى مضافٌ إلى غيره، فيُعرب منصوبًا.","caption":"يا عَبْدَ العَزِيزِ"},{"guide":"كل هذه الأمثلة منصوبة: بالفتحة في أكثرها، وبالياء في المضاف إلى ياء المتكلم.","caption":"مضافٌ إلى اسم"},{"guide":"اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيُنصب.","caption":"يا رَحِيمًا بالعبادِ"},{"guide":"إذا كان المنادى من الأسماء الخمسة، فنصبه بالألف.","caption":"منادى منصوبٌ بالألف"},{"guide":"النكرة غير المقصودة تُعرب منصوبةً.","caption":"يا غافِلًا اذْكُرِ اللهَ"},{"guide":"«أي» و«أية» داخلان في نداء النكرة المقصودة.","caption":"يا أيها الرسول — يا أيها الناس"},{"guide":"راجع الخريطة، ثم اختبر نفسك.","caption":"أربع نقاط تجمع الدرس"},{"guide":"هذه تمارين الباب كما وردت في الكتاب. اقرأها وتدرَّب على الإعراب.","caption":"من كتاب شرح النحو الصغير"}];
-window.MAX_STARS = 16;
+window.MAX_STARS = 20;
+window.LESSON_SLUG = "munada";
 </script>
 <script>
 (function(){
   "use strict";
-  var steps = window.STEPS;
+  var steps = window.STEPS || [];
   var total = steps.length;
   var cur = 0;
-  var stars = 0, maxStars = window.MAX_STARS;
+  var stars = 0, maxStars = window.MAX_STARS || 0;
+  var slug = window.LESSON_SLUG || (location.pathname.replace(/\/+$/,'').split('/').pop() || 'lesson');
+  var KEY = 'nahw1:' + slug;
+
+  /* ================= حفظ على الجهاز ================= */
+  var saved = {stars:0, solved:[], step:0, total:total, sound:true};
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object'){
+        if(typeof o.stars === 'number' && o.stars >= 0) saved.stars = Math.min(maxStars, o.stars);
+        if(Object.prototype.toString.call(o.solved) === '[object Array]') saved.solved = o.solved;
+        if(typeof o.step === 'number') saved.step = o.step;
+        if(o.sound === false) saved.sound = false;
+      }
+    }
+  }catch(e){}
+  function persist(patch){
+    if(patch){ for(var k in patch){ saved[k] = patch[k]; } }
+    saved.total = total;
+    try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
+  }
 
   var screens = [].slice.call(document.querySelectorAll('.screen'));
   var scenes  = [].slice.call(document.querySelectorAll('.scene'));
@@ -640,7 +726,49 @@ window.MAX_STARS = 16;
 
   function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
 
-  /* شرائح التقدم */
+  /* ================= الصوت ================= */
+  var soundOn = saved.sound !== false;
+  var actx = null;
+  function beep(kind){
+    if(!soundOn) return;
+    try{
+      if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+      if(actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime;
+      var notes = kind === 'good' ? [[660,0],[880,.085]]
+                : kind === 'bad'  ? [[190,0],[150,.1]]
+                : [[1180,0]];
+      notes.forEach(function(n){
+        var osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = kind === 'bad' ? 'triangle' : 'sine';
+        osc.frequency.value = n[0];
+        var s = t0 + n[1];
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.10 : 0.14, s + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + (kind === 'bad' ? 0.2 : 0.17));
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(s); osc.stop(s + 0.24);
+      });
+    }catch(e){}
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound(){
+    if(!soundBtn) return;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? 'الصوت شغّال — اضغط لكتمه' : 'الصوت مقفول — اضغط لتشغيله');
+    soundBtn.title = soundBtn.getAttribute('aria-label');
+  }
+  if(soundBtn){
+    paintSound();
+    soundBtn.addEventListener('click', function(){
+      soundOn = !soundOn; saved.sound = soundOn; persist(); paintSound();
+      if(soundOn) beep('tap');
+    });
+  }
+
+  /* ================= شرائح التقدم ================= */
   steps.forEach(function(s,i){
     var i2=document.createElement('i'); i2.setAttribute('data-i',i); seg.appendChild(i2);
   });
@@ -661,6 +789,7 @@ window.MAX_STARS = 16;
     return qs.every(function(q){ return q.getAttribute('data-solved')==='1'; });
   }
   function refreshNext(screen){
+    if(!screen) return;
     var b = screen.querySelector('[data-next]');
     if(b) b.classList.toggle('hidden', !solvedAll(screen));
   }
@@ -680,14 +809,16 @@ window.MAX_STARS = 16;
     capEl.style.display = steps[i].caption ? '' : 'none';
     paint(); refreshNext(screens[i]);
     var sc = screens[i].querySelector('.scroller'); if(sc) sc.scrollTop = 0;
+    saved.step = i; persist();
     try{ history.replaceState(null,'','#p'+i); }catch(e){}
   }
 
-  /* نجوم */
+  /* ================= النجوم ================= */
   function addStar(){
     stars = Math.min(maxStars, stars+1);
     starCount.textContent = String(stars);
     starsEl.classList.remove('bump'); void starsEl.offsetWidth; starsEl.classList.add('bump');
+    saved.stars = stars; persist();
   }
   function burst(el){
     var r = el.getBoundingClientRect();
@@ -704,31 +835,220 @@ window.MAX_STARS = 16;
     }
   }
 
-  /* اختيار من متعدد */
+  /* ================= إتمام سؤال ================= */
+  function solveQuiz(quiz){
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+    var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+    [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+    var qid = quiz.getAttribute('data-qid');
+    if(qid && saved.solved.indexOf(qid) < 0){ saved.solved.push(qid); }
+    addStar(); burst(quiz); beep('good');
+    refreshNext(quiz.closest('.screen'));
+  }
+  function failQuiz(quiz, msg){
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb bad'; fb.textContent = msg || 'مش صح. جرّب تاني.'; fb.hidden=false; }
+    beep('bad');
+  }
+
+  /* ================= تجهيز الأسئلة ================= */
+  var allQuizzes = [];
+  screens.forEach(function(scr, si){
+    [].forEach.call(scr.querySelectorAll('[data-quiz]'), function(q, qi){
+      q.setAttribute('data-qid', si + ':' + qi);
+      allQuizzes.push(q);
+    });
+  });
+
+  function orderList(quiz){ return quiz.querySelector('[data-order]'); }
+  function orderCorrect(list){
+    var kids = [].slice.call(list.children);
+    for(var i=0;i<kids.length;i++){ if(parseInt(kids[i].getAttribute('data-correct'),10) !== i) return false; }
+    return true;
+  }
+  function shuffleKids(col){
+    var kids = [].slice.call(col.children);
+    for(var i=kids.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = kids[i]; kids[i] = kids[j]; kids[j] = t;
+    }
+    kids.forEach(function(k){ col.appendChild(k); });
+  }
+
+  function tapChip(quiz, chip){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    var sel = list.querySelector('.chip.selected');
+    if(!sel){ chip.classList.add('selected'); beep('tap'); return; }
+    if(sel === chip){ chip.classList.remove('selected'); return; }
+    var mark = document.createElement('span');
+    sel.parentNode.insertBefore(mark, sel);
+    chip.parentNode.insertBefore(sel, chip);
+    mark.parentNode.insertBefore(chip, mark);
+    mark.remove();
+    sel.classList.remove('selected');
+    beep('tap');
+  }
+
+  function initOrder(quiz){
+    var list = orderList(quiz); if(!list) return;
+    if(quiz.getAttribute('data-solved')!=='1'){
+      var guard = 0;
+      do{ shuffleKids(list); guard++; }while(orderCorrect(list) && guard < 8);
+    }
+    [].forEach.call(list.querySelectorAll('.chip'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        if(e.pointerType === 'mouse' && e.button !== 0) return;
+        var sx = e.clientX, sy = e.clientY, moved = 0;
+        chip.classList.add('dragging');
+        try{ chip.setPointerCapture(e.pointerId); }catch(err){}
+        function move(ev){
+          moved = Math.max(moved, Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy));
+          if(moved < 6) return;
+          var kids = [].slice.call(list.children).filter(function(c){ return c !== chip; });
+          var y = ev.clientY, ref = null;
+          for(var i=0;i<kids.length;i++){
+            var r = kids[i].getBoundingClientRect();
+            if(y < r.top + r.height/2){ ref = kids[i]; break; }
+          }
+          if(ref !== chip.nextSibling){ list.insertBefore(chip, ref); }
+        }
+        function up(){
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', up);
+          chip.classList.remove('dragging');
+          if(moved < 6){ tapChip(quiz, chip); }
+          chip.setAttribute('data-moved','1');
+          setTimeout(function(){ chip.removeAttribute('data-moved'); }, 90);
+        }
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      chip.addEventListener('click', function(e){
+        if(e.detail === 0){ tapChip(quiz, chip); }   /* لوحة المفاتيح */
+      });
+    });
+  }
+
+  function matchPair(quiz, left, right){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    if(left.classList.contains('done') || right.classList.contains('done')) return;
+    if(left.getAttribute('data-pair') === right.getAttribute('data-pair')){
+      left.classList.remove('selected');
+      left.classList.add('done'); right.classList.add('done');
+      left.disabled = true; right.disabled = true;
+      beep('good');
+      var totalPairs = quiz.querySelectorAll('.mchip[data-side="l"]').length;
+      var donePairs  = quiz.querySelectorAll('.mchip[data-side="l"].done').length;
+      var mp = quiz.querySelector('.mprog');
+      if(mp) mp.textContent = ar(donePairs) + ' من ' + ar(totalPairs);
+      if(donePairs === totalPairs) solveQuiz(quiz);
+    } else {
+      beep('bad');
+      right.classList.add('wrong','shake'); left.classList.add('wrong');
+      var l = left;
+      setTimeout(function(){ right.classList.remove('wrong','shake'); l.classList.remove('wrong','selected'); }, 520);
+    }
+  }
+
+  function initMatch(quiz){
+    var rcol = quiz.querySelector('.mcol[data-side="r"]'); if(!rcol) return;
+    if(quiz.getAttribute('data-solved')!=='1') shuffleKids(rcol);
+    quiz.addEventListener('click', function(e){
+      var chip = e.target.closest && e.target.closest('.mchip');
+      if(!chip || quiz.getAttribute('data-solved')==='1') return;
+      var side = chip.getAttribute('data-side');
+      if(side === 'l'){
+        var sel = quiz.querySelector('.mchip[data-side="l"].selected');
+        if(sel === chip){ chip.classList.remove('selected'); return; }
+        if(sel) sel.classList.remove('selected');
+        chip.classList.add('selected'); beep('tap');
+        return;
+      }
+      var left = quiz.querySelector('.mchip[data-side="l"].selected');
+      if(!left){
+        chip.classList.add('shake');
+        setTimeout(function(){ chip.classList.remove('shake'); }, 430);
+        return;
+      }
+      matchPair(quiz, left, chip);
+    });
+    [].forEach.call(quiz.querySelectorAll('.mchip[data-side="l"]'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        var sx = e.clientX, sy = e.clientY;
+        function up(ev){
+          document.removeEventListener('pointerup', up);
+          if(Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy) < 12) return;
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          var t = el && el.closest && el.closest('.mchip[data-side="r"]');
+          if(t) matchPair(quiz, chip, t);
+        }
+        document.addEventListener('pointerup', up);
+      });
+    });
+  }
+
+  /* استرجاع اللي اتحل قبل كده */
+  function restore(){
+    allQuizzes.forEach(function(quiz){
+      var qid = quiz.getAttribute('data-qid');
+      if(saved.solved.indexOf(qid) < 0) return;
+      quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+      var fb = quiz.querySelector('.fb');
+      if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+      [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+      var ok = quiz.querySelector('.opt[data-ok="1"]'); if(ok) ok.classList.add('correct');
+      [].forEach.call(quiz.querySelectorAll('.mchip'), function(c){ c.classList.add('done'); });
+      var mp = quiz.querySelector('.mprog');
+      if(mp){ var n = quiz.querySelectorAll('.mchip[data-side="l"]').length; mp.textContent = ar(n) + ' من ' + ar(n); }
+      var list = orderList(quiz);
+      if(list){
+        [].slice.call(list.children).sort(function(a,b){ return (+a.getAttribute('data-correct')) - (+b.getAttribute('data-correct')); })
+          .forEach(function(c){ list.appendChild(c); });
+      }
+    });
+  }
+
+  /* ================= اختيار من متعدد ================= */
   document.addEventListener('click', function(e){
     var opt = e.target.closest && e.target.closest('.opt');
     if(!opt) return;
     var quiz = opt.closest('[data-quiz]');
     if(!quiz || quiz.getAttribute('data-solved')==='1') return;
-    var fb = quiz.querySelector('.fb');
-    var ok = opt.getAttribute('data-ok')==='1';
-    if(ok){
+    if(opt.getAttribute('data-ok')==='1'){
       opt.classList.add('correct');
-      quiz.classList.add('solved');
-      quiz.setAttribute('data-solved','1');
-      if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
-      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
-      [].forEach.call(quiz.querySelectorAll('.opt'), function(b){ b.disabled=true; });
-      addStar(); burst(quiz);
-      refreshNext(quiz.closest('.screen'));
+      solveQuiz(quiz);
     } else {
       opt.classList.add('wrong','shake'); opt.disabled=true;
       setTimeout(function(){ opt.classList.remove('shake'); }, 460);
-      if(fb){ fb.className='fb bad'; fb.textContent='مش دي الإجابة. فكّر تاني في القصص اللي شوفناها.'; fb.hidden=false; }
+      failQuiz(quiz, 'مش دي الإجابة. فكّر تاني في القصص اللي شوفناها.');
     }
   });
 
-  /* الاسم */
+  /* ================= تحقق من الترتيب ================= */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-check-order]');
+    if(!btn) return;
+    var quiz = btn.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    if(orderCorrect(list)){
+      list.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      list.classList.add('shake');
+      setTimeout(function(){ list.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'الترتيب لسه مش مظبوط. اسحب العنصر أو اضغط على عنصرين عشان تبدّل أماكنهم.');
+    }
+  });
+
+  /* ================= الاسم ================= */
   function norm(s){
     return String(s||'')
       .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
@@ -743,16 +1063,11 @@ window.MAX_STARS = 16;
     if(!nameQuiz || nameQuiz.getAttribute('data-solved')==='1') return;
     var v = norm(nameInput.value), fb = nameQuiz.querySelector('.fb');
     if(v==='المغيث' || v==='مغيث'){
-      nameQuiz.setAttribute('data-solved','1'); nameQuiz.classList.add('solved');
-      fb.className='fb good'; fb.textContent='إجابة صحيحة ✓'; fb.hidden=false;
-      nameQuiz.querySelector('.reveal').hidden=false;
       nameInput.disabled=true; document.getElementById('nameCheck').disabled=true;
-      addStar(); burst(nameQuiz);
-      refreshNext(nameQuiz.closest('.screen'));
+      solveQuiz(nameQuiz);
     } else {
       nameTries++;
-      fb.className='fb bad'; fb.textContent = v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.';
-      fb.hidden=false;
+      failQuiz(nameQuiz, v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.');
       if(nameTries>=2) nameHint.hidden=false;
     }
   }
@@ -761,27 +1076,19 @@ window.MAX_STARS = 16;
     nameInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkName(); } });
   }
 
-  /* المعنى */
+  /* ================= المعنى ================= */
   var meaningQuiz = document.querySelector('[data-meaningquiz]');
   if(document.getElementById('meaningCheck')){
     document.getElementById('meaningCheck').addEventListener('click', function(){
       if(!meaningQuiz || meaningQuiz.getAttribute('data-solved')==='1') return;
       var t = document.getElementById('meaningInput');
-      var fb = meaningQuiz.querySelector('.fb');
-      if(!fb){ fb=document.createElement('div'); fb.className='fb'; meaningQuiz.appendChild(fb); }
-      if(!t.value.trim()){
-        fb.className='fb bad'; fb.textContent='اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'; fb.hidden=false; return;
-      }
-      meaningQuiz.setAttribute('data-solved','1'); meaningQuiz.classList.add('solved');
-      meaningQuiz.querySelector('.reveal').hidden=false;
+      if(!t.value.trim()){ failQuiz(meaningQuiz, 'اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'); return; }
       t.disabled=true; document.getElementById('meaningCheck').disabled=true;
-      fb.className='fb good'; fb.textContent='تمام! شوف المعنى دلوقتي وقارنه بكلامك.'; fb.hidden=false;
-      addStar(); burst(meaningQuiz);
-      refreshNext(meaningQuiz.closest('.screen'));
+      solveQuiz(meaningQuiz);
     });
   }
 
-  /* التنقل */
+  /* ================= التنقل ================= */
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('[data-go],[data-next]');
     if(!t) return;
@@ -798,23 +1105,33 @@ window.MAX_STARS = 16;
     else if(e.key==='End') go(total-1);
   });
   document.addEventListener('click', function(e){
-    if(e.target.id==='restart'){ location.href = location.pathname + '#p0'; location.reload(); }
+    if(e.target.id==='restart'){
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      saved = {stars:0, solved:[], step:0, total:total, sound:soundOn};
+      location.href = location.pathname + '#p0'; location.reload();
+    }
   });
 
-  /* البدء */
-  starCount.textContent = '0';
+  /* ================= البدء ================= */
+  stars = Math.min(maxStars, saved.stars || 0);
+  starCount.textContent = String(stars);
+  allQuizzes.forEach(function(q){
+    if(q.getAttribute('data-type')==='order') initOrder(q);
+    else if(q.getAttribute('data-type')==='match') initMatch(q);
+  });
+  restore();
   var m = /^#p(\d+)$/.exec(location.hash);
   var qs = /[?&]step=(\d+)/.exec(location.search);
-  var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : 0);
+  var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : (saved.step||0));
   screens[start] ? null : start = 0;
   cur = -1; go(start);
+  persist({step:start});
 
   /* ============ فحص آلي ============ */
   if(/[?&]test=1/.test(location.search)){
     var out=[], fails=0;
     function log(ok,msg){ out.push((ok?'PASS ':'FAIL ')+msg); if(!ok) fails++; }
     window.onerror=function(msg){ out.push('ERROR '+msg); fails++; };
-    var starBefore = stars;
     for(var i=0;i<total;i++){
       go(i);
       var s = screens[i];
@@ -830,6 +1147,18 @@ window.MAX_STARS = 16;
           q.querySelector('button').click();
           log(q.getAttribute('data-solved')==='1','s'+i+' meaning accepted');
           log(!q.querySelector('.reveal').hidden,'s'+i+' meaning reveal shown');
+        } else if(q.getAttribute('data-type')==='order'){
+          var list=q.querySelector('[data-order]');
+          [].slice.call(list.children).sort(function(a,b){return (+a.getAttribute('data-correct'))-(+b.getAttribute('data-correct'));}).forEach(function(c){ list.appendChild(c); });
+          q.querySelector('[data-check-order]').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' order solved');
+        } else if(q.getAttribute('data-type')==='match'){
+          var ls=[].slice.call(q.querySelectorAll('.mchip[data-side="l"]'));
+          ls.forEach(function(l){
+            var r=q.querySelector('.mchip[data-side="r"][data-pair="'+l.getAttribute('data-pair')+'"]');
+            l.click(); r.click();
+          });
+          log(q.getAttribute('data-solved')==='1','s'+i+' match solved');
         } else {
           var wrong=q.querySelector('.opt[data-ok="0"]');
           if(wrong){ wrong.click(); log(wrong.disabled===true && q.getAttribute('data-solved')!=='1','s'+i+' wrong rejected'); }
@@ -848,7 +1177,6 @@ window.MAX_STARS = 16;
     log(stars===maxStars,'stars collected '+stars+'/'+maxStars);
     log(document.querySelectorAll('.screen.on').length===1,'one screen on');
     log(document.querySelectorAll('.scene.on').length===1,'one scene on');
-    // التنقل
     go(0); log(cur===0,'go(0)'); nextBtn.click(); log(cur===1,'next button');
     prevBtn.click(); log(cur===0,'prev button');
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'})); log(cur===1,'keyboard next');
