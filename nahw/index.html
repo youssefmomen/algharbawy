@@ -170,6 +170,16 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
 .card-lesson{min-height:190px}
 .card-lesson:first-child{border-color:rgba(244,193,75,.5);box-shadow:0 26px 60px rgba(244,193,75,.12)}
 
+/* تقدّم محفوظ على الجهاز */
+.card-lesson .prog{display:block;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 6px}
+.card-lesson .prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold2));transition:width .5s}
+.card-lesson .progtxt{display:block;font-family:var(--head);font-weight:600;font-size:12.5px;color:#8fa6bb}
+.card-lesson.started .progtxt{color:#ffd97a}
+.card-lesson.started{border-color:rgba(244,193,75,.35)}
+.card-lesson.done{border-color:rgba(61,220,151,.55)}
+.card-lesson.done .progtxt{color:#8ff0c2}
+.card-lesson.done .go::after{content:" ✓"}
+
 </style>
 
 </head>
@@ -183,14 +193,30 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
     </div>
   </header>
   <div class="hub-grid">
-<a class="card-lesson" href="./munada/">
+<a class="card-lesson" href="./munada/" data-slug="munada" data-total="17">
     <span class="num">باب المنادى — النحو</span>
     <h2>باب المنادى</h2>
     <p>تعريفه، وأحرف النداء الخمسة، ونوعاه: المبني والمعرب المنصوب، مع تمارين الكتاب.</p>
+    <span class="prog"><i></i></span>
+    <span class="progtxt">لسه ما بدأتش</span>
     <span class="go">ابدأ الدرس ←</span></a>
   </div>
   <p class="hub-foot">شرح النحو الصغير</p>
 </div>
-
+<script>
+(function(){
+  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+  [].forEach.call(document.querySelectorAll('[data-slug]'), function(card){
+    var d=null;
+    try{ d=JSON.parse(localStorage.getItem('nahw1:'+card.getAttribute('data-slug'))||'null'); }catch(e){}
+    if(!d || !d.solved || !d.solved.length) return;
+    var n=d.solved.length, t=d.total||parseInt(card.getAttribute('data-total'),10)||0;
+    var pct = t ? Math.round(n/t*100) : 0;
+    card.querySelector('.prog i').style.width = pct+'%';
+    card.querySelector('.progtxt').textContent = 'خلّصت ' + ar(n) + ' من ' + ar(t) + ' خطوة · ★ ' + ar(d.stars||0);
+    card.classList.add(pct>=100 ? 'done' : 'started');
+  });
+})();
+</script>
 </body>
 </html>
