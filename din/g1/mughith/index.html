@@ -303,7 +303,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <a class="brand" href="../" title="رجوع لدروس الوحدة الأولى"><span class="mark">&#10022;</span><span>من أسماء الله الحسنى</span></a>
     <div class="track">
       <div class="seg" id="seg"></div>
-      <div class="counter" id="counter">خطوة ١ من ٨</div>
+      <div class="counter" id="counter">خطوة ١ من ١٣</div>
     </div>
     <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
     <div class="navbtns">
@@ -442,7 +442,27 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <circle cx="300" cy="500" r="1.7" style="animation:drift 11s linear infinite"/>
   </g>
   </svg></div>
-<div class="scene" data-step="2"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أعماق البحر: حوت عظيم يسبح في الظلام، وفي جوفه نور">
+<div class="scene" data-step="2"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="سجن مظلم بقضبان حديدية ونور خفيف من نافذة صغيرة">
+  <defs>
+    <linearGradient id="mpBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05080f"/><stop offset="1" stop-color="#0d1a26"/></linearGradient>
+    <linearGradient id="mpWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mpBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d556b"/><stop offset=".5" stop-color="#22323f"/><stop offset="1" stop-color="#3d556b"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#mpBg)"/>
+  <rect x="520" y="120" width="120" height="150" rx="8" fill="#12212e"/>
+  <rect x="532" y="132" width="96" height="126" rx="4" fill="url(#mpWin)"/>
+  <path d="M532 258 L470 800 L660 800 L628 258 Z" fill="url(#mpWin)" opacity=".35"/>
+  <g fill="url(#mpBar)">
+    <rect x="150" y="200" width="16" height="600" rx="6"/><rect x="250" y="200" width="16" height="600" rx="6"/>
+    <rect x="350" y="200" width="16" height="600" rx="6"/><rect x="450" y="200" width="16" height="600" rx="6"/>
+    <rect x="110" y="190" width="360" height="18" rx="8"/>
+  </g>
+  <g fill="#7f97ab" opacity=".55">
+    <circle cx="300" cy="470" r="26"/><rect x="272" y="500" width="56" height="120" rx="20"/>
+  </g>
+  <g fill="#ffe9a8" opacity=".8"><circle cx="330" cy="330" r="3"/><circle cx="420" cy="420" r="2.4"/><circle cx="250" cy="600" r="2"/></g>
+  </svg></div>
+<div class="scene" data-step="3"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أعماق البحر: حوت عظيم يسبح في الظلام، وفي جوفه نور">
   <defs>
     <linearGradient id="sSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5f80"/><stop offset=".35" stop-color="#0d3550"/><stop offset=".75" stop-color="#061b2b"/><stop offset="1" stop-color="#020c14"/></linearGradient>
     <radialGradient id="sTop" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#a9e2ff" stop-opacity=".55"/><stop offset="1" stop-color="#a9e2ff" stop-opacity="0"/></radialGradient>
@@ -493,7 +513,28 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <circle cx="160" cy="620" r="3"/><circle cx="640" cy="660" r="2.6"/><circle cx="700" cy="540" r="2.2"/><circle cx="120" cy="420" r="2"/>
   </g>
   </svg></div>
-<div class="scene" data-step="3"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نار عظيمة في الليل، وفي وسطها إبراهيم عليه السلام والنار برد وسلام">
+<div class="scene" data-step="4"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أشعة نور تنزل من السماء على أرض مظلمة">
+  <defs>
+    <linearGradient id="mrBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070f"/><stop offset="1" stop-color="#0a1a26"/></linearGradient>
+    <radialGradient id="mrGlow" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mrBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mrSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123048"/><stop offset="1" stop-color="#061019"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#mrBg)"/>
+  <rect width="800" height="420" fill="url(#mrGlow)"/>
+  <g style="animation:beam 5s ease-in-out infinite">
+    <path d="M330 0 L190 560 L430 560 Z" fill="url(#mrBeam)" opacity=".5"/>
+    <path d="M470 0 L390 560 L620 560 Z" fill="url(#mrBeam)" opacity=".34"/>
+  </g>
+  <g fill="#fff6d0"><circle cx="340" cy="150" r="3.6" style="animation:drift 7s linear infinite"/><circle cx="455" cy="240" r="3" style="animation:drift 9s linear infinite"/><circle cx="395" cy="350" r="2.6" style="animation:drift 11s linear infinite"/></g>
+  <g fill="#fff" opacity=".6"><circle cx="110" cy="80" r="1.8"/><circle cx="690" cy="60" r="1.6"/><circle cx="740" cy="210" r="1.4"/></g>
+  <path d="M0 560 Q200 520 400 556 Q620 596 800 540 L800 800 L0 800 Z" fill="url(#mrSea)"/>
+  <path d="M0 560 Q200 520 400 556 Q620 596 800 540" fill="none" stroke="#ffe9a8" stroke-opacity=".3" stroke-width="2"/>
+  <g stroke="#ffe9a8" stroke-opacity=".45" stroke-width="3" fill="none">
+    <path d="M150 660 q40 -18 80 0 q40 18 80 0"/><path d="M430 700 q40 -18 80 0 q40 18 80 0"/>
+  </g>
+  </svg></div>
+<div class="scene" data-step="5"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نار عظيمة في الليل، وفي وسطها إبراهيم عليه السلام والنار برد وسلام">
   <defs>
     <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070512"/><stop offset=".5" stop-color="#1b0d22"/><stop offset=".85" stop-color="#37120f"/><stop offset="1" stop-color="#4d1a10"/></linearGradient>
     <linearGradient id="fOut" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ff8b2b"/><stop offset="1" stop-color="#ffd166" stop-opacity=".7"/></linearGradient>
@@ -543,7 +584,57 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <circle cx="470" cy="640" r="2" style="animation:rise 10.5s linear infinite"/>
   </g>
   </svg></div>
-<div class="scene" data-step="4"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ليلة بدر: قمر في السماء، وأضواء تنزل من السماء على أرض المعركة">
+<div class="scene" data-step="6"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نار عظيمة في الليل، وفي وسطها إبراهيم عليه السلام والنار برد وسلام">
+  <defs>
+    <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070512"/><stop offset=".5" stop-color="#1b0d22"/><stop offset=".85" stop-color="#37120f"/><stop offset="1" stop-color="#4d1a10"/></linearGradient>
+    <linearGradient id="fOut" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ff8b2b"/><stop offset="1" stop-color="#ffd166" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="fMid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1e"/><stop offset="1" stop-color="#ffd166" stop-opacity=".9"/></linearGradient>
+    <radialGradient id="fCool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#eafcff" stop-opacity=".98"/><stop offset=".45" stop-color="#8fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#63c2ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fBase" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".65"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fHalo" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff7a2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient>
+    <filter id="fSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#fSky)"/>
+  <g fill="#fff" opacity=".55">
+    <circle cx="110" cy="80" r="1.8"/><circle cx="280" cy="52" r="1.4"/><circle cx="520" cy="96" r="1.6"/><circle cx="690" cy="60" r="1.9"/><circle cx="740" cy="210" r="1.3"/><circle cx="70" cy="240" r="1.4"/>
+  </g>
+  <path d="M0 640 C 120 612 240 660 380 640 C 520 620 660 636 800 612 L800 800 L0 800 Z" fill="#150b10"/>
+  <ellipse cx="400" cy="690" rx="230" ry="70" fill="url(#fBase)"/>
+  <ellipse cx="400" cy="560" rx="360" ry="300" fill="url(#fHalo)" style="animation:glowPulse 5s ease-in-out infinite"/>
+  <g style="animation:flicker 2.4s ease-in-out infinite;transform-origin:400px 700px" filter="url(#fSoft)">
+    <path d="M110 700 C 132 640 158 618 166 556 C 182 592 198 612 208 644 C 214 570 246 498 276 452 C 286 520 306 546 320 588 C 332 500 366 428 396 382 C 406 470 426 500 440 542 C 456 464 496 402 526 366 C 532 450 556 480 576 522 C 592 572 622 600 642 642 C 662 682 686 700 690 700 Z" fill="url(#fOut)" opacity=".95"/>
+  </g>
+  <g style="animation:flicker 1.6s ease-in-out .25s infinite;transform-origin:400px 700px">
+    <path d="M176 700 C 196 652 218 632 224 584 C 240 616 254 634 262 664 C 270 594 302 534 326 498 C 336 556 356 580 366 616 C 378 546 406 490 432 458 C 442 530 460 556 472 592 C 488 530 516 484 542 458 C 548 526 566 552 580 588 C 596 632 618 656 632 700 Z" fill="url(#fMid)" opacity=".92"/>
+  </g>
+  <g style="animation:flicker 1.15s ease-in-out .1s infinite;transform-origin:400px 700px" opacity=".9">
+    <path d="M280 700 C 296 676 312 662 316 636 C 328 658 340 670 346 690 C 354 646 378 606 394 582 C 402 626 414 642 422 666 C 432 620 452 588 468 568 C 476 614 490 634 498 660 C 512 630 530 606 546 590 C 552 632 566 652 578 676 C 586 690 590 700 590 700 Z" fill="#ffe08a" opacity=".75"/>
+  </g>
+  <ellipse cx="400" cy="676" rx="300" ry="90" fill="url(#fBase)" opacity=".8"/>
+  <circle cx="400" cy="590" r="112" fill="url(#fCool)" style="animation:glowPulse 3.6s ease-in-out infinite"/>
+  <circle cx="400" cy="590" r="104" fill="none" stroke="#d8f6ff" stroke-opacity=".35" stroke-width="2"/>
+  <g transform="translate(400 620)">
+    <ellipse cx="0" cy="46" rx="28" ry="6" fill="#000" opacity=".35"/>
+    <path d="M-16 6 q16 -22 32 0 l8 44 q-24 11 -48 0 Z" fill="#eef9ff"/>
+    <circle cx="0" cy="-9" r="13" fill="#f7fdff"/>
+    <path d="M-14 -11 q14 -19 28 0 q-14 -6 -28 0" fill="#d7ecfb"/>
+    <path d="M-14 8 q-14 -14 -10 -32" stroke="#eef9ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M14 8 q14 -14 10 -32" stroke="#eef9ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#2b1408">
+    <rect x="290" y="686" width="220" height="16" rx="8" transform="rotate(-4 400 694)"/>
+    <rect x="300" y="706" width="210" height="15" rx="7" transform="rotate(3 400 712)"/>
+    <rect x="316" y="724" width="180" height="14" rx="7"/>
+  </g>
+  <g fill="#ffbe6b">
+    <circle cx="300" cy="560" r="3" style="animation:rise 6.5s linear infinite"/>
+    <circle cx="500" cy="590" r="2.6" style="animation:rise 8s linear infinite"/>
+    <circle cx="430" cy="520" r="2.2" style="animation:rise 9.5s linear infinite"/>
+    <circle cx="360" cy="600" r="2.4" style="animation:rise 7.5s linear infinite"/>
+    <circle cx="470" cy="640" r="2" style="animation:rise 10.5s linear infinite"/>
+  </g>
+  </svg></div>
+<div class="scene" data-step="7"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ليلة بدر: قمر في السماء، وأضواء تنزل من السماء على أرض المعركة">
   <defs>
     <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040917"/><stop offset=".5" stop-color="#102340"/><stop offset=".85" stop-color="#273a55"/><stop offset="1" stop-color="#3b4a60"/></linearGradient>
     <radialGradient id="bMoonGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
@@ -601,7 +692,65 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <g transform="translate(490 688)"><circle cx="0" cy="-28" r="9"/><path d="M-10 -18 q10 14 20 0 l5 38 q-15 7 -30 0 Z"/><path d="M7 -12 l14 -20" stroke="#0a0805" stroke-width="5"/></g>
   </g>
   </svg></div>
-<div class="scene" data-step="5"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="فجر على التلال: الشمس تشرق، طيور تعبر، ومسلم يدعو ربه">
+<div class="scene" data-step="8"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ليلة بدر: قمر في السماء، وأضواء تنزل من السماء على أرض المعركة">
+  <defs>
+    <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040917"/><stop offset=".5" stop-color="#102340"/><stop offset=".85" stop-color="#273a55"/><stop offset="1" stop-color="#3b4a60"/></linearGradient>
+    <radialGradient id="bMoonGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bDune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5a3c"/><stop offset="1" stop-color="#2c2318"/></linearGradient>
+    <linearGradient id="bDune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f20"/><stop offset="1" stop-color="#120e09"/></linearGradient>
+    <linearGradient id="bBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bSky)"/>
+  <circle cx="590" cy="150" r="150" fill="url(#bMoonGlow)"/>
+  <circle cx="590" cy="150" r="66" fill="#fff9e6"/>
+  <g fill="#e6d7b0" opacity=".35">
+    <circle cx="572" cy="132" r="11"/><circle cx="608" cy="170" r="8"/><circle cx="600" cy="126" r="5"/>
+  </g>
+  <g fill="#fff" opacity=".8">
+    <circle cx="90" cy="70" r="2"/><circle cx="200" cy="130" r="1.5"/><circle cx="330" cy="60" r="1.8"/><circle cx="450" cy="160" r="1.3"/>
+    <circle cx="740" cy="80" r="1.7"/><circle cx="60" cy="220" r="1.4"/><circle cx="260" cy="240" r="1.2"/><circle cx="700" cy="280" r="1.5"/>
+  </g>
+  <!-- أعمدة النور -->
+  <g style="animation:beam 5s ease-in-out infinite">
+    <path d="M250 150 L188 560 L318 560 Z" fill="url(#bBeam)" opacity=".6"/>
+    <path d="M400 110 L352 540 L478 540 Z" fill="url(#bBeam)" opacity=".45"/>
+    <path d="M545 160 L510 545 L620 545 Z" fill="url(#bBeam)" opacity=".35"/>
+  </g>
+  <g fill="#fff3c4">
+    <circle cx="255" cy="200" r="4" style="animation:drift 6s linear infinite"/>
+    <circle cx="405" cy="170" r="3.4" style="animation:drift 7.4s linear infinite"/>
+    <circle cx="548" cy="215" r="3" style="animation:drift 8.6s linear infinite"/>
+    <circle cx="330" cy="300" r="2.4" style="animation:drift 9.4s linear infinite"/>
+    <circle cx="470" cy="330" r="2.2" style="animation:drift 10.4s linear infinite"/>
+  </g>
+  <path d="M0 560 C 140 528 260 574 400 556 C 540 538 660 512 800 540 L800 800 L0 800 Z" fill="url(#bDune1)"/>
+  <path d="M0 650 C 160 620 320 664 480 640 C 620 620 720 646 800 634 L800 800 L0 800 Z" fill="url(#bDune2)"/>
+  <!-- خيام ورايات -->
+  <g fill="#0d0b07" opacity=".95">
+    <path d="M110 596 l34 -46 l34 46 z"/><path d="M186 604 l28 -38 l28 38 z"/><path d="M250 596 l26 -34 l26 34 z"/>
+    <path d="M540 596 l34 -46 l34 46 z"/><path d="M616 604 l28 -38 l28 38 z"/><path d="M680 596 l26 -34 l26 34 z"/>
+  </g>
+  <g stroke="#d8c9a6" stroke-width="3" opacity=".85">
+    <line x1="144" y1="524" x2="144" y2="586"/><line x1="586" y1="524" x2="586" y2="586"/>
+  </g>
+  <g fill="#e8dcc0" opacity=".9">
+    <path d="M144 524 l30 15 l-30 15 z"/><path d="M586 524 l-30 15 l30 15 z"/>
+  </g>
+  <!-- رماح في المقدمة -->
+  <g stroke="#191510" stroke-width="6" stroke-linecap="round" opacity=".9">
+    <line x1="70" y1="700" x2="96" y2="600"/><line x1="140" y1="712" x2="156" y2="612"/><line x1="720" y1="700" x2="700" y2="600"/>
+  </g>
+  <g fill="#c9bda4" opacity=".8">
+    <path d="M96 600 l10 -22 l4 22 z"/><path d="M156 612 l8 -20 l4 20 z"/><path d="M700 600 l-4 -22 l-10 22 z"/>
+  </g>
+  <!-- مجاهدون في المقدمة -->
+  <g fill="#0a0805">
+    <g transform="translate(330 690)"><circle cx="0" cy="-30" r="10"/><path d="M-11 -20 q11 16 22 0 l6 40 q-17 8 -34 0 Z"/><path d="M8 -14 l16 -22" stroke="#0a0805" stroke-width="5"/></g>
+    <g transform="translate(410 700)"><circle cx="0" cy="-30" r="10"/><path d="M-11 -20 q11 16 22 0 l6 42 q-17 8 -34 0 Z"/><path d="M-8 -14 l-16 -22" stroke="#0a0805" stroke-width="5"/></g>
+    <g transform="translate(490 688)"><circle cx="0" cy="-28" r="9"/><path d="M-10 -18 q10 14 20 0 l5 38 q-15 7 -30 0 Z"/><path d="M7 -12 l14 -20" stroke="#0a0805" stroke-width="5"/></g>
+  </g>
+  </svg></div>
+<div class="scene" data-step="9"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="فجر على التلال: الشمس تشرق، طيور تعبر، ومسلم يدعو ربه">
   <defs>
     <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset=".34" stop-color="#33406e"/><stop offset=".6" stop-color="#9c6a72"/><stop offset=".78" stop-color="#e79a63"/><stop offset="1" stop-color="#f7c983"/></linearGradient>
     <radialGradient id="dSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#ffd782"/><stop offset="1" stop-color="#ffb45e"/></radialGradient>
@@ -654,20 +803,27 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <circle cx="480" cy="660" r="1.6" style="animation:drift 9s linear infinite"/>
   </g>
   </svg></div>
-<div class="scene" data-step="6"><div class="art"><div class="map"><div class="mapline"></div>
+<div class="scene" data-step="10"><div class="art"><div class="map"><div class="mapline"></div>
   <div class="node"><span class="ic">⛲</span><span>يوسف في الجُبّ<em>مفيش حد شايفه... والله أنقذه</em></span></div>
   <div class="node"><span class="ic">🐋</span><span>يونس في بطن الحوت<em>نداء في الظلمة... والله استجاب</em></span></div>
   <div class="node"><span class="ic">🔥</span><span>إبراهيم في النار<em>بردًا وسلامًا بأمر الله</em></span></div>
   <div class="node"><span class="ic">⚔</span><span>المسلمون في بدر<em>ألف من الملائكة مُردفين</em></span></div>
   <div class="node"><span class="ic">🌅</span><span>دعاء الصباح والمساء<em>استغثاة في كل شأن</em></span></div>
 </div></div></div>
-<div class="scene" data-step="7"><div class="halo-art"><div class="rings"></div><div class="rings"></div><div class="rings"></div>
+<div class="scene" data-step="11"><div class="halo-art"><div class="rings"></div><div class="rings"></div><div class="rings"></div>
   <div class="rays"></div>
   <div style="position:relative;z-index:3;text-align:center">
     <p class="sub" style="font-family:var(--head);font-weight:600;color:#dbe9f6;margin:0">الاسم الذي جمعته من القصص</p>
     <div class="big-name">المُغيث</div>
     <p class="sub" style="font-family:var(--head);font-weight:600;color:#dbe9f6;margin:0">من أسماء الله الحسنى التي تفيض بالرحمة واللطف</p>
   </div></div></div>
+<div class="scene" data-step="12"><div class="chart-art"><svg viewBox="0 0 600 600" role="img" aria-label="خريطة نجوم تربط بين المشاهد الخمسة">
+  <g stroke="rgba(244,193,75,.45)" stroke-width="2" fill="none" stroke-dasharray="6 7"><path d="M120 420 L210 300 L330 350 L420 200 L500 260"/></g>
+  <g fill="#ffd97a"><circle cx="120" cy="420" r="9"/><circle cx="210" cy="300" r="7"/><circle cx="330" cy="350" r="8"/><circle cx="420" cy="200" r="7"/><circle cx="500" cy="260" r="9"/></g>
+  <g fill="rgba(255,217,122,.18)"><circle cx="120" cy="420" r="24"/><circle cx="330" cy="350" r="22"/><circle cx="500" cy="260" r="24"/></g>
+  <g font-family="Tajawal,sans-serif" font-size="20" fill="#dbe9f6" text-anchor="middle"><text x="120" y="470">الجُبّ</text><text x="210" y="270">الحوت</text><text x="330" y="400">النار</text><text x="420" y="170">بدر</text><text x="500" y="310">الدعاء</text></g>
+  <text x="310" y="520" font-family="Tajawal,sans-serif" font-size="26" fill="#ffd97a" text-anchor="middle" font-weight="700">وفي كلها... إغاثة الله</text>
+</svg></div></div>
       <div class="guide">
         <svg class="buddy" viewBox="0 0 60 84" aria-hidden="true">
           <defs><radialGradient id="buddyGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff4cc"/><stop offset="1" stop-color="#f4c14b"/></radialGradient></defs>
@@ -679,75 +835,94 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
           <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
           <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
         </svg>
-        <div class="bubble" id="guideText">أنا «سراج»، هبقى معاك في الرحلة دي. خمس مشاهد، وفي كل واحد هنسأل سؤال واحد: مين اللي أنقذ؟</div>
+        <div class="bubble" id="guideText">أنا «سراج»، هبقى معاك في الرحلة دي. خمس قصص صغيرة، وفي كل واحدة هنسأل سؤال واحد: مين اللي أنقذ؟</div>
       </div>
       <div class="cap" id="capText">سماء الليل... وهنا تبدأ الحكاية</div>
     </div>
     <div class="panel">
-      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">الوحدة الأولى — الدرس الأول</span><h1>من أسماء الله الحسنى</h1><p class="lead">محمد كان قاعد بيتفرج على برنامج اسمه «من أسماء الله الحسنى». الحلقة كانت بتتكلم عن اسم من أسماء ربنا، وبتشرح رحمته بعباده.</p>
-  <p>اللي سمعه عجبه، فقام حكاه لأبوه وأمه. فقال له أبوه: لو عايز تفهم الاسم ده صح، اقرا قصص الأنبياء؛ لأنهم عدّوا بأوقات صعبة جدًا، وفي الآخر جت إغاثة ربنا وحوّلت التعب لخير كبير.</p>
-  <p>يعني زي ما تكون قافل عليك في أوضة ضلمة، وبعد شوية يجي حد يفتحلك النور. ده اللي ربنا بيعمله مع عباده.</p>
-  <div class="quiz" style="border-color:rgba(57,210,192,.45)">
-    <p class="qt" style="margin:0">في الرحلة دي هنمشي مع القصص واحدة واحدة. في كل مشهد هنشوف موقفًا صعبًا، ونسأل: <strong>مين اللي أنقذ؟</strong> وفي آخر الرحلة هتكتشف الاسم بنفسك.</p>
-  </div><div class="actions"><button class="btn" data-go="1">يلا نبدأ الرحلة ←</button></div></div></div></section>
-<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">المشهد الأول</span><h2>في ظلمة الجُبّ</h2><p>يوسف عليه السلام كان أقرب ولد لقلب أبوه. وفي يوم اتشد من حضن أبوه، ولقى نفسه لوحده في بئر ضلمة (البئر = حفرة عميقة فيها مية). وبعدها اتباع عبد، واتحط في السجن وهو ما عملش حاجة.</p>
-  <p>يعني نزل من أعلى مكان في قلب أبوه لأصعب مكان ممكن. ومع كل ده ما فقدش ثقته في ربنا، وفضل مستني الفرج.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">الوحدة الأولى — الدرس الأول</span><h1>من أسماء الله الحسنى</h1><p class="lead">محمد كان بيتفرج على برنامج اسمه «من أسماء الله الحسنى». الحلقة كانت بتتكلم عن اسم من أسماء ربنا.</p>
+  <p>اللي سمعه عجبه، فحكاه لأبوه. فقال له أبوه: لو عايز تفهم الاسم ده صح، اقرا قصص الأنبياء.</p><div class="actions"><button class="btn" data-go="1">يلا نبدأ ←</button></div></div></div></section>
+<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">القصة الأولى</span><h2>في ظلمة الجُبّ</h2><p>يوسف عليه السلام كان أقرب ولد لقلب أبوه. وفي يوم اتشد من حضنه، ولقى نفسه لوحده في بئر ضلمة (البئر = حفرة عميقة فيها مية).</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">يوسف في ظلمة الجُبّ، مفيش حد شايفه ولا سامع صوته. مين اللي قدر ينقذه؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>إخوته اللي رموه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>القافلة اللي عدَّت بالصدفة</span></button><button class="opt" type="button" data-ok="1"><span class="k">C</span><span>الله</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح — الله</h3><p>إخوته هم اللي رموه في الجُبّ، والقافلة شافته بالصدفة. لكن اللي أنقذه فعلًا، وأخرجه من ظلمة الجُبّ، هو الله وحده.</p></div>
-  </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    
+  </div><div class="actions"><button class="btn hidden" data-next>كمّل القصة ←</button></div></div></div></section>
+<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">القصة الأولى</span><h2>واثق في ربنا مهما حصل</h2><p>بعد البئر، يوسف اتباع عبدًا، واتحط في السجن وهو ما عملش حاجة.</p>
+  <p>ومع كل ده ما فقدش ثقته في ربنا، وفضل مستني الفرج.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">وطوال سنين المحن دي، إيه اللي عمله يوسف؟</p>
     <div class="opts">
-      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>فقد ثقته بالله</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>ظلَّ متمسكًا بحبل الأمل وواثقًا في ربه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>يئس واستسلم</span></button>
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>فقد ثقته بالله</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>ظلَّ متمسكًا بحبل الأمل واثقًا في ربه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>يئس واستسلم</span></button>
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>أحسنت</h3><p>وجت إغاثة ربنا في ميعادها: طلعه الله من ظلمات الابتلاء لنور العِزّة والمُلك.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المشهد التالي ←</button></div></div></div></section>
-<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">المشهد الثاني</span><h2>في بطن الحوت</h2><p>يونس عليه السلام لقى نفسه في ضلمة فوق ضلمة: في أعماق بحر عالي الموج، وجوّه حوت كبير، وفي الليل. بعيد عن الدنيا كلها، مفيش حد يسمع صوته ولا إيد تمد له.</p>
-  <p>تخيّل إنك في أوضة مقفولة جواها أوضة تانية مقفولة، والدنيا كلها بعيدة عنك. كل حاجة كانت بتقول ده آخر الطريق، لكنه ما يئسش، وفضل متأكد إن ربنا قادر ينقذه.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  </div><div class="actions"><button class="btn hidden" data-next>القصة التانية ←</button></div></div></div></section>
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="badge">القصة الثانية</span><h2>في بطن الحوت</h2><p>يونس عليه السلام لقى نفسه في ضلمة فوق ضلمة: في أعماق بحر عالي الموج، وجوّه حوت كبير، وفي الليل.</p>
+  <p>بعيد عن الدنيا كلها. مفيش حد يسمع صوته ولا إيد تمد له.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">إيه اللي عمله يونس وهو في بطن الحوت؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>استسلم لليأس</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>أطلق نداءً صادقًا من أعماق قلبه إلى ربه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فضل يصرخ ويستنى حد يسمعه</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>نداء من أعماق القلب، مش صرخة يسمعها البشر.</p></div>
-  </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    
+  </div><div class="actions"><button class="btn hidden" data-next>النداء ←</button></div></div></div></section>
+<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">القصة الثانية</span><h2>نداء وصل السما</h2><p>يونس ما يئسش، وفضل متأكد إن ربنا قادر ينقذه. فنادى ربنا:</p>
+  <div class="ayah">﴿لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ﴾<span class="src">سورة الأنبياء: ٨٧</span></div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">كمّل دعاء يونس: ﴿لَا إِلَهَ إِلَّا أَنْتَ ...﴾</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>سبحانك إني كنت من الظالمين</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أستغفرك يا رب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحمد لله رب العالمين</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>تمام</h3><div class="ayah">﴿لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ﴾<span class="src">سورة الأنبياء: ٨٧</span></div><p>نداء ما سمعهوش حد من البشر، لكنه وصل للسما، فاستجاب ربنا له، وأمر الحوت إنه يلفظه على شاطئ الأمان؛ وده درس يفضل معانا: اللي يلجأ لربنا بقلب راجع ما يخذلهوش أبدًا، حتى لو الظلمات حواليه من كل ناحية.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المشهد التالي ←</button></div></div></div></section>
-<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="badge">المشهد الثالث</span><h2>النار التي صارت بردًا وسلامًا</h2><p>إبراهيم عليه السلام كلّم قومه عن ربنا، فمسكوه وقيّدوه ورموه في النار. ما كانش معاه حد يساعده، ولا طريقة ينجو بيها. فما كانش قدامه غير إنه يلجأ لربه.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <div class="reveal" hidden><h3>تمام</h3><p>النداء ده ما سمعهوش حد من البشر، لكنه وصل للسما، فاستجاب ربنا له، وأمر الحوت إنه يلفظه على شاطئ الأمان.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>القصة التالتة ←</button></div></div></div></section>
+<section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">القصة الثالثة</span><h2>النار التي صارت بردًا وسلامًا</h2><p>إبراهيم عليه السلام كلّم قومه عن ربنا، فمسكوه وقيّدوه ورموه في النار.</p>
+  <p>ما كانش معاه حد يساعده، ولا طريقة ينجو بيها. فما كانش قدامه غير إنه يلجأ لربه.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">إيه اللي حصل للنار لما ربنا أمرها؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>زاد لهبها</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>تحوَّلت إلى برد وسلام</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>انطفت لوحدها</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>فجاله غوث ربنا، وألسنة اللهب بقت برد وسلام.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المشهد التالي ←</button></div></div></div></section>
-<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">المشهد الرابع</span><h2>ليلة بدر</h2><p>وفي غزوة بدر، المسلمين كانوا قلة قدام جيش أكبر منهم بكتير، عدد وسلاح. الطرق اتقفلت في وشهم، فرفعوا إيديهم للسما ودعوا ربنا.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    
+  </div><div class="actions"><button class="btn hidden" data-next>إغاثة ربنا ←</button></div></div></div></section>
+<section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="badge">القصة الثالثة</span><h2>أمر ربنا للنار</h2><div class="ayah">﴿قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ﴾<span class="src">سورة الأنبياء: ٦٩</span></div>
+  <p>فجاله غوث ربنا، وألسنة اللهب بقت برد وسلام.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">مين اللي أنقذ إبراهيم من النار؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>قومه رجعوا في كلامهم</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>الله بأمره للنار</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>هرب قبل ما النار توصل له</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>القصة الرابعة ←</button></div></div></div></section>
+<section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="badge">القصة الرابعة</span><h2>ليلة بدر</h2><p>في غزوة بدر، المسلمين كانوا قلة قدام جيش أكبر منهم بكتير، عدد وسلاح.</p>
+  <p>الطرق اتقفلت في وشهم، فرفعوا إيديهم للسما ودعوا ربنا.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">إيه اللي عمله المسلمون لما اتقفلت الطرق؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>رفعوا إيديهم ودعوا ربنا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>استسلموا للعدو</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>استنوا حد يساعدهم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الوعد ←</button></div></div></div></section>
+<section class="screen" id="s8"><div class="scroller"><div class="inner"><span class="badge">القصة الرابعة</span><h2>ألف من الملائكة</h2><div class="ayah">﴿إِذْ تَسْتَغِيثُونَ رَبَّكُمْ فَاسْتَجَابَ لَكُمْ أَنِّي مُمِدُّكُمْ بِأَلْفٍ مِنَ الْمَلَائِكَةِ مُرْدِفِينَ﴾<span class="src">سورة الأنفال: ٩</span></div>
+  <p>في اللحظة اللي كان الهلاك فيها قريب، جت الإغاثة والتأييد والنصر من ربنا.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">ربنا وعدهم بإيه في الآية؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ألف من الملائكة مُردفين</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مطر غزير</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>انسحاب العدو</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><div class="ayah">﴿إِذْ تَسْتَغِيثُونَ رَبَّكُمْ فَاسْتَجَابَ لَكُمْ أَنِّي مُمِدُّكُمْ بِأَلْفٍ مِنَ الْمَلَائِكَةِ مُرْدِفِينَ﴾<span class="src">سورة الأنفال: ٩</span></div><p>في اللحظة اللي كان الهلاك فيها قريب، جت الإغاثة والتأييد والنصر من ربنا.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المشهد التالي ←</button></div></div></div></section>
-<section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">المشهد الخامس</span><h2>دعاء الصباح والمساء</h2><p>النبي ﷺ كان بيعلّم أصحابه إنهم يستغيثوا بربنا في كل حاجة، كبيرة أو صغيرة. ووصّى بنته فاطمة رضي الله عنها تقول الدعاء ده الصبح وبالليل:</p>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>القصة الخامسة ←</button></div></div></div></section>
+<section class="screen" id="s9"><div class="scroller"><div class="inner"><span class="badge">القصة الخامسة</span><h2>دعاء الصباح والمساء</h2><p>النبي ﷺ كان بيعلّم أصحابه إنهم يستغيثوا بربنا في كل حاجة، كبيرة أو صغيرة.</p>
   <div class="dua">«يا حَيُّ يا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ»<span class="src">رواه النسائي في السنن الكبرى</span></div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">الدعاء ده بيعلّمنا إيه؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نستغيث بالله في كل أمورنا، صغيرها وكبيرها</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نعتمد على نفسنا الأول</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الدعاء للشدائد الكبيرة بس</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>شوف الدعاء ده عميق قد إيه! ده لجوء كامل لربنا لما الأمور تتعقّد، واستغاثة باللي ما بيخيّبش اللي يلجأ له.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المحطة الأخيرة ←</button></div></div></div></section>
-<section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="badge">المحطة الأخيرة</span><h2>إيه اللي اتكرَّر في كل القصص؟</h2><p>عدّينا خمسة مشاهد: يوسف في البئر، ويونس في بطن الحوت، وإبراهيم في النار، والمسلمين في بدر، ودعاء النبي ﷺ. في كل مشهد كان في موقف صعب، وكل الأبواب اتقفلت... وبعدين ربنا أنقذ.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <div class="reveal" hidden><h3>صح</h3><p>شوف الدعاء ده عميق قد إيه! ده لجوء كامل لربنا لما الأمور تتعقّد.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>نجمع الحكاية ←</button></div></div></div></section>
+<section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="badge">المحطة الأخيرة</span><h2>إيه اللي اتكرَّر في كل القصص؟</h2><p>في كل قصة كان في موقف صعب، وكل الأبواب اتقفلت... وبعدين ربنا أنقذ.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">إيه الفكرة المشتركة بين كل القصص دي؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>الأبطال أنقذوا نفسهم بقوتهم</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>ربنا ينقذ عباده ويرحمهم وقت الشدة لما يلجأوا له</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحظ هو اللي أنقذهم</span></button>
@@ -765,11 +940,10 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <p class="qt">اكتب بكلماتك: إيه معنى الاسم ده؟ (مش مهم تكون إجابتك زي الكتاب، المهم تفهمها)</p>
     <textarea class="txt" id="meaningInput" placeholder="معنى الاسم عندي هو..."></textarea>
     <div class="actions"><button class="btn teal" id="meaningCheck" type="button">شوف المعنى</button></div>
-    <div class="reveal" hidden><h3>المعنى</h3><p>المغيث هو الذي ينقذ عباده حين تضيق بهم الدنيا، ويستجيب لمن انقطعت به الأسباب، ويُلهِم الصبر حين تشتد الكروب، ويبعث الفرج بعد الشدة حين يشعر الإنسان أن كل الأبواب قد أُغلقت، وأن لا ملجأ له إلا إلى الله، فتأتي إغاثة الله بلطفه الخفي، فتبدِّد المخاوف، وتفتح أبواب النجاة من حيث لا يحتسب.</p></div>
+    <div class="reveal" hidden><h3>المعنى</h3><p>المغيث هو الذي ينقذ عباده حين تضيق بهم الدنيا، ويستجيب لمن انقطعت به الأسباب، ويُلهِم الصبر حين تشتد الكروب، ويبعث الفرج بعد الشدة.</p></div>
   </div><div class="actions"><button class="btn hidden" data-next>اكشف الاسم ←</button></div></div></div></section>
-<section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="badge">الكشف</span><h2>الاسم الذي جمعته من القصص</h2><div class="card-block"><h3>معنى الاسم</h3><p>المغيث هو ربنا اللي بينقذ عباده لما الدنيا تضيق عليهم. هو اللي بيستجيب لللي خلصت أسبابه، وبيحط في قلبه صبر لما التعب يزيد، وبيجيب الفرج بعد الشدة لما الإنسان يحس إن كل الأبواب اتقفلت ومفيش ملجأ غير ربنا. ساعتها بتيجي إغاثة ربنا بلطف خفي، فتشيل الخوف وتفتح طرق النجاة من غير ما تكون حسبت.</p></div>
-  <div class="card-block"><h3>وإزاي إحنا نبقى جزءًا من إغاثة الله لعباده؟</h3><p>زي ما ربنا بيروي الأرض الناشفة بالمطر فتخضر، ربنا بيحط الرحمة في قلوب عباده عشان يعينوا بعض. تلاقي إيد بتطفي نار الحزن في قلب واحد زعلان، وكلمة حلوة بترجع الأمل لواحد زهق، ومعروف صغير بيشيل تعب واحد مبتلى. ربنا بيغيث الناس على إيديهم، وبيضاعف أجر اللي بيعمل خير، ويرفع قدر المحتاج، ويباركله في رزقه، ويغمره برحمته اللي ما لهاش حدود.</p></div>
-  <div class="quiz" style="border-color:rgba(57,210,192,.45)"><p class="qt" style="margin:0">حقًّا ما أعظم اسم الله المغيث! وما أحوجنا إلى الإيمان والتخلُّق به.</p></div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+<section class="screen" id="s11"><div class="scroller"><div class="inner"><span class="badge">الكشف</span><h2>الاسم الذي جمعته من القصص</h2><div class="card-block"><h3>معنى الاسم</h3><p>المغيث هو ربنا اللي بينقذ عباده لما الدنيا تضيق عليهم. هو اللي بيستجيب لللي خلصت أسبابه، وبيحط في قلبه صبر لما التعب يزيد، وبيجيب الفرج بعد الشدة لما الإنسان يحس إن كل الأبواب اتقفلت ومفيش ملجأ غير ربنا.</p></div>
+  <div class="card-block"><h3>وإزاي إحنا نبقى جزءًا من إغاثة الله لعباده؟</h3><p>زي ما ربنا بيروي الأرض الناشفة بالمطر فتخضر، ربنا بيحط الرحمة في قلوب عباده عشان يعينوا بعض. تلاقي إيد بتطفي نار الحزن في قلب واحد زعلان، وكلمة حلوة بترجع الأمل لواحد زهق.</p></div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">١) معنى اسم الله المغيث:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الذي يجيب دعاء الملهوف ويرفع عنه الكرب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>القوي العزيز</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الذي يعلم الغيب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الذي يُحيي ويُميت</span></button>
@@ -783,18 +957,19 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     </div>
     <div class="fb" hidden></div>
     
-  </div><h3>فكِّر وتأمَّل</h3>
+  </div><div class="actions"><button class="btn hidden" data-next>فكّر وتأمّل ←</button></div></div></div></section>
+<section class="screen" id="s12"><div class="scroller"><div class="inner"><span class="badge">آخر المحطات</span><h2>فكِّر وتأمَّل</h2><h3>فكِّر وتأمَّل</h3>
   <p>كيف ظهرت إغاثة الله في قصة سيدنا إبراهيم؟ وكيف تجلَّت في قصة يونس؟ وكيف يكون المسلم جزءًا من إغاثة الله لعباده؟</p>
   <h3>اكتب في كراستك</h3>
   <p>موقف من حياتك، أو من حياة غيرك، شعرت فيه بإغاثة الله. وابحث عن معنى كلمة «مُغيث» في القاموس، ثم اذكر دليلًا من القرآن أو من السنة على إغاثة الله لخلقه.</p>
   <div class="quiz" style="border-color:rgba(57,210,192,.45)"><p class="qt" style="margin:0">تحدَّث مع أسرتك عن مواقف بعض الأنبياء مع أقوامهم، والتي تُظهر معنى اسم الله المغيث.</p></div>
-  <p class="foot">التربية الدينية الإسلامية — الصف الأول الإعدادي — الوحدة الأولى</p><div class="actions"><button class="btn ghost" id="restart">↺ من الأول</button><button class="btn ghost" data-go="6">مراجعة الاستنتاج</button></div></div></div></section>
+  <p class="foot">التربية الدينية الإسلامية — الصف الأول الإعدادي — الوحدة الأولى</p><div class="actions"><button class="btn ghost" id="restart">↺ من الأول</button><button class="btn ghost" data-go="10">مراجعة الاستنتاج</button></div></div></div></section>
     </div>
   </main>
 </div>
 <script>
-window.STEPS = [{"guide":"أنا «سراج»، هبقى معاك في الرحلة دي. خمس مشاهد، وفي كل واحد هنسأل سؤال واحد: مين اللي أنقذ؟","caption":"سماء الليل... وهنا تبدأ الحكاية"},{"guide":"بص على القاع... مفيش حد شايفه ولا سامع صوته. فمين اللي قدر ينقذه؟","caption":"الجُبّ — في قلب الصحراء، في ظلام الليل"},{"guide":"تخيّل نفسك في مكان أضيق من ده، تحت المية، في الضلمة... إيه اللي عمله يونس؟","caption":"في أعماق البحر، في ظلام الليل الدامس"},{"guide":"النار ولّهت... وبعدين؟ شوف المشهد كويس قبل ما تختار.","caption":"قومه رموه في النار... فماذا حدث؟"},{"guide":"قلة صغيرة قدام جيش كبير... ومع ذلك كان في وعد من ربنا. تعرف هو إيه؟","caption":"قِلّة أمام جيش يفوقهم عددًا وعُدّة"},{"guide":"ده دعاء صغير بس معناه كبير. اقروه بهدوء... وبعدين جاوب.","caption":"كل صباح ومساء"},{"guide":"خمس مشاهد عدّيناها. بص على الخريطة... إيه الحاجة اللي اتكررت في كلها؟","caption":"خمسة مشاهد... واسم واحد"},{"guide":"شفت؟ إنت اللي وصلت للاسم بنفسك. وده معناه...","caption":""}];
-window.MAX_STARS = 12;
+window.STEPS = [{"guide":"أنا «سراج»، هبقى معاك في الرحلة دي. خمس قصص صغيرة، وفي كل واحدة هنسأل سؤال واحد: مين اللي أنقذ؟","caption":"سماء الليل... وهنا تبدأ الحكاية"},{"guide":"بص على القاع... مفيش حد شايفه ولا سامع صوته.","caption":"الجُبّ — حفرة في قلب الصحراء، في ظلام الليل"},{"guide":"نزل من أعلى مكان لأصعب مكان. تعرف عمل إيه؟","caption":"من البئر... للعبودية... للسجن"},{"guide":"تخيّل نفسك في مكان أضيق من ده، تحت المية، في الضلمة.","caption":"في أعماق البحر، في ظلام الليل الدامس"},{"guide":"كل حاجة كانت بتقول ده آخر الطريق. وبعدين؟","caption":"مسمعهوش حد... لكن ربنا سمعه"},{"guide":"النار ولّهت... وبعدين؟","caption":"قومه رموه في النار... فماذا حدث؟"},{"guide":"اقرا الآية بهدوء، وشوف ربنا عمل إيه.","caption":"أمر واحد... والنار بقت برد"},{"guide":"قلة صغيرة قدام جيش كبير. تعمل إيه في اللحظة دي؟","caption":"قِلّة أمام جيش يفوقهم عددًا وعُدّة"},{"guide":"ربنا وعدهم بإيه؟","caption":"الوعد اللي جالهم في اللحظة الحرجة"},{"guide":"ده دعاء صغير بس معناه كبير. اقروه بهدوء.","caption":"كل صباح ومساء"},{"guide":"بص على الخريطة... إيه الحاجة اللي اتكررت في كلها؟","caption":"خمس قصص... واسم واحد"},{"guide":"شفت؟ إنت اللي وصلت للاسم بنفسك.","caption":""},{"guide":"آخر حاجة: أسئلة الكتاب زي ما هي. خد وقتك.","caption":"الأنشطة على الكتاب"}];
+window.MAX_STARS = 14;
 </script>
 <script>
 (function(){
