@@ -340,6 +340,19 @@ ul.idx li b{color:var(--gold2)}
 
 @media (max-width:820px){ .guide{top:auto;bottom:14px} .art{padding:18px 18px 158px} .cap{bottom:106px} .scene-panel:has(.map){min-height:430px} }
 
+/* صور حقيقية تملأ لوحة المشهد */
+.ph{position:absolute;inset:0;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;top:10px;right:12px;z-index:2;padding:4px 10px;border-radius:99px;
+  background:rgba(4,14,22,.66);border:1px solid var(--line);font-family:var(--body);font-size:10.5px;
+  line-height:1.5;color:#d5e9f5;backdrop-filter:blur(6px);max-width:56%;text-align:center}
+.ph figcaption b{font-weight:600;color:#fff}
+@media (max-width:820px){ .ph img{object-position:50% 30%} }
+
+/* روابط داخل الدرس */
+.idx a{color:#6ee0d2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.idx a:hover{color:#ffe9a8}
+
 </style>
 
 </head>
@@ -385,95 +398,28 @@ ul.idx li b{color:var(--gold2)}
     <path d="M-52 -16 h34 M-52 -2 h34 M-52 12 h26 M18 -16 h34 M18 -2 h34 M18 12 h26" stroke="#9fc4dd" stroke-width="2" opacity=".8"/>
   </g>
   </svg></div>
-<div class="scene" data-step="1"><div class="art" style="gap:14px">
-    <svg viewBox="0 0 320 400" style="width:min(62%,330px);height:auto" role="img" aria-label="ميدالية ذهبية بشريط">
-    <defs>
-      <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bf7"/><stop offset="1" stop-color="#4b3fa8"/></linearGradient>
-      <linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39d2c0"/><stop offset="1" stop-color="#12796f"/></linearGradient>
-      <radialGradient id="md2" cx="38%" cy="28%" r="72%"><stop offset="0" stop-color="#fff8dd"/><stop offset=".55" stop-color="#f4c14b"/><stop offset="1" stop-color="#a97a1c"/></radialGradient>
-    </defs>
-    <path d="M118 8 L168 150 L130 168 L84 32 Z" fill="url(#rb1)"/>
-    <path d="M202 8 L152 150 L190 168 L236 32 Z" fill="url(#rb2)"/>
-    <circle cx="160" cy="258" r="96" fill="url(#md2)" stroke="#8a6218" stroke-width="5"/>
-    <circle cx="160" cy="258" r="78" fill="none" stroke="#7a5510" stroke-width="3" stroke-dasharray="5 9" opacity=".45"/>
-    <path d="M160 196 l14 34 h36 l-29 22 11 35 -32 -21 -32 21 11 -35 -29 -22 h36 z" fill="#7a5510" opacity=".82"/>
-    <text x="160" y="330" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-size="30" font-weight="700" fill="#6b4a0d" opacity=".9">نوبل</text>
-  </svg>
-    <div style="font-family:var(--head);font-weight:800;font-size:clamp(20px,2vw,30px);color:#ffeec2;text-align:center;line-height:1.7">جائزة نوبل</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(13px,1.2vw,17px);text-align:center;line-height:1.8">ميدالية تسلّمها زويل من جلالة ملك السويد</div>
-  </div></div>
-<div class="scene" data-step="2"><div class="art"><div class="map">
-    <div class="node"><span class="ic">١</span><span>ميلاده<em>١٩٤٦م — محافظة البحيرة</em></span></div>
-    <div class="node"><span class="ic">٢</span><span>تعليمه<em>الإسكندرية — بنسلفانيا</em></span></div>
-    <div class="node"><span class="ic">٣</span><span>إنجازه<em>جائزة نوبل في الكيمياء</em></span></div>
-    <div class="node"><span class="ic">٤</span><span>كتاباته<em>عصر العلم — الزمن — حوار الحضارات</em></span></div>
-    <div class="node"><span class="ic">٥</span><span>وفاته<em>٢٠١٦م</em></span></div>
-  </div></div></div>
+<div class="scene" data-step="1"><figure class="ph"><img src="img/zewail-2010.jpg" alt="صورة الدكتور أحمد زويل" style="object-position:50% 18%"><figcaption>صورة: <span dir="ltr">Simon Fraser University · CC BY 2.0</span></figcaption></figure></div>
+<div class="scene" data-step="2"><figure class="ph"><img src="img/zewail-1986.jpg" alt="صورة الدكتور أحمد زويل في بداية طريقه العلمي" style="object-position:50% 20%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
 <div class="scene" data-step="3"><div class="art"><div class="map">
     <div class="node"><span class="ic">١</span><span>حديث «زويل» عن مبدئه التي تسلّمها<em>الميدالية — إيزيس — أسرار الطبيعة</em></span></div>
     <div class="node"><span class="ic">٢</span><span>نظام الفمتوثانية المدهش<em>التقاويم الفلكية — الذرات والجزيئات</em></span></div>
     <div class="node"><span class="ic">٣</span><span>العلم في مصر منذ قديم الزمان<em>حضارة مصر — الأجيال الشابة</em></span></div>
   </div></div></div>
-<div class="scene" data-step="4"><div class="art" style="gap:14px">
-    <svg viewBox="0 0 320 400" style="width:min(62%,330px);height:auto" role="img" aria-label="ميدالية ذهبية بشريط">
-    <defs>
-      <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bf7"/><stop offset="1" stop-color="#4b3fa8"/></linearGradient>
-      <linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39d2c0"/><stop offset="1" stop-color="#12796f"/></linearGradient>
-      <radialGradient id="md2" cx="38%" cy="28%" r="72%"><stop offset="0" stop-color="#fff8dd"/><stop offset=".55" stop-color="#f4c14b"/><stop offset="1" stop-color="#a97a1c"/></radialGradient>
-    </defs>
-    <path d="M118 8 L168 150 L130 168 L84 32 Z" fill="url(#rb1)"/>
-    <path d="M202 8 L152 150 L190 168 L236 32 Z" fill="url(#rb2)"/>
-    <circle cx="160" cy="258" r="96" fill="url(#md2)" stroke="#8a6218" stroke-width="5"/>
-    <circle cx="160" cy="258" r="78" fill="none" stroke="#7a5510" stroke-width="3" stroke-dasharray="5 9" opacity=".45"/>
-    <path d="M160 196 l14 34 h36 l-29 22 11 35 -32 -21 -32 21 11 -35 -29 -22 h36 z" fill="#7a5510" opacity=".82"/>
-    <text x="160" y="330" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-size="30" font-weight="700" fill="#6b4a0d" opacity=".9">نوبل</text>
-  </svg>
-    <div style="font-family:var(--head);color:#ffeec2;font-size:clamp(14px,1.3vw,19px);text-align:center;line-height:1.9">الميدالية تبيّن الطبيعة على هيئة إيزيس<br><span style="color:#39d2c0;font-size:.9em">رمز الأمومة عند قدماء المصريين</span></div>
-  </div></div>
+<div class="scene" data-step="4"><figure class="ph"><img src="img/isis-philae.jpg" alt="نقش لإيزيس في معبد فيلة" style="object-position:50% 32%"><figcaption>صورة: <span dir="ltr">Mathildehamm · CC BY-SA 4.0</span></figcaption></figure></div>
 <div class="scene" data-step="5"><div class="art" style="gap:12px">
     <div style="font-family:var(--head);font-weight:800;font-size:clamp(15px,1.4vw,20px);color:#ffeec2;text-align:center">مفردات الفقرة الأولى</div>
     <div class="map" style="width:min(94%,520px)">
       <div class="node" style="animation-delay:0.05s"><span class="ic">١</span><span>نطاق<em>إطار</em></span></div><div class="node" style="animation-delay:0.13s"><span class="ic">٢</span><span>تبيِّن<em>تُظهر وتُوضح</em></span></div><div class="node" style="animation-delay:0.21s"><span class="ic">٣</span><span>هيئة<em>شكل وصورة</em></span></div><div class="node" style="animation-delay:0.29s"><span class="ic">٤</span><span>يرمز<em>يشير</em></span></div>
     </div>
   </div></div>
-<div class="scene" data-step="6"><div class="art" style="gap:14px">
-    <svg viewBox="0 0 400 300" style="width:min(88%,420px);height:auto">
-      <g fill="none" stroke="#39d2c0" stroke-width="2.5" opacity=".6">
-        <ellipse cx="200" cy="150" rx="130" ry="52" style="animation:orbit 20s linear infinite" transform-origin="200px 150px"/>
-        <ellipse cx="200" cy="150" rx="88" ry="118" style="animation:orbit 28s linear infinite" transform-origin="200px 150px"/>
-        <ellipse cx="200" cy="150" rx="118" ry="92" transform="rotate(30 200 150)" style="animation:orbit 34s linear infinite" transform-origin="200px 150px"/>
-      </g>
-      <circle cx="200" cy="150" r="18" fill="#ffe9a8"/>
-      <circle cx="330" cy="150" r="7" fill="#f4c14b"/>
-      <circle cx="200" cy="32" r="6" fill="#39d2c0"/>
-      <circle cx="120" cy="212" r="6" fill="#8b7bf7"/>
-    </svg>
-    <div style="font-family:var(--head);color:#ffeec2;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.9">نظام الفمتوثانية</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(13px,1.1vw,16px);text-align:center;line-height:1.8">أقصى إنجاز جوهري في العوالم المجهرية</div>
-  </div></div>
+<div class="scene" data-step="6"><figure class="ph"><img src="img/femtosecond-laser.jpg" alt="ليزر الفيمتوثانية في معمل جامعي" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">paul_houle · CC BY-SA 2.0</span></figcaption></figure></div>
 <div class="scene" data-step="7"><div class="art" style="gap:12px">
     <div style="font-family:var(--head);font-weight:800;font-size:clamp(15px,1.4vw,20px);color:#ffeec2;text-align:center">مفردات الفقرة الثانية</div>
     <div class="map" style="width:min(94%,520px)">
       <div class="node" style="animation-delay:0.05s"><span class="ic">١</span><span>عبقرية<em>تفوّق وبراعة لا مثيل لها</em></span></div><div class="node" style="animation-delay:0.13s"><span class="ic">٢</span><span>دفعَت<em>قدَّمت وحرَّكت</em></span></div><div class="node" style="animation-delay:0.21s"><span class="ic">٣</span><span>مضَت<em>مرَّت وذهبت</em></span></div><div class="node" style="animation-delay:0.29s"><span class="ic">٤</span><span>أقصى<em>أعلى وأكبر</em></span></div>
     </div>
   </div></div>
-<div class="scene" data-step="8"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أهرامات تحت سماء مليئة بالنجوم">
-  <defs>
-    <linearGradient id="egBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070f"/><stop offset=".6" stop-color="#0a1b28"/><stop offset="1" stop-color="#123246"/></linearGradient>
-    <linearGradient id="egP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6076"/><stop offset="1" stop-color="#08131c"/></linearGradient>
-  </defs>
-  <rect width="800" height="800" fill="url(#egBg)"/>
-  <g fill="#fff" opacity=".65"><circle cx="120" cy="120" r="2"/><circle cx="300" cy="80" r="1.7"/><circle cx="520" cy="140" r="1.5"/><circle cx="680" cy="90" r="1.9"/><circle cx="640" cy="260" r="1.4"/><circle cx="180" cy="260" r="1.3"/><circle cx="420" cy="220" r="1.2"/></g>
-  <circle cx="650" cy="170" r="46" fill="#fff6d8" opacity=".9"/>
-  <path d="M40 620 L260 430 L480 620 Z" fill="url(#egP)"/>
-  <path d="M360 620 L540 470 L720 620 Z" fill="url(#egP)" opacity=".85"/>
-  <path d="M520 620 L640 520 L760 620 Z" fill="url(#egP)" opacity=".7"/>
-  <rect y="618" width="800" height="182" fill="#07131d"/>
-  <g stroke="#f4c14b" stroke-width="3" opacity=".5" fill="none">
-    <path d="M120 720 q120 -40 240 0 q120 40 240 0"/>
-    <path d="M120 760 q120 -40 240 0 q120 40 240 0"/>
-  </g>
-  </svg></div>
+<div class="scene" data-step="8"><figure class="ph"><img src="img/pyramids.jpg" alt="أهرامات الجيزة" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Ricardo Liberato · CC BY-SA 2.0</span></figcaption></figure></div>
 <div class="scene" data-step="9"><div class="art" style="gap:12px">
     <div style="font-family:var(--head);font-weight:800;font-size:clamp(15px,1.4vw,20px);color:#ffeec2;text-align:center">مفردات الفقرة الثالثة</div>
     <div class="map" style="width:min(94%,520px)">
@@ -492,22 +438,7 @@ ul.idx li b{color:var(--gold2)}
       <div class="node" style="animation-delay:0.05s"><span class="ic">١</span><span>عبقرية<em>تفوّق وبراعة لا مثيل لها</em></span></div><div class="node" style="animation-delay:0.13s"><span class="ic">٢</span><span>دفعَت<em>قدَّمت وحرَّكت</em></span></div><div class="node" style="animation-delay:0.21s"><span class="ic">٣</span><span>مضَت<em>مرَّت وذهبت</em></span></div><div class="node" style="animation-delay:0.29s"><span class="ic">٤</span><span>أقصى<em>أعلى وأكبر</em></span></div>
     </div>
   </div></div>
-<div class="scene" data-step="12"><div class="art" style="gap:14px">
-    <svg viewBox="0 0 320 400" style="width:min(62%,330px);height:auto" role="img" aria-label="ميدالية ذهبية بشريط">
-    <defs>
-      <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bf7"/><stop offset="1" stop-color="#4b3fa8"/></linearGradient>
-      <linearGradient id="rb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39d2c0"/><stop offset="1" stop-color="#12796f"/></linearGradient>
-      <radialGradient id="md2" cx="38%" cy="28%" r="72%"><stop offset="0" stop-color="#fff8dd"/><stop offset=".55" stop-color="#f4c14b"/><stop offset="1" stop-color="#a97a1c"/></radialGradient>
-    </defs>
-    <path d="M118 8 L168 150 L130 168 L84 32 Z" fill="url(#rb1)"/>
-    <path d="M202 8 L152 150 L190 168 L236 32 Z" fill="url(#rb2)"/>
-    <circle cx="160" cy="258" r="96" fill="url(#md2)" stroke="#8a6218" stroke-width="5"/>
-    <circle cx="160" cy="258" r="78" fill="none" stroke="#7a5510" stroke-width="3" stroke-dasharray="5 9" opacity=".45"/>
-    <path d="M160 196 l14 34 h36 l-29 22 11 35 -32 -21 -32 21 11 -35 -29 -22 h36 z" fill="#7a5510" opacity=".82"/>
-    <text x="160" y="330" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-size="30" font-weight="700" fill="#6b4a0d" opacity=".9">نوبل</text>
-  </svg>
-    <div style="font-family:var(--head);color:#ffeec2;font-size:clamp(14px,1.3vw,19px);text-align:center;line-height:1.9">الميدالية تبيّن الطبيعة على هيئة إيزيس<br><span style="color:#39d2c0;font-size:.9em">رمز الأمومة عند قدماء المصريين</span></div>
-  </div></div>
+<div class="scene" data-step="12"><figure class="ph"><img src="img/isis-philae.jpg" alt="نقش لإيزيس في معبد فيلة" style="object-position:50% 32%"><figcaption>صورة: <span dir="ltr">Mathildehamm · CC BY-SA 4.0</span></figcaption></figure></div>
 <div class="scene" data-step="13"><div class="art" style="gap:12px">
     <div style="font-family:var(--head);font-weight:800;font-size:clamp(15px,1.4vw,20px);color:#ffeec2;text-align:center">مفردات الفقرة الأولى</div>
     <div class="map" style="width:min(94%,520px)">
@@ -520,23 +451,7 @@ ul.idx li b{color:var(--gold2)}
       <div class="node" style="animation-delay:0.05s"><span class="ic">١</span><span>تُلهم<em>تُرشد</em></span></div><div class="node" style="animation-delay:0.13s"><span class="ic">٢</span><span>تُحلِّم<em>تحفّز وتدفع</em></span></div>
     </div>
   </div></div>
-<div class="scene" data-step="15"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="أهرامات تحت سماء مليئة بالنجوم">
-  <defs>
-    <linearGradient id="egBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070f"/><stop offset=".6" stop-color="#0a1b28"/><stop offset="1" stop-color="#123246"/></linearGradient>
-    <linearGradient id="egP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d6076"/><stop offset="1" stop-color="#08131c"/></linearGradient>
-  </defs>
-  <rect width="800" height="800" fill="url(#egBg)"/>
-  <g fill="#fff" opacity=".65"><circle cx="120" cy="120" r="2"/><circle cx="300" cy="80" r="1.7"/><circle cx="520" cy="140" r="1.5"/><circle cx="680" cy="90" r="1.9"/><circle cx="640" cy="260" r="1.4"/><circle cx="180" cy="260" r="1.3"/><circle cx="420" cy="220" r="1.2"/></g>
-  <circle cx="650" cy="170" r="46" fill="#fff6d8" opacity=".9"/>
-  <path d="M40 620 L260 430 L480 620 Z" fill="url(#egP)"/>
-  <path d="M360 620 L540 470 L720 620 Z" fill="url(#egP)" opacity=".85"/>
-  <path d="M520 620 L640 520 L760 620 Z" fill="url(#egP)" opacity=".7"/>
-  <rect y="618" width="800" height="182" fill="#07131d"/>
-  <g stroke="#f4c14b" stroke-width="3" opacity=".5" fill="none">
-    <path d="M120 720 q120 -40 240 0 q120 40 240 0"/>
-    <path d="M120 760 q120 -40 240 0 q120 40 240 0"/>
-  </g>
-  </svg></div>
+<div class="scene" data-step="15"><figure class="ph"><img src="img/pyramids.jpg" alt="أهرامات الجيزة" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Ricardo Liberato · CC BY-SA 2.0</span></figcaption></figure></div>
 <div class="scene" data-step="16"><div class="art"><div class="map">
     <div class="node"><span class="ic">١</span><span>الميدالية وإيزيس<em>العلم يكشف أسرار الطبيعة</em></span></div>
     <div class="node"><span class="ic">٢</span><span>من التقاويم إلى الفمتوثانية<em>عبقرية العلم في السباق مع الزمن</em></span></div>
@@ -560,22 +475,22 @@ ul.idx li b{color:var(--gold2)}
           <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
           <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
         </svg>
-        <div class="bubble" id="guideText">أنا «ضياء». الدرس ده نصُّ استماعٍ للدكتور أحمد زويل. الطريقة: تقرا المثال، تجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.</div>
+        <div class="bubble" id="guideText">أنا «ضياء». الدرس ده نص استماع للدكتور أحمد زويل. الطريقة: تقرا المثال، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.</div>
       </div>
       <div class="cap" id="capText">كلمة أحمد زويل في يوم جائزة نوبل</div>
     </div>
     <div class="panel">
-      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">الوحدة الأولى · أنا مصري</span><span class="badge">نص الاستماع</span><h1><span class="stepnum">١</span>مصر مهد العلم</h1><p class="lead">هذا الدرس نصُّ استماعٍ عنوانه <b>«مصر مهد العلم»</b> للدكتور <b>أحمد زويل</b>.</p>
-  <p>وهو كلمةٌ ألقاها العالم المصري في يوم حصوله على جائزة نوبل.</p>
-  <h3>الدرس متقسّم أربعة أقسام</h3>
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">الوحدة الأولى · أنا مصري</span><span class="badge">نص الاستماع</span><h1><span class="stepnum">١</span>مصر مهد العلم</h1><p class="lead">الدرس ده نص استماع اسمه <b>«مصر مهد العلم»</b>، لصاحبه الدكتور <b>أحمد زويل</b>.</p>
+  <p>وهو كلمة قالها العالم المصري يوم ما خد جائزة نوبل.</p>
+  <h3>الدرس متقسّم أربع أقسام</h3>
   <ul class="idx">
     <li><b>القسم الأول: مدخل الدرس</b> — التمهيد، وصاحب النص، وخريطة النص.</li>
     <li><b>القسم الثاني: النص كلمة كلمة</b> — الفقرات الثلاث، ومعاني مفردات كل فقرة.</li>
     <li><b>القسم الثالث: الفهم والتحليل</b> — المرادف والمضاد، والجمع والمفرد، وصحّ وخطأ، والإكمال، وأسئلة الفهم.</li>
     <li><b>القسم الرابع: الخلاصة</b> — خريطة الدرس، ثم نهاية الدرس.</li>
   </ul>
-  <h3>وإزاي بتشتغل الخطوات؟</h3>
-  <p>كل خطوة بتقرا فيها المثال أو النص الأول، وتجاوب على سؤال الكتاب، و<b>الشرح بيظهر بعد إجابتك</b> — يعني إنت اللي بتوصل للمعنى بنفسك.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
+  <h3>والخطوات بتشتغل إزاي؟</h3>
+  <p>في كل خطوة بتقرا المثال أو النص الأول، وتجاوب على سؤال الكتاب، و<b>الشرح بيظهر بعد ما تجاوب</b> — يعني إنت اللي بتوصل للمعنى بإيدك.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
 <section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">تمهيد</span><h2><span class="stepnum">٢</span>عن ماذا يتحدّث النص؟</h2><h3>التمهيد كما في الكتاب</h3>
   <p class="lead">يتناول هذا النص كلمة العالم المصري الشهير (أحمد زويل) في يوم حصوله على جائزة نوبل، وقد ذكر في هذه الكلمة أن <b>مصر سبّاقة إلى العلم منذ القِدَم</b>، وأن الفضل يعود إليها فيما حققه من إنجاز.</p>
   <h3>قبل ما نكمل</h3>
@@ -586,7 +501,7 @@ ul.idx li b{color:var(--gold2)}
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>المعنى ببساطة</h3>
-     <p>الكلمة اتقالت في يوم استلام الجائزة، وفيها فكرتان: إن مصر عرفت العلم من قديم، وإن صاحب الإنجاز يردُّ الفضل إلى مصر.</p></div>
+     <p>الكلمة اتقالت يوم استلام الجائزة، وفيها فكرتين: إن مصر عرفت العلم من قديم، وإن اللي عمل الإنجاز بيردّ الفضل لمصر.</p></div>
   </div><div class="actions"><button class="btn hidden" data-next>صاحب النص ←</button></div></div></div></section>
 <section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">صاحب النص</span><h2><span class="stepnum">٣</span>الدكتور أحمد زويل</h2><h3>قبل ما تقرا بطاقته</h3>
   <p>جاوب على السؤالين دول، وبعدها بطاقة صاحب النص كاملة من الكتاب هتظهر.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
@@ -612,22 +527,13 @@ ul.idx li b{color:var(--gold2)}
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>خريطة النص ←</button></div></div></div></section>
-<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">خريطة النص</span><h2><span class="stepnum">٤</span>فقرات النص الثلاث</h2><h3>قبل ما نقرا</h3>
-  <p>النص متقسّم ثلاث فقرات، ولكل فقرة عنوان. رتّب العناوين دي على ترتيب الكتاب.</p><div class="quiz qorder" data-quiz data-type="order" data-fb="ترتيب صحيح ✓">
-    <p class="qt">رتّب عناوين فقرات النص كما وردت في الكتاب.</p>
-    <div class="orderlist" data-order>
-      <button class="chip" type="button" data-correct="0"><span class="grip" aria-hidden="true">⠿</span><span class="ct">حديث «زويل» عن مبدئه التي تسلّمها</span></button><button class="chip" type="button" data-correct="1"><span class="grip" aria-hidden="true">⠿</span><span class="ct">نظام الفمتوثانية المدهش</span></button><button class="chip" type="button" data-correct="2"><span class="grip" aria-hidden="true">⠿</span><span class="ct">العلم في مصر منذ قديم الزمان</span></button>
-    </div>
-    <div class="actions"><button class="btn teal" type="button" data-check-order>تحقق من الترتيب</button></div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>خريطة النص</h3>
-     <ul class="idx">
-       <li><b>الفقرة الأولى:</b> حديث «زويل» عن مبدئه التي تسلّمها.</li>
-       <li><b>الفقرة الثانية:</b> نظام الفمتوثانية المدهش.</li>
-       <li><b>الفقرة الثالثة:</b> العلم في مصر منذ قديم الزمان.</li>
-     </ul>
-     <p>وكل فقرة معاها معاني كلماتها في الكتاب، وهتيجي مع كل فقرة في الخطوات اللي بعدها.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>الفقرة الأولى ←</button></div></div></div></section>
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">خريطة النص</span><h2><span class="stepnum">٤</span>فقرات النص الثلاث</h2><h3>خريطة النص</h3>
+  <ul class="idx">
+    <li><b>الفقرة الأولى:</b> حديث «زويل» عن مبدئه التي تسلّمها.</li>
+    <li><b>الفقرة الثانية:</b> نظام الفمتوثانية المدهش.</li>
+    <li><b>الفقرة الثالثة:</b> العلم في مصر منذ قديم الزمان.</li>
+  </ul>
+  <p>وكل فقرة معاها معاني كلماتها في الكتاب، وهتيجي مع كل فقرة في الخطوات اللي بعدها.</p><div class="actions"><button class="btn hidden" data-next>الفقرة الأولى ←</button></div></div></div></section>
 <section class="screen" id="p1"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · النص كلمة كلمة</span><span class="badge">الفقرة الأولى</span><h2><span class="stepnum">٥</span>حديث «زويل» عن مبدئه التي تسلّمها</h2><h3>نص الفقرة</h3>
   <p class="lead">اسمحوا لي أن أبدأ حديثي بالتأمل في قصة شخصية في نطاق رحلتي عبر الزمن، فالميدالية التي تسلّمتها هذا المساء من جلالة ملك السويد، والتي صمّمها الفنان لتبيِّن الطبيعة على هيئة إيزيس (رمز الأمومة عند قدماء المصريين)، تكشف عن وجهها سيدة تقف بجانبها، في مشهد يرمز إلى أن العلم يكشف أسرار الطبيعة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">تسلّم الدكتور زويل ميداليته من:</p>
@@ -636,7 +542,7 @@ ul.idx li b{color:var(--gold2)}
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>المشهد في سطر</h3>
-     <p>الميدالية صُمِّمت لتُظهر الطبيعة على هيئة <b>إيزيس</b>، رمز الأمومة عند قدماء المصريين، والسيدة التي تقف بجانبها ترمز إلى أن <b>العلم يكشف أسرار الطبيعة</b>.</p></div>
+     <p>الميدالية اتصممت عشان تبيّن الطبيعة على هيئة <b>إيزيس</b>، رمز الأمومة عند قدماء المصريين، والسيدة اللي واقفة جنبها بترمز لإن <b>العلم بيكشف أسرار الطبيعة</b>.</p></div>
   </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«إيزيس» في النص رمزٌ لـ:</p>
     <div class="opts">
@@ -652,9 +558,9 @@ ul.idx li b{color:var(--gold2)}
     <li><b>هيئة:</b> «الطبيعة على هيئة إيزيس».</li>
     <li><b>يرمز:</b> «في مشهد يرمز إلى أن العلم يكشف أسرار الطبيعة».</li>
   </ul>
-  <h3>دورك الآن</h3>
-  <p>صِل كل كلمة بمعناها اللي فهمته من الجملة.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
-    <p class="qt">صِل الكلمة بمعناها.</p>
+  <h3>دورك دلوقتي</h3>
+  <p>وصّل كل كلمة بالمعنى اللي فهمته من الجملة.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
+    <p class="qt">وصّل الكلمة بمعناها.</p>
     <div class="matchwrap">
       <div class="mcol" data-side="l"><button class="mchip" type="button" data-side="l" data-pair="0"><span class="ct">نطاق</span></button><button class="mchip" type="button" data-side="l" data-pair="1"><span class="ct">تبيِّن</span></button><button class="mchip" type="button" data-side="l" data-pair="2"><span class="ct">هيئة</span></button><button class="mchip" type="button" data-side="l" data-pair="3"><span class="ct">يرمز</span></button></div>
       <div class="mcol" data-side="r"><button class="mchip" type="button" data-side="r" data-pair="0"><span class="ct">إطار</span></button><button class="mchip" type="button" data-side="r" data-pair="1"><span class="ct">تُظهر وتُوضح</span></button><button class="mchip" type="button" data-side="r" data-pair="2"><span class="ct">شكل وصورة</span></button><button class="mchip" type="button" data-side="r" data-pair="3"><span class="ct">يشير</span></button></div>
@@ -662,6 +568,7 @@ ul.idx li b{color:var(--gold2)}
     <div class="mprog">٠ من ٤</div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>شرح الكتاب</h3>
+     <p>قارن اللي وصّلته بمعاني الكتاب:</p>
      <ul class="idx">
        <li><b>نطاق:</b> إطار، والجمع: نُطُق.</li>
        <li><b>تبيِّن:</b> تُظهر، تُوضح، والمضاد: تُخفي.</li>
@@ -677,7 +584,7 @@ ul.idx li b{color:var(--gold2)}
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>المعنى</h3>
-     <p>العلم دفع السباق مع الزمن خطوةً إلى الأمام: من <b>التقاويم الفلكية</b> قبل ستة آلاف عام في مصر، إلى <b>نظام الفمتوثانية</b> الذي كُرِّم من أجله، وهو أقصى إنجاز في العوالم المجهرية: عوالم الذرات والجزيئات.</p></div>
+     <p>العلم دفع السباق مع الزمن خطوة لقدام: من <b>التقاويم الفلكية</b> قبل ست آلاف سنة في مصر، لحد <b>نظام الفمتوثانية</b> اللي اتكرّم عشانه، وهو أقصى إنجاز في العوالم المجهرية: عوالم الذرات والجزيئات.</p></div>
   </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">بدأت التقاويم الفلكية في أرض إيزيس منذ:</p>
     <div class="opts">
@@ -693,9 +600,9 @@ ul.idx li b{color:var(--gold2)}
     <li><b>مضَت:</b> «منذ ستة آلاف عام مضت في أرض إيزيس».</li>
     <li><b>أقصى:</b> «باعتباره أقصى إنجاز جوهري في العوالم المجهرية».</li>
   </ul>
-  <h3>دورك الآن</h3>
-  <p>صِل كل كلمة بمعناها.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
-    <p class="qt">صِل الكلمة بمعناها.</p>
+  <h3>دورك دلوقتي</h3>
+  <p>وصّل كل كلمة بمعناها.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
+    <p class="qt">وصّل الكلمة بمعناها.</p>
     <div class="matchwrap">
       <div class="mcol" data-side="l"><button class="mchip" type="button" data-side="l" data-pair="0"><span class="ct">عبقرية</span></button><button class="mchip" type="button" data-side="l" data-pair="1"><span class="ct">دفعَت</span></button><button class="mchip" type="button" data-side="l" data-pair="2"><span class="ct">مضَت</span></button><button class="mchip" type="button" data-side="l" data-pair="3"><span class="ct">أقصى</span></button></div>
       <div class="mcol" data-side="r"><button class="mchip" type="button" data-side="r" data-pair="0"><span class="ct">تفوّق وبراعة لا مثيل لها</span></button><button class="mchip" type="button" data-side="r" data-pair="1"><span class="ct">قدَّمت وحرَّكت</span></button><button class="mchip" type="button" data-side="r" data-pair="2"><span class="ct">مرَّت وذهبت</span></button><button class="mchip" type="button" data-side="r" data-pair="3"><span class="ct">أعلى وأكبر</span></button></div>
@@ -703,6 +610,7 @@ ul.idx li b{color:var(--gold2)}
     <div class="mprog">٠ من ٤</div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>شرح الكتاب</h3>
+     <p>قارن اللي وصّلته بمعاني الكتاب:</p>
      <ul class="idx">
        <li><b>عبقرية:</b> تفوّق وبراعة لا مثيل لها.</li>
        <li><b>دفعَت:</b> المراد: قدَّمت، حرَّكت.</li>
@@ -718,7 +626,7 @@ ul.idx li b{color:var(--gold2)}
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>المعنى</h3>
-     <p>زويل بدأ حياته وتعليمه في مصر، ولو أن نوبل كانت موجودة وقت حضارة مصر القديمة لحصلت مصر على جوائز كثيرة، لكنه يأمل أن جائزته <b>تُلهم الأجيال الشابة</b> وتحثّهم على طلب العلم والإسهام في العلوم والتكنولوجيا على المستوى العالمي.</p></div>
+     <p>زويل بدأ حياته وتعليمه في مصر، ولو جائزة نوبل كانت موجودة وقت حضارة مصر القديمة كانت مصر خدت جوائز كتير، بس هو عنده أمل إن جائزته <b>تُلهم الأجيال الشابة</b> وتحثّهم على طلب العلم والإسهام في العلوم والتكنولوجيا على المستوى العالمي.</p></div>
   </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">علامَ ستحثّ جائزة نوبل التي حصل عليها زويل الشباب؟</p>
     <div class="opts">
@@ -732,9 +640,9 @@ ul.idx li b{color:var(--gold2)}
     <li><b>تُلهم:</b> «سوف تُلهم الأجيال الشابة».</li>
     <li><b>تُحلِّم:</b> «وتحثهم على السعي لطلب العلم».</li>
   </ul>
-  <h3>دورك الآن</h3>
-  <p>صِل كل كلمة بمعناها، وبعدها جاوب على سؤال المضاد.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
-    <p class="qt">صِل الكلمة بمعناها.</p>
+  <h3>دورك دلوقتي</h3>
+  <p>وصّل كل كلمة بمعناها، وبعدها جاوب على سؤال المضاد.</p><div class="quiz qmatch" data-quiz data-type="match" data-fb="كل الوصلات صح ✓">
+    <p class="qt">وصّل الكلمة بمعناها.</p>
     <div class="matchwrap">
       <div class="mcol" data-side="l"><button class="mchip" type="button" data-side="l" data-pair="0"><span class="ct">تُلهم</span></button><button class="mchip" type="button" data-side="l" data-pair="1"><span class="ct">تُحلِّم</span></button></div>
       <div class="mcol" data-side="r"><button class="mchip" type="button" data-side="r" data-pair="0"><span class="ct">تُرشد</span></button><button class="mchip" type="button" data-side="r" data-pair="1"><span class="ct">تحفّز وتدفع</span></button></div>
@@ -742,6 +650,7 @@ ul.idx li b{color:var(--gold2)}
     <div class="mprog">٠ من ٢</div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>شرح الكتاب</h3>
+     <p>قارن اللي وصّلته بمعاني الكتاب:</p>
      <ul class="idx">
        <li><b>تُلهم:</b> المراد: تُرشد.</li>
        <li><b>تُحلِّم:</b> تحفّزهم، تدفعهم، والمضاد: تُثبِّطهم.</li>
@@ -808,7 +717,7 @@ ul.idx li b{color:var(--gold2)}
     
   </div><div class="actions"><button class="btn hidden" data-next>صحّ أم خطأ ←</button></div></div></div></section>
 <section class="screen" id="f3"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٣</span><h2><span class="stepnum">١٣</span>صحّ أم خطأ</h2><h3>من تدريبات الكتاب</h3>
-  <p>ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="صح ✓ — تسلّمها من جلالة ملك السويد.">
+  <p>ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — الكتاب بيقول إنه تسلّمها من جلالة ملك السويد، مش من ملكة بريطانيا.">
     <p class="qt">تسلّم الدكتور زويل ميداليته من ملكة بريطانيا.</p>
     <div class="opts two">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
@@ -829,7 +738,7 @@ ul.idx li b{color:var(--gold2)}
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="quiz" data-quiz data-type="mcq" data-fb="صح ✓ — اعتبره أقصى إنجاز جوهري في العوالم المجهرية.">
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — هو اعتبره أقصى إنجاز جوهري في العوالم المجهرية، مش أصغر إنجاز.">
     <p class="qt">اعتبر زويل نظام «الفمتوثانية» أصغر إنجاز في عوالم الذرات والجزيئات.</p>
     <div class="opts two">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
@@ -907,11 +816,11 @@ ul.idx li b{color:var(--gold2)}
     
   </div><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
 <section class="screen" id="z1"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة</span><span class="badge">خلاصة</span><h2><span class="stepnum">١٧</span>خريطة الدرس</h2><h3>الفقرة الأولى</h3>
-  <p>زويل يبدأ كلمته بالتأمل في قصة شخصية، ويروي أن الميدالية تسلّمها من ملك السويد، وأنها ترمز إلى أن العلم يكشف أسرار الطبيعة.</p>
+  <p>زويل بيبدأ كلمته بالتأمل في قصة شخصية، ويحكي إن الميدالية خدها من ملك السويد، وإنها بترمز لإن العلم بيكشف أسرار الطبيعة.</p>
   <h3>الفقرة الثانية</h3>
-  <p>عبقرية العلم دفعت السباق مع الزمن إلى الأمام: من التقاويم الفلكية قبل ستة آلاف عام في مصر، إلى نظام الفمتوثانية.</p>
+  <p>عبقرية العلم دفعت السباق مع الزمن لقدام: من التقاويم الفلكية قبل ست آلاف سنة في مصر، لحد نظام الفمتوثانية.</p>
   <h3>الفقرة الثالثة</h3>
-  <p>زويل بدأ حياته وتعليمه في مصر، ويأمل أن تُلهم جائزته الأجيال الشابة لطلب العلم والإسهام في العلوم والتكنولوجيا عالميًّا.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+  <p>زويل بدأ حياته وتعليمه في مصر، وعنده أمل إن جائزته تُلهم الأجيال الشابة لطلب العلم والإسهام في العلوم والتكنولوجيا عالميًّا.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">مِمَّن تسلّم زويل ميداليته التي تحدّث عنها؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>من جلالة ملك السويد</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>من ملكة بريطانيا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>من الفنان الذي صمّمها</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>من قدماء المصريين</span></button>
@@ -926,13 +835,22 @@ ul.idx li b{color:var(--gold2)}
     <li><b>التدريبات:</b> المرادف والمضاد، والجمع والمفرد، وصحّ وخطأ، والإكمال، وأسئلة الفهم.</li>
   </ul>
   <h3>وعدّد نجومك</h3>
-  <p>كل إجابة صح خدت عليها نجمة، والنجوم محفوظة على جهازك.</p><div class="actions"><a class="btn ghost" href="../">رجوع للوحدة ←</a> <button class="btn ghost" id="restart" type="button">ابدأ من الأول</button></div></div></div></section>
+  <p>كل إجابة صح خدت عليها نجمة، والنجوم محفوظة على جهازك.</p>
+  <h3>مصادر الصور</h3>
+  <ul class="idx">
+    <li><b>الدكتور أحمد زويل (٢٠١٠)</b> — <span dir="ltr">Simon Fraser University · CC BY 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Ahmed_Zewail_(2010).jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>زويل في بداية طريقه العلمي</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Ahmed_Zewail_1986.png" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>نقش إيزيس في معبد فيلة</b> — <span dir="ltr">Mathildehamm · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Isis-Hathor_Bas_relief_Philae.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>ليزر الفيمتوثانية</b> — <span dir="ltr">paul_houle · CC BY-SA 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Femtosecond_Pulse_Laser_at_Cornell_University.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>أهرامات الجيزة</b> — <span dir="ltr">Ricardo Liberato · CC BY-SA 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+  </ul>
+  <p>الصور كلها من ويكيميديا كومنز برخص المشاع الإبداعي، وكل صورة مكتوب معاها اسم صاحبها ورخصتها.</p><div class="actions"><a class="btn ghost" href="../">رجوع للوحدة ←</a> <button class="btn ghost" id="restart" type="button">ابدأ من الأول</button></div></div></div></section>
     </div>
   </main>
 </div>
 <script>
-window.STEPS = [{"guide":"أنا «ضياء». الدرس ده نصُّ استماعٍ للدكتور أحمد زويل. الطريقة: تقرا المثال، تجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.","caption":"كلمة أحمد زويل في يوم جائزة نوبل"},{"guide":"اقرا التمهيد، وبعدين جاوب. المعنى هيظهر بعد إجابتك.","caption":"جائزة نوبل... ومصر سبّاقة إلى العلم"},{"guide":"جاوب على السؤالين من اللي تعرفه، وبعدها هتشوف بطاقته كاملة زي ما جاءت في الكتاب.","caption":"١٩٤٦ — ٢٠١٦"},{"guide":"النص ثلاث فقرات بعناوين. رتّب العناوين زي ما جاءت في الكتاب، وبعدها الخريطة هتظهر.","caption":"حديث زويل — نظام الفمتوثانية — العلم في مصر"},{"guide":"اقرا الفقرة الأول ببطء، وبعدين جاوب على سؤالين الكتاب. الشرح هيظهر بعد إجابتك.","caption":"الميدالية... وإيزيس"},{"guide":"شوف كل كلمة في جملتها من الفقرة الأول، وخمّن معناها، وبعدين صل. شرح الكتاب هيظهر بعد الحل.","caption":"نطاق — تبيّن — هيئة — يرمز"},{"guide":"اقرا الفقرة التانية، وبعدين جاوب. المعنى هيظهر بعد الإجابة.","caption":"من التقاويم الفلكية إلى الفمتوثانية"},{"guide":"نفس الطريقة: كلمة في جملتها الأول، وبعدها الوصل، وشرح الكتاب بعد الحل.","caption":"عبقرية — دفعَت — مضَت — أقصى"},{"guide":"الفقرة الأخيرة. اقراها، وبعدين جاوب، والمعنى هيظهر بعد الإجابة.","caption":"أرض إيزيس... والأجيال الشابة"},{"guide":"آخر كلمتين في مفردات الدرس. شوفهم في الجملة الأول، وبعدها الوصل.","caption":"تُلهم — تُحلِّم"},{"guide":"دي أسئلة الكتاب نفسها. اختار الإجابة الصحيحة.","caption":"التأمل — تكشف — جوهري"},{"guide":"نفس فكرة تدريبات الكتاب: هات الجمع أو المفرد.","caption":"مَلِك — عوالم — التقاويم — دنيا"},{"guide":"العبارات دي من الكتاب. اختار صح أو خطأ.","caption":"ضع علامة صح أو خطأ"},{"guide":"اختر التكملة الصحيحة من نص الكتاب.","caption":"من الفقرة الأولى والثانية"},{"guide":"باقي تدريبات الإكمال من الكتاب.","caption":"من الفقرة الثالثة"},{"guide":"آخر مجموعة من أسئلة الكتاب على الفقرة الثالثة.","caption":"بزغت — الإسهام — عُرِّفت"},{"guide":"وصلت للخلاصة. شوف الخريطة دي: ثلاث فقرات في ثلاث أفكار، وكلها إنت وصلتلها بنفسك.","caption":"مصر مهد العلم"},{"guide":"تمام! خلصت الدرس الأول. تقدر ترجع لأي خطوة من الشريط فوق، أو ترجع للوحدة.","caption":"★ نجمتك الأخيرة"}];
-window.MAX_STARS = 35;
+window.STEPS = [{"guide":"أنا «ضياء». الدرس ده نص استماع للدكتور أحمد زويل. الطريقة: تقرا المثال، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.","caption":"كلمة أحمد زويل في يوم جائزة نوبل"},{"guide":"اقرا التمهيد، وبعدين جاوب. المعنى هيظهر بعد ما تجاوب.","caption":"الدكتور أحمد زويل"},{"guide":"جاوب على السؤالين من اللي تعرفه، وبعدها هتشوف بطاقته كاملة زي ما جاءت في الكتاب.","caption":"زويل في بداية طريقه العلمي"},{"guide":"قبل ما نقرا: النص متقسّم ثلاث فقرات، ولكل فقرة عنوان. شوف الخريطة دي، وبعدها هنمشي فقرة فقرة.","caption":"حديث زويل — نظام الفمتوثانية — العلم في مصر"},{"guide":"اقرا الفقرة الأول على مهلك، وبعدين جاوب على سؤالين الكتاب. الشرح هيظهر بعد ما تجاوب.","caption":"نقش إيزيس في معبد فيلة"},{"guide":"شوف كل كلمة في جملتها من الفقرة الأول، وخمّن معناها، وبعدين وصّل. شرح الكتاب هيظهر بعد الحل.","caption":"نطاق — تبيّن — هيئة — يرمز"},{"guide":"اقرا الفقرة التانية، وبعدين جاوب. المعنى هيظهر بعد ما تجاوب.","caption":"ليزر الفيمتوثانية في معمل جامعي"},{"guide":"نفس الطريقة: كلمة في جملتها الأول، وبعدها الوصل، وشرح الكتاب بعد الحل.","caption":"عبقرية — دفعَت — مضَت — أقصى"},{"guide":"الفقرة الأخيرة. اقراها، وبعدين جاوب، والمعنى هيظهر بعد ما تجاوب.","caption":"أهرامات الجيزة"},{"guide":"آخر كلمتين في مفردات الدرس. شوفهم في الجملة الأول، وبعدها الوصل.","caption":"تُلهم — تُحلِّم"},{"guide":"دي أسئلة الكتاب نفسها. اختار الإجابة الصحيحة.","caption":"التأمل — تكشف — جوهري"},{"guide":"نفس فكرة تدريبات الكتاب: هات الجمع أو المفرد.","caption":"مَلِك — عوالم — التقاويم — دنيا"},{"guide":"العبارات دي من الكتاب. اختار صح أو خطأ.","caption":"ضع علامة صح أو خطأ"},{"guide":"اختار التكملة الصحيحة من نص الكتاب.","caption":"من الفقرة الأولى والثانية"},{"guide":"باقي تدريبات الإكمال من الكتاب.","caption":"من الفقرة الثالثة"},{"guide":"آخر مجموعة من أسئلة الكتاب على الفقرة الثالثة.","caption":"بزغت — الإسهام — عُرِّفت"},{"guide":"وصلت للخلاصة. شوف الخريطة دي: ثلاث فقرات في ثلاث أفكار، وكلها إنت وصلتلها بنفسك.","caption":"مصر مهد العلم"},{"guide":"تمام! خلصت الدرس الأول. تقدر ترجع لأي خطوة من الشريط فوق، أو ترجع للوحدة.","caption":"★ نجمتك الأخيرة"}];
+window.MAX_STARS = 34;
 window.LESSON_SLUG = "lesson1";
 window.STORAGE_PREFIX = "adwaa1:";
 </script>
