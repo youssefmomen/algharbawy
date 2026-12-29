@@ -75,8 +75,7 @@ body::before{ /* نجوم الخلفية */
 .stars{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;
   background:rgba(244,193,75,.12);border:1px solid rgba(244,193,75,.4);white-space:nowrap}
 .stars .ic{font-size:16px;line-height:1}
-.stars .mx{font-family:var(--head);font-size:12.5px;color:#e9d9a8;opacity:.8}
-.stars b{font-family:var(--head);font-size:16px;color:var(--gold2);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}
+.stars b{font-family:var(--head);font-size:17px;color:#fff3d0;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;min-width:16px;text-align:center}
 .stars.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.22);box-shadow:0 0 26px rgba(244,193,75,.7)}100%{transform:scale(1)}}
 .navbtns{display:flex;gap:8px}
@@ -245,7 +244,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   .screen.on{height:auto}
   .scroller{overflow:visible}
   .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
-  .brand{font-size:12.5px;max-width:44vw}.brand .mark{width:26px;height:26px;font-size:13px}
+  .brand{font-size:12.5px}.brand span:last-child{display:none}.brand .mark{width:26px;height:26px;font-size:13px}
   .guide{max-width:66%}.guide .bubble{font-size:11.5px;padding:8px 11px}
   .track{order:3;flex-basis:100%}
   .guide{bottom:44px;max-width:82%}
