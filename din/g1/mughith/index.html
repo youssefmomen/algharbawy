@@ -244,7 +244,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   .screen.on{height:auto}
   .scroller{overflow:visible}
   .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
-  .brand{font-size:12.5px}.brand span:last-child{display:none}.brand .mark{width:26px;height:26px;font-size:13px}
+  .brand{display:none}
   .guide{max-width:66%}.guide .bubble{font-size:11.5px;padding:8px 11px}
   .track{order:3;flex-basis:100%}
   .guide{bottom:44px;max-width:82%}
@@ -298,7 +298,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><span class="mark">﷽</span><span>من أسماء الله الحسنى</span></div>
+    <div class="brand"><span class="mark">&#10022;</span><span>من أسماء الله الحسنى</span></div>
     <div class="track">
       <div class="seg" id="seg"></div>
       <div class="counter" id="counter">خطوة ١ من ٩</div>
@@ -883,7 +883,7 @@ window.MAX_STARS = 12;
   /* نجوم */
   function addStar(){
     stars = Math.min(maxStars, stars+1);
-    starCount.textContent = ar(stars);
+    starCount.textContent = String(stars);
     starsEl.classList.remove('bump'); void starsEl.offsetWidth; starsEl.classList.add('bump');
   }
   function burst(el){
@@ -999,7 +999,7 @@ window.MAX_STARS = 12;
   });
 
   /* البدء */
-  starCount.textContent = ar(0);
+  starCount.textContent = '0';
   var m = /^#p(\d+)$/.exec(location.hash);
   var qs = /[?&]step=(\d+)/.exec(location.search);
   var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : 0);
