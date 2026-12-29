@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<title>أسطورة مصرية (البطل / أحمد منسي) — الأضواء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#0b1b2b; --ink2:#122a41; --ink3:#1b3b58;
+  --cream:#fdf6e7; --cream2:#f6ead0;
+  --gold:#f4c14b; --gold2:#ffd97a; --gold3:#b8862a;
+  --teal:#39d2c0; --teal2:#1ba79a;
+  --sky:#7fc4ff; --violet:#8b7bf7;
+  --red:#ff6b5e; --green:#3ddc97;
+  --panel:rgba(9,24,38,.72);
+  --line:rgba(255,255,255,.14);
+  --shadow:0 26px 70px rgba(0,0,0,.45);
+  --r:26px;
+  --head:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  --quran:"Amiri","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body); color:#eaf2fb; background:#08131f;
+  min-height:100dvh; overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, #1b3d5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 5% 110%, #123a3a 0%, transparent 62%),
+    linear-gradient(160deg,#07121d 0%,#0b1e2f 45%,#08161f 100%);
+}
+body::before{ /* نجوم الخلفية */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 62%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 74%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 78% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 91% 58%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 84%, #fff 50%, transparent 51%);
+  animation:twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.28}to{opacity:.7}}
+
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;isolation:isolate}
+
+/* ================= الهيدر ================= */
+.topbar{
+  display:flex;align-items:center;gap:18px;padding:12px clamp(14px,2.2vw,34px);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(6,17,27,.85),rgba(6,17,27,.35));
+  backdrop-filter:blur(9px);
+  flex:0 0 auto; z-index:6;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;font-family:var(--head);font-weight:800;
+  font-size:clamp(15px,1.15vw,19px);letter-spacing:.2px;white-space:nowrap}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gold),#e0912b);color:#2a1a00;font-size:18px;
+  box-shadow:0 8px 20px rgba(244,193,75,.28)}
+.track{flex:1 1 auto;display:flex;align-items:center;gap:12px;min-width:0}
+.seg{display:flex;gap:6px;flex:1 1 auto;min-width:0}
+.seg i{height:7px;border-radius:99px;flex:1 1 0;background:rgba(255,255,255,.13);position:relative;overflow:hidden;transition:.45s}
+.seg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 16px rgba(244,193,75,.55)}
+.seg i.done{background:rgba(57,210,192,.6)}
+.counter{font-family:var(--head);font-weight:700;font-size:13px;color:#b9cfe4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;
+  background:rgba(244,193,75,.12);border:1px solid rgba(244,193,75,.4);white-space:nowrap}
+.stars .ic{font-size:16px;line-height:1}
+.stars b{font-family:var(--head);font-size:17px;color:#fff3d0;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;min-width:16px;text-align:center}
+.stars.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.22);box-shadow:0 0 26px rgba(244,193,75,.7)}100%{transform:scale(1)}}
+.navbtns{display:flex;gap:8px}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#e7f0fa;font-size:22px;cursor:pointer;
+  display:grid;place-items:center;transition:.2s;font-family:var(--head)}
+.iconbtn:hover:not(:disabled){background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.iconbtn:disabled{opacity:.3;cursor:default}
+
+/* ================= المسرح ================= */
+.stage{flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(430px,44%) minmax(0,1fr);
+  grid-template-areas:"panel scene";
+  gap:clamp(12px,1.6vw,26px);padding:clamp(12px,1.6vw,26px);
+  position:relative;overflow:hidden}
+
+/* لوحة المشهد */
+.scene-panel{grid-area:scene;position:relative;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);min-height:0;background:#04101a;
+  display:flex;align-items:stretch}
+.scene-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease, transform .6s ease;transform:scale(1.03)}
+.scene.on{opacity:1;visibility:visible;transform:scale(1)}
+.scene svg{width:100%;height:100%;display:block}
+.cap{position:absolute;bottom:14px;right:16px;left:16px;z-index:3;
+  font-family:var(--head);font-size:clamp(12px,1vw,15px);color:#e9f3ff;
+  background:rgba(4,14,22,.55);border:1px solid var(--line);
+  padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);
+  text-align:center;width:max-content;max-width:90%;margin:0 auto}
+.guide{position:absolute;top:16px;left:16px;z-index:4;display:flex;align-items:flex-start;gap:8px;max-width:70%}
+.guide .bubble{background:var(--cream);color:#1a2a38;font-weight:500;font-size:clamp(12px,.95vw,14.5px);
+  line-height:1.6;padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(0,0,0,.35);
+  position:relative;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.guide .bubble::after{content:"";position:absolute;left:-7px;top:14px;width:0;height:0;
+  border:7px solid transparent;border-right-color:var(--cream)}
+.guide .buddy{width:clamp(44px,3.4vw,58px);height:auto;filter:drop-shadow(0 8px 18px rgba(244,193,75,.4));animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+
+/* لوحة المحتوى */
+.panel{grid-area:panel;position:relative;min-height:0;display:flex;flex-direction:column}
+.screen{display:none;height:100%;min-height:0}
+.screen.on{display:flex;flex-direction:column;animation:enter .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.scroller{overflow:auto;min-height:0;padding:clamp(16px,1.6vw,26px) clamp(16px,1.7vw,28px);
+  border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(13,33,50,.86),rgba(8,22,35,.9));
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.inner{display:flex;flex-direction:column;gap:14px;margin-block:auto;width:100%}
+.scroller::-webkit-scrollbar{width:9px}
+.scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+.badge{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:12.5px;
+  padding:5px 13px;border-radius:99px;color:#0b1b2b;
+  background:linear-gradient(120deg,var(--gold2),var(--gold));letter-spacing:.2px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,2.5vw,42px);line-height:1.22;margin:2px 0 0}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(22px,1.9vw,32px);line-height:1.25;margin:0}
+h3{font-family:var(--head);font-weight:700;font-size:clamp(16px,1.15vw,19px);margin:4px 0 0;color:var(--gold2)}
+p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
+.lead{font-size:clamp(15px,1.12vw,19px);color:#f1f7ff}
+.lead b,.scroller strong{color:var(--gold2);font-weight:700}
+
+/* كلمة في النص تفتح معناها في مكانها */
+.w{font:inherit;font-weight:700;color:#ffe9a8;background:rgba(244,193,75,.13);border:0;
+  border-bottom:2px dotted #f4c14b;border-radius:6px 6px 0 0;padding:1px 5px;margin:0 1px;cursor:pointer;
+  line-height:1.5;transition:background .15s ease}
+.w:hover{background:rgba(244,193,75,.26)}
+.w::after{content:"؟";font-size:.72em;vertical-align:super;color:#f4c14b;opacity:.85;margin-inline-start:2px}
+.wmean{display:inline-block;margin:0 6px;padding:2px 10px;border-radius:9px;
+  background:rgba(57,210,192,.16);border:1px solid rgba(57,210,192,.5);color:#d9fffa;
+  font-size:.93em;font-weight:600;animation:pop .22s ease}
+
+/* ================= الأسئلة ================= */
+.quiz{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:clamp(13px,1.1vw,18px);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;gap:11px;transition:.3s;position:relative;overflow:hidden}
+.quiz.solved{border-color:rgba(61,220,151,.55);background:linear-gradient(180deg,rgba(61,220,151,.12),rgba(61,220,151,.03))}
+.qt{font-family:var(--head);font-weight:600;font-size:clamp(15px,1.12vw,18px);line-height:1.75;margin:0;color:#fff}
+.opts{display:grid;gap:9px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  text-align:right;font-family:var(--body);font-weight:500;font-size:clamp(14px,.98vw,16.5px);
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17);
+  border-radius:14px;padding:10px 14px;cursor:pointer;transition:.18s;position:relative;
+  display:flex;align-items:center;gap:10px;line-height:1.6
+}
+.opt .k{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);font-family:var(--head);font-weight:700;font-size:13px;color:#cfe0f0}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.6);transform:translateX(-3px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:linear-gradient(120deg,rgba(61,220,151,.28),rgba(61,220,151,.12));
+  border-color:var(--green);color:#eafff5;box-shadow:0 0 0 3px rgba(61,220,151,.15),0 10px 30px rgba(61,220,151,.2)}
+.opt.correct .k{background:var(--green);color:#04231a}
+.opt.wrong{background:rgba(255,107,94,.16);border-color:rgba(255,107,94,.65);opacity:.72}
+.opt.wrong .k{background:var(--red);color:#2a0500}
+.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+.fb{font-family:var(--head);font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;animation:pop .35s}
+.fb.good{background:rgba(61,220,151,.16);color:#8ff0c2;border:1px solid rgba(61,220,151,.45)}
+.fb.bad{background:rgba(255,107,94,.14);color:#ffb4ac;border:1px solid rgba(255,107,94,.4)}
+.reveal{border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;animation:slidein .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.reveal h3{color:var(--gold2);margin-bottom:4px}
+.ayah{font-family:var(--quran);font-size:clamp(19px,1.5vw,25px);line-height:2.15;color:#ffeec2;
+  background:rgba(244,193,75,.09);border:1px solid rgba(244,193,75,.32);border-radius:16px;
+  padding:12px 16px;margin:8px 0;text-align:center}
+.ayah .src{display:block;font-family:var(--body);font-size:12.5px;color:#c9d8e6;margin-top:6px}
+.dua{font-family:var(--quran);font-size:clamp(18px,1.4vw,23px);line-height:2.1;color:#fff3d4;
+  background:rgba(255,255,255,.06);border:1px solid rgba(244,193,75,.35);border-radius:16px;padding:12px 16px}
+.dua .src{display:block;font-family:var(--body);font-size:12.5px;color:#b9cfe0;margin-top:6px}
+
+/* إدخال نصي */
+.txt{width:100%;font-family:var(--body);font-size:clamp(15px,1.05vw,17px);color:#0d2030;
+  background:var(--cream);border:2px solid transparent;border-radius:14px;padding:13px 16px;outline:none;transition:.2s}
+.txt:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,193,75,.2)}
+textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
+.hint{font-size:13.5px;color:#ffd97a;background:rgba(244,193,75,.12);border-radius:12px;padding:9px 13px;border:1px dashed rgba(244,193,75,.45)}
+
+/* أزرار */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font-family:var(--head);font-weight:800;font-size:clamp(14px,1.02vw,16.5px);
+  border:0;border-radius:16px;padding:13px 24px;cursor:pointer;transition:.2s;
+  background:linear-gradient(120deg,var(--gold2),#f0a92c);color:#2a1a00;
+  box-shadow:0 14px 34px rgba(244,193,75,.28);display:inline-flex;align-items:center;gap:9px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(244,193,75,.4)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e8f2fc;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.teal{background:linear-gradient(120deg,#5ef0dd,#18a999);color:#00302b;box-shadow:0 14px 34px rgba(57,210,192,.3)}
+.btn.hidden{display:none}
+
+/* ================= الكشف / الخلاصة ================= */
+.big-name{font-family:var(--quran);font-weight:700;font-size:clamp(52px,7vw,120px);line-height:1.1;
+  background:linear-gradient(180deg,#fff6d6,#f4c14b 55%,#c98d18);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 40px rgba(244,193,75,.45));text-align:center;margin:6px 0}
+.reveal-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3;text-align:center;padding:20px}
+.reveal-wrap .sub{font-family:var(--head);font-weight:600;color:#dbe9f6;font-size:clamp(13px,1vw,16px);margin:0}
+.rays{position:absolute;inset:-25%;z-index:1;
+  background:conic-gradient(from 0deg,rgba(244,193,75,.0) 0deg,rgba(244,193,75,.28) 12deg,rgba(244,193,75,0) 26deg,
+    rgba(244,193,75,0) 40deg,rgba(244,193,75,.24) 52deg,rgba(244,193,75,0) 66deg,
+    rgba(244,193,75,0) 90deg,rgba(244,193,75,.22) 104deg,rgba(244,193,75,0) 118deg,
+    rgba(244,193,75,0) 150deg,rgba(244,193,75,.26) 164deg,rgba(244,193,75,0) 178deg,
+    rgba(244,193,75,0) 210deg,rgba(244,193,75,.2) 224deg,rgba(244,193,75,0) 238deg,
+    rgba(244,193,75,0) 270deg,rgba(244,193,75,.24) 284deg,rgba(244,193,75,0) 298deg,
+    rgba(244,193,75,0) 330deg,rgba(244,193,75,.22) 344deg,rgba(244,193,75,0) 358deg);
+  animation:spin 40s linear infinite;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.summary{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:clamp(12.5px,.88vw,14.5px)}
+.summary th{font-family:var(--head);font-size:13px;color:#b9cfe0;text-align:right;padding:0 12px 4px}
+.summary td{background:rgba(255,255,255,.06);padding:8px 12px;vertical-align:top;line-height:1.6}
+.summary tr td:first-child{border-radius:0 14px 14px 0;font-family:var(--head);font-weight:600;color:var(--gold2);white-space:nowrap}
+.summary tr td:last-child{border-radius:14px 0 0 14px}
+.foot{text-align:center;font-size:12px;color:#8fa6bb;padding:2px 0 4px}
+
+/* ================= حركات المشاهد ================= */
+@keyframes flicker{0%,100%{opacity:.85;transform:scaleY(1)}35%{opacity:1;transform:scaleY(1.06)}70%{opacity:.78;transform:scaleY(.97)}}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes drift{to{transform:translateY(-140px)}}
+@keyframes rise{to{transform:translateY(-260px)}}
+@keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes beam{0%,100%{opacity:.35}50%{opacity:.7}}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}8%{opacity:1}60%{opacity:1}100%{transform:translate(-260px,180px);opacity:0}}
+@keyframes wave{to{transform:translateX(-120px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* ================= الشاشات الصغيرة ================= */
+@media (max-width:1080px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto;grid-template-areas:"scene" "panel";padding:12px;gap:12px}
+  .scene-panel{min-height:min(46vh,340px);order:1}
+  .panel{order:2}
+  .screen.on{height:auto}
+  .scroller{overflow:visible}
+  .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{display:none}
+  .guide{max-width:66%}.guide .bubble{font-size:11.5px;padding:8px 11px}
+  .track{order:3;flex-basis:100%}
+  .guide{bottom:44px;max-width:82%}
+  h1{font-size:26px}
+  .opts.two{grid-template-columns:1fr}
+  .foot{display:none}
+}
+@media (max-width:420px){
+  .scene-panel{min-height:38vh}
+  .cap{font-size:11px;padding:6px 10px}
+  .btn{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ================= تنظيم الخطوات ================= */
+.sect{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.2px;
+  color:#9fe6da;border:1px solid rgba(57,210,192,.45);background:rgba(57,210,192,.1);
+  padding:4px 11px;border-radius:99px}
+.stepnum{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-end:.45em;
+  border-radius:50%;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2a1a00;
+  font-size:.62em;vertical-align:.12em;box-shadow:0 6px 16px rgba(244,193,75,.3)}
+h3{margin-top:6px}
+h3:first-of-type{margin-top:2px}
+.def{background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.35);border-radius:14px;
+  padding:11px 14px;color:#eafffb}
+.def b{color:var(--gold2)}
+ul.idx{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.idx li{position:relative;padding:9px 34px 9px 12px;border-radius:13px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);font-size:clamp(13.5px,.96vw,16px);line-height:1.8;color:#dbe7f3}
+ul.idx li::before{content:"◆";position:absolute;inset-inline-end:12px;top:9px;color:var(--gold);font-size:11px}
+ul.idx li b{color:var(--gold2)}
+
+/* ================= الترتيب والتوصيل ================= */
+.qorder .orderlist{display:flex;flex-direction:column;gap:9px;margin:4px 0}
+.chip{display:flex;align-items:center;gap:10px;text-align:right;
+  font-family:var(--head);font-weight:600;font-size:clamp(14px,.98vw,16.5px);line-height:1.6;
+  color:#eef6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:11px 14px;cursor:grab;transition:.16s;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip .grip{color:#8fb0c9;font-size:15px;letter-spacing:-2px}
+.chip .ct{flex:1}
+.chip:hover{border-color:rgba(244,193,75,.6);background:rgba(255,255,255,.12)}
+.chip.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,193,75,.22);background:rgba(244,193,75,.12)}
+.chip.dragging{cursor:grabbing;border-color:var(--teal);box-shadow:0 16px 34px rgba(0,0,0,.45);background:rgba(57,210,192,.14)}
+.chip:disabled{cursor:default;opacity:.95}
+.chip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.22),rgba(61,220,151,.08));color:#eafff5}
+
+.qmatch .matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mchip{text-align:right;font-family:var(--body);font-weight:600;font-size:clamp(13.5px,.95vw,16px);line-height:1.55;
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:10px 12px;cursor:pointer;transition:.16s;touch-action:manipulation;min-height:46px}
+.mchip:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.55)}
+.mchip.selected{border-color:var(--gold);background:rgba(244,193,75,.16);box-shadow:0 0 0 3px rgba(244,193,75,.18)}
+.mchip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.26),rgba(61,220,151,.1));color:#eafff5;cursor:default}
+.mchip.done .ct::after{content:" ✓";color:#8ff0c2;font-weight:800}
+.mchip.wrong{border-color:var(--red);background:rgba(255,107,94,.16)}
+.mprog{font-family:var(--head);font-size:12.5px;color:#9fc4dd;text-align:center}
+.iconbtn.off{opacity:.55}
+@media (max-width:560px){.qmatch .matchwrap{gap:7px}.mchip{font-size:12.5px;padding:8px 9px;line-height:1.45;min-height:44px}.chip{font-size:13.5px;padding:10px 11px}}
+
+/* ================= مشاهد مصغّرة (خريطة / كشف / خلاصة) ================= */
+.art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
+.map{position:relative;width:min(92%,560px);display:grid;gap:12px}
+.node{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  font-family:var(--head);font-weight:600;font-size:clamp(13px,.95vw,15.5px);color:#eaf3fb;
+  animation:pop .5s both}
+.node .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(244,193,75,.9),rgba(224,145,43,.75));font-size:19px;color:#2a1a00}
+.node:nth-child(1){animation-delay:.05s}.node:nth-child(2){animation-delay:.15s}
+.node:nth-child(3){animation-delay:.25s}.node:nth-child(4){animation-delay:.35s}
+.node:nth-child(5){animation-delay:.45s}
+.node em{font-style:normal;color:var(--gold2);font-family:var(--body);font-weight:500;font-size:.9em;display:block;opacity:.85}
+.mapline{position:absolute;top:8px;bottom:8px;right:19px;width:2px;
+  background:linear-gradient(180deg,transparent,rgba(244,193,75,.7),transparent)}
+
+.halo-art{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.halo-art .big-name{position:relative;z-index:3}
+.halo-art .rings{position:absolute;width:min(86%,560px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(244,193,75,.28);animation:pulseRing 6s ease-in-out infinite}
+.halo-art .rings:nth-child(2){width:min(66%,430px);animation-delay:1.2s}
+.halo-art .rings:nth-child(3){width:min(46%,300px);animation-delay:2.4s}
+@keyframes pulseRing{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.03);opacity:.8}}
+
+.chart-art{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.chart-art svg{width:88%;height:auto}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold2);
+  box-shadow:0 0 12px var(--gold);pointer-events:none;animation:sparkOut .8s ease-out forwards}
+@keyframes sparkOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+.card-block{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card-block h3{margin-top:0}
+.foot{display:block}
+
+@media (max-width:820px){ .guide{top:auto;bottom:14px} .art{padding:18px 18px 158px} .cap{bottom:106px} .scene-panel:has(.map){min-height:430px} }
+
+/* صور حقيقية تملأ لوحة المشهد */
+.ph{position:absolute;inset:0;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;top:10px;right:12px;z-index:2;padding:4px 10px;border-radius:99px;
+  background:rgba(4,14,22,.66);border:1px solid var(--line);font-family:var(--body);font-size:10.5px;
+  line-height:1.5;color:#d5e9f5;backdrop-filter:blur(6px);max-width:56%;text-align:center}
+.ph figcaption b{font-weight:600;color:#fff}
+@media (max-width:820px){ .ph img{object-position:50% 30%} }
+
+/* روابط داخل الدرس */
+.idx a{color:#6ee0d2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.idx a:hover{color:#ffe9a8}
+
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../" title="رجوع إلى الأضواء"><span class="mark">&#10022;</span><span>الأضواء</span></a>
+    <div class="track">
+      <div class="seg" id="seg"></div>
+      <div class="counter" id="counter">خطوة ١ من ١٦</div>
+    </div>
+    <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
+    <div class="navbtns">
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت">🔊</button>
+      <button class="iconbtn" id="prev" aria-label="السابق" type="button">‹</button>
+      <button class="iconbtn" id="next" aria-label="التالي" type="button">›</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="scene-panel" id="scenePanel">
+      <div class="scene on" data-step="0"><figure class="ph"><img src="img/cover.jpg" alt="جبال سيناء" style="object-position:50% 55%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="1"><figure class="ph"><img src="img/hero.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="2"><figure class="ph"><img src="img/birth.jpg" alt="صورة أرشيفية لتخرّج ضباط مصريين" style="object-position:50% 35%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="3"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>نشأة البطل وانضمامه للجيش<em>بني قريش — الكلية الحربية — الصاعقة</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>منسي: القائد والإنسان<em>الجدية — التواضع — البرّ بأهله</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>بطولات منسي في سيناء<em>الشيخ زويد — بوابة مصر الشرقية</em></span></div>
+    <div class="node"><span class="ic">٤</span><span>ملحمة البرث: تضحية خالدة<em>٧ يوليو ٢٠١٧ — الفداء</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="4"><figure class="ph"><img src="img/birth.jpg" alt="صورة أرشيفية لتخرّج ضباط مصريين" style="object-position:50% 35%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="5"><figure class="ph"><img src="img/leader.jpg" alt="ضابط مصري يشرح لجندي كيفية استخدام السلاح" style="object-position:50% 50%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="6"><figure class="ph"><img src="img/sinai.jpg" alt="طريق في صحراء سيناء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="7"><figure class="ph"><img src="img/burth.jpg" alt="جبال سيناء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="8"><figure class="ph"><img src="img/leader.jpg" alt="ضابط مصري يشرح لجندي كيفية استخدام السلاح" style="object-position:50% 50%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="9"><figure class="ph"><img src="img/hero.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="10"><figure class="ph"><img src="img/sinai.jpg" alt="طريق في صحراء سيناء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="11"><figure class="ph"><img src="img/burth.jpg" alt="جبال سيناء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="12"><figure class="ph"><img src="img/hero.jpg" alt="جنود مصريون يرفعون العلم في سيناء" style="object-position:50% 28%"><figcaption>صورة: أرشيف · ملكية عامة</figcaption></figure></div>
+<div class="scene" data-step="13"><figure class="ph"><img src="img/sinai.jpg" alt="طريق في صحراء سيناء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+<div class="scene" data-step="14"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>الانتماء مواقف وتضحيات<em>عاش بطلًا أو مات شهيدًا</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>قائد يجمع الشجاعة والعلم<em>وأخٌ لجنوده وبارٌّ بوالديه</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>سيناء أمانة<em>لا يجوز التفريط فيها</em></span></div>
+    <div class="node"><span class="ic">٤</span><span>البرث: رمز خالد للفداء<em>ختم بوابة سيناء بدمه</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="15"><div class="halo-art">
+    <div class="rings"></div><div class="rings"></div><div class="rings"></div>
+    <div class="reveal-wrap" style="position:relative;z-index:3">
+      <div class="big-name" style="font-size:clamp(30px,4.4vw,68px)">★</div>
+      <p class="sub">خلصت الدرس الثاني — الوحدة الأولى: أنا مصري</p>
+    </div>
+  </div></div>
+      <div class="guide">
+        <svg class="buddy" viewBox="0 0 60 84" aria-hidden="true">
+          <defs><radialGradient id="buddyGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff4cc"/><stop offset="1" stop-color="#f4c14b"/></radialGradient></defs>
+          <path d="M30 2 v10" stroke="#b8862a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="30" cy="2" r="3" fill="#ffd97a"/>
+          <rect x="12" y="14" width="36" height="46" rx="12" fill="url(#buddyGlow)" stroke="#b8862a" stroke-width="2"/>
+          <rect x="18" y="22" width="24" height="26" rx="8" fill="#fff8e2" opacity=".95"/>
+          <circle cx="25" cy="34" r="3" fill="#2a1a00"/><circle cx="35" cy="34" r="3" fill="#2a1a00"/>
+          <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
+        </svg>
+        <div class="bubble" id="guideText">أنا «ضياء». الدرس ده قراءة عن البطل أحمد منسي. الطريقة زي كل درس: تقرا المثال، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.</div>
+      </div>
+      <div class="cap" id="capText">جبال سيناء</div>
+    </div>
+    <div class="panel">
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">الوحدة الأولى · أنا مصري</span><span class="badge">الدرس الثاني</span><h1><span class="stepnum">١</span>أسطورة مصرية</h1><p class="lead">الدرس ده قراءة عنوانها <b>«أسطورة مصرية»</b>، وبيحكي عن البطل <b>أحمد منسي</b>.</p>
+  <p>النص من الكتاب، وكل كلمة فيه زي ما هي في صفحة ٤٧.</p>
+  <h3>الدرس متقسّم أربع أقسام</h3>
+  <ul class="idx">
+    <li><b>القسم الأول: مدخل الدرس</b> — التمهيد، والبطل، وخريطة النص.</li>
+    <li><b>القسم الثاني: النص كلمة كلمة</b> — الفقرات الأربع، ومعاني مفردات كل فقرة.</li>
+    <li><b>القسم الثالث: الفهم والتحليل</b> — المرادف والمضاد، وصحّ وخطأ، والاختيار من متعدد، والإكمال، وأسئلة المستويات العليا، ودلالات الألفاظ.</li>
+    <li><b>القسم الرابع: الخلاصة</b> — خريطة الدرس، ثم نهاية الدرس.</li>
+  </ul>
+  <h3>والخطوات بتشتغل إزاي؟</h3>
+  <p>في كل خطوة بتقرا النص الأول، وتجاوب على سؤال الكتاب، و<b>الشرح بيظهر بعد ما تجاوب</b>. وأي كلمة ملوّنة في الفقرة تضغط عليها يظهر معناها في مكانها.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
+<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">تمهيد</span><h2><span class="stepnum">٢</span>عن ماذا يتحدّث النص؟</h2><h3>التمهيد كما في الكتاب</h3>
+  <p class="lead">يتناول هذا النص الحديث عن البطل أحمد منسي الذي قدّم نفسه وروحه فداء لوطنه مصر، ويذكر بعض صفاته الشخصية، ودوره العظيم الذي قام به تجاه الجماعات الإرهابية من أجل الحفاظ على أمن وطنه واستقراره.</p>
+  <h3>قبل ما نكمل</h3>
+  <p>جاوب على السؤالين دول من التمهيد اللي قريته.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">عمَّ يتحدّث هذا النص؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>عن البطل أحمد منسي وصفاته ودوره تجاه الجماعات الإرهابية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>عن تاريخ الجيش المصري في الحروب القديمة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>عن حياة الجنود في زمن السلم</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>عن سيناء ومدنها فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>التمهيد بيقول لنا ثلاث حاجات: النص عن <b>أحمد منسي</b>، وبيذكر <b>صفاته الشخصية</b>، وبيحكي <b>دوره العظيم تجاه الجماعات الإرهابية</b> عشان أمن البلد واستقراره.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما الغاية التي قام منسي بدوره العظيم من أجلها؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الحفاظ على أمن وطنه واستقراره</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الحصول على ترقية عسكرية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الشهرة بين الناس</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>السفر خارج مصر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>البطل أحمد منسي ←</button></div></div></div></section>
+<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">البطل</span><h2><span class="stepnum">٣</span>مَن هو أحمد منسي؟</h2><h3>قبل ما نقرا</h3>
+  <p>جاوب على السؤالين دول، وبعدها بطاقة البطل كاملة من النص هتظهر.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">في أي محافظة وُلد البطل أحمد منسي؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الشرقية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>البحيرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>شمال سيناء</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الإسكندرية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>بطاقته كما في النص</h3>
+     <table class="summary">
+       <tr><td>اسمه</td><td>العقيد أركان حرب <b>أحمد صابر منسي</b>.</td></tr>
+       <tr><td>ميلاده</td><td><b>٤ أكتوبر ١٩٧٨م</b>، بقرية <b>بني قريش</b>، بمركز <b>منيا القمح</b>، بمحافظة <b>الشرقية</b>.</td></tr>
+       <tr><td>تعليمه</td><td>التحق بـ<b>الكلية الحربية</b>، وتخرّج فيها.</td></tr>
+       <tr><td>سلاحه</td><td>انضم إلى <b>قوات الصاعقة المصرية</b>.</td></tr>
+       <tr><td>تسليحه بالعلم</td><td>حصل على <b>دورات متقدمة</b> في مجال العمليات الخاصة، ونال درجة <b>الماجستير في العلوم العسكرية</b>.</td></tr>
+       <tr><td>استشهاده</td><td><b>٧ يوليو ٢٠١٧م</b> في كمين «البرث» برفح.</td></tr>
+     </table></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">بأي كلية التحق أحمد منسي بعد الثانوية؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الكلية الحربية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>كلية الهندسة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>كلية الطب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>كلية الشرطة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>خريطة النص ←</button></div></div></div></section>
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الدرس</span><span class="badge">خريطة النص</span><h2><span class="stepnum">٤</span>فقرات النص الأربع</h2><h3>خريطة النص</h3>
+  <ul class="idx">
+    <li><b>الفقرة الأولى:</b> نشأة البطل أحمد منسي وانضمامه للجيش المصري.</li>
+    <li><b>الفقرة الثانية:</b> منسي: القائد والإنسان.</li>
+    <li><b>الفقرة الثالثة:</b> بطولات منسي في سيناء وحماية أرض الوطن.</li>
+    <li><b>الفقرة الرابعة:</b> ملحمة البرث: تضحية خالدة.</li>
+  </ul>
+  <p>وكل فقرة معاها معاني كلماتها من الكتاب، وهتيجي في مكانها جوّه الفقرة نفسها.</p><div class="actions"><button class="btn hidden" data-next>الفقرة الأولى ←</button></div></div></div></section>
+<section class="screen" id="p1"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · النص كلمة كلمة</span><span class="badge">الفقرة الأولى</span><h2><span class="stepnum">٥</span>نشأة البطل وانضمامه للجيش المصري</h2><h3>نص الفقرة</h3>
+  <p class="lead">«الاِنْتِمَاءُ وَالوَفَاءُ لِلْوَطَنِ لَيْسَتْ مُجَرَّدَ كَلِمَاتٍ تُقَالُ، بَلْ مَوَاقِفُ وَتَضْحِيَّاتٌ، وَقَدْ <button class="w" type="button" data-m="ظهرت، وضحت، والمضاد: اختفت">تَجَلَّتْ</button> هَذِهِ المَعَانِي فِي سِيرَةِ الشَّهِيدِ البَطَلِ أَحْمَد مَنْسِي، الَّذِي اخْتَارَ أَنْ يَعِيشَ بَطَلًا، أَوْ يَمُوتَ شَهِيدًا فِي مَيْدَانِ <button class="w" type="button" data-m="العزة، الكرامة، والمضاد: الإهانة">الشَّرَفِ</button>.»</p>
+  <p>وُلِدَ <button class="w" type="button" data-m="الرتبة العسكرية، والجمع: العقداء">العَقِيدُ</button> أَرْكَان حَرْب أَحْمَد صَابِر مَنْسِي فِي ٤ أُكْتُوبَر ١٩٧٨م، بِقَرْيَةِ بَنِي قُرَيْش، بِمَرْكَزِ مَنْيَا القَمْح، بِمُحَافَظَةِ الشَّرْقِيَّةِ. <button class="w" type="button" data-m="شبَّ، نما">نَشَأَ</button> فِي أُسْرَةٍ <button class="w" type="button" data-m="ثبّتت وأكدت">غَرَسَتْ</button> فِيهِ القِيَمَ الدِّينِيَّةَ السَّمْحَةَ وَحُبَّ الوَطَنِ، وَعَلَّمَتْهُ كَيْفَ يَكُونُ إِنْسَانًا قَبْلَ أَنْ يَكُونَ جُنْدِيًّا. <button class="w" type="button" data-m="انضم، والمضاد: انفصل، افترق">اِلْتَحَقَ</button> بِالكُلِّيَّةِ الحَرْبِيَّةِ، وَتَخَرَّجَ فِيهَا، وَانْضَمَّ إِلَى قُوَّاتِ الصَّاعِقَةِ المِصْرِيَّةِ، وَكَانَ حَرِيصًا عَلَى أَنْ <button class="w" type="button" data-m="يتزوّد">يَتَسَلَّحَ</button> بِالعِلْمِ؛ إِيمَانًا مِنْهُ بِأَنَّ القَائِدَ النَّاجِحَ لَا بُدَّ أَنْ يَجْمَعَ بَيْنَ الشَّجَاعَةِ وَالعِلْمِ لِخِدْمَةِ وَطَنِهِ؛ فَحَصَلَ عَلَى دَوْرَاتٍ مُتَقَدِّمَةٍ فِي مَجَالِ العَمَلِيَّاتِ الخَاصَّةِ، وَ<button class="w" type="button" data-m="حصل على">نَالَ</button> دَرَجَةَ المَاجِسْتِير فِي العُلُومِ العَسْكَرِيَّةِ.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">من القائد الناجح في نظر البطل «أحمد منسي»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الذي يجمع بين الشجاعة والعلم لخدمة وطنه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الذي يحصل على أعلى الدرجات العلمية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الذي يعرف متى يتراجع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الذي يقود جنوده من الصفوف الخلفية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>منسي كان حريص إنه يتسلّح بالعلم مع الشجاعة، لأنه شايف إن <b>القائد الناجح لازم يجمع بين الشجاعة والعلم</b> عشان يخدم بلده. وعشان كده خد دورات متقدمة في العمليات الخاصة، ونال الماجستير في العلوم العسكرية.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">وُلد البطل أحمد منسي في:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>٤ أكتوبر ١٩٧٨م</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>٤ أكتوبر ١٩٨٧م</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>٧ يوليو ١٩٧٨م</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>٤ نوفمبر ١٩٧٨م</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">انضم منسي بعد تخرّجه إلى:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>قوات الصاعقة المصرية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>القوات البحرية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>القوات الجوية</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حرس الحدود</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «غرسَت فيه القيم»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ثبّتت وأكدت</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قالت وكررت</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تابعت ولاحظت</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>نسيت وأهملت</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الفقرة الثانية ←</button></div></div></div></section>
+<section class="screen" id="p2"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · النص كلمة كلمة</span><span class="badge">الفقرة الثانية</span><h2><span class="stepnum">٦</span>منسي: القائد والإنسان</h2><h3>نص الفقرة</h3>
+  <p class="lead"><button class="w" type="button" data-m="اتصفت">اتَّسَمَتْ</button> شَخْصِيَّتُهُ <button class="w" type="button" data-m="عكس الهزل">بِالجِدِّيَّةِ</button> وَالاِلْتِزَامِ وَالتَّوَاضُعِ، وَكَانَ مَعْرُوفًا بِعِلَاقَتِهِ الإِنْسَانِيَّةِ بِجُنُودِهِ، يُعَامِلُهُمْ كَإِخْوَةٍ، يَطْمَئِنُّ دَائِمًا عَلَى أَحْوَالِهِمُ الشَّخْصِيَّةِ، يُشَارِكُهُمُ الطَّعَامَ، لَا يَأْكُلُ قَبْلَ أَنْ يَتَأَكَّدَ أَنَّ كُلَّ جُنُودِهِ تَنَاوَلُوا طَعَامَهُمْ. وَعَلَى الرَّغْمِ مِنَ <button class="w" type="button" data-m="ضد الفراغ">انْشِغَالِهِ</button> بِقِيَامِهِ بِمَسْئُولِيَّاتِهِ الكُبْرَى تِجَاهَ وَطَنِهِ مِصْرَ، لَمْ يَنْسَ أَهْلَهُ وَالمُحِيطِينَ بِهِ؛ فَقَدْ كَانَ <button class="w" type="button" data-m="مطيعًا، محسنًا، والجمع: بررة، والمضاد: عاقًّا">بَارًّا</button> بِوَالِدَيْهِ، وَخَيْرَ <button class="w" type="button" data-m="معين، مساعد، والجمع: أعوان">عَوْنٍ</button> لِمَنْ يَحْتَاجُ لِلْمُسَاعَدَةِ.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">حدد الصفات التي ميّزت «أحمد منسي» إنسانًا وقائدًا.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الجدية والالتزام والتواضع</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>القسوة والانضباط والغرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الهزل والتسامح والإهمال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التردد والحذر والانطواء</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>اتسمت شخصيته بـ<b>الجدية والالتزام والتواضع</b>، وكان إنسانًا مع جنوده قبل ما يكون قائدًا: بيعاملهم كإخوة، ويطمئن على أحوالهم الشخصية، ويشاركهم الأكل، ومياكلش قبل ما يتأكد إن كلهم أكلوا.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">متى كان منسي يأكل طعامه؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بعد أن يتأكد أن كل جنوده تناولوا طعامهم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قبل جنوده دائمًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مع أسرته فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>في وقت محدد لا يتغيّر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«كان بارًّا بوالديه» — معنى «بارًّا»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مطيعًا محسنًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بعيدًا عنهما</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مشغولًا دائمًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>عاتبًا عليهما</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «انشغاله»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فراغه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تخوّفه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>إهماله</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تفريطه</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الفقرة الثالثة ←</button></div></div></div></section>
+<section class="screen" id="p3"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · النص كلمة كلمة</span><span class="badge">الفقرة الثالثة</span><h2><span class="stepnum">٧</span>بطولات منسي في سيناء وحماية أرض الوطن</h2><h3>نص الفقرة</h3>
+  <p class="lead">كَانَ قَائِدًا لَا يَعْرِفُ التَّرَاجُعَ، يَتَقَدَّمُ الصُّفُوفَ وَلَا يَتْرُكُ رِجَالَهُ، <button class="w" type="button" data-m="المراد: دخل، شارك، والمضاد: انسحب">خَاضَ</button> مَعَ جُنُودِهِ بِطُولَاتٍ عَظِيمَةً ضِدَّ <button class="w" type="button" data-m="مواضع تجمُّع، والمفرد: بؤرة">بُؤَرِ</button> الإِرْهَابِ فِي سِينَاءَ؛ مِنْهَا: عَمَلِيَّةُ تَطْهِيرٍ نَاجِحَةٍ فِي مِنْطَقَةِ «الشَّيْخ زُوَيْد» الَّتِي <button class="w" type="button" data-m="أدت إلى">أَسْفَرَتْ عَنْ</button> القَضَاءِ عَلَى عَدَدٍ مِنَ القِيَادَاتِ الإِرْهَابِيَّةِ، وَضَبْطِ كَمِّيَّاتٍ كَبِيرَةٍ مِنَ الأَسْلِحَةِ وَالمُتَفَجِّرَاتِ، فَكَانَ <button class="w" type="button" data-m="حافزه، محرّكه، والجمع: دوافع">دَافِعُهُ</button> إِيمَانُهُ الحَقِيقِيُّ بِأَنَّ سِينَاءَ جُزْءٌ غَالٍ مِنْ تُرَابِ مِصْرَ وَبَوَّابَتُهَا الشَّرْقِيَّةَ، لَا يَجُوزُ أَنْ <button class="w" type="button" data-m="نُقصّر، نُضيّع، والمضاد: نحافظ، نصون">نُفَرِّطَ</button> فِيهَا أَوْ أَنْ تَمَسَّ بِسُوءٍ. فَكَانَ دَائِمًا يَقُولُ لِجُنُودِهِ: «نَحْنُ هُنَا مِنْ أَجْلِ أَنْ نَحْمِيَ هَذِهِ الأَرْضَ، وَإِذَا اسْتُشْهِدْنَا نَمُوتُ وَنَحْنُ رَافِعُونَ رُءُوسَنَا».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">حدد الدافع الذي جعل «منسي» يبذل كل جهده من أجل حماية أرض سيناء.</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>إيمانه بأن سيناء جزء غالٍ من تراب مصر وبوابتها الشرقية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>رغبته في الحصول على ترقية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أهمية سيناء السياحية والاقتصادية</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>خوفه من المساءلة العسكرية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>دافعه كان <b>إيمانه</b> إن سيناء جزء غالي من تراب مصر وبوابتها الشرقية، ومينفعش نفرّط فيها أو حد يمسّها بسوء. وكان دايمًا يقول لجنوده إنهم هنا عشان يحموا الأرض، ولو استشهدوا يموتوا وهم رافعين رءوسهم.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ماذا أسفرت عملية التطهير في منطقة «الشيخ زويد»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>القضاء على عدد من القيادات الإرهابية وضبط كميات كبيرة من الأسلحة والمتفجرات</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>استشهاد جميع أفراد الوحدة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>انسحاب القوات من سيناء</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>توقّف العمليات العسكرية في سيناء</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«خاض مع جنوده بطولات» — معنى «خاض»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>دخل وشارك</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>انسحب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تردّد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تخوّف</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مفرد «بؤَر»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بؤرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بئر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>بائرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>بؤار</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الفقرة الرابعة ←</button></div></div></div></section>
+<section class="screen" id="p4"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · النص كلمة كلمة</span><span class="badge">الفقرة الرابعة</span><h2><span class="stepnum">٨</span>ملحمة البرث: تضحية خالدة</h2><h3>نص الفقرة</h3>
+  <p class="lead">بهذه الروح واجه منسي كل التحديات، حتى جاء يوم ٧ يوليو ٢٠١٧م، حين تعرّض كمين البرث في رفح لهجوم <button class="w" type="button" data-m="المراد: مفاجئ">غادر</button> استمرّ حوالي أربع ساعات، استخدم فيه الإرهابيون أسلحة ثقيلة وسيارات <button class="w" type="button" data-m="مليئة بالمتفجرات">مُفَخَّخَة</button>.</p>
+  <p><button class="w" type="button" data-m="واجه، والمضاد: استسلم، خضع">تصدّى</button> البطل للهجوم بكل شجاعة، رافضًا الانسحاب، حتى إنه أصيب أكثر من مرّة، وفي لحظة بطولة <button class="w" type="button" data-m="نادرة، فريدة، والمضاد: تقليدية">استثنائية</button> صعد منسي إلى سطح المبنى، مظهرًا نفسه ليشغل انتباه الإرهابيين، ويمنح جنوده فرصة لنقل زملائهم المصابين والشهداء بعيدًا عن <button class="w" type="button" data-m="المراد: مجال، نطاق، والجمع: مرامٍ">مرمى</button> النيران. ظلّ يقاتل حتى لقي ربه شهيدًا، وتحوّل باستشهاده رمزًا <button class="w" type="button" data-m="باقيًا، والمضاد: فانيًا، زائلًا">خالدًا</button> للـ<button class="w" type="button" data-m="التضحية">فداء</button>، فرسم بجسده حدود الكرامة، وبدمه <button class="w" type="button" data-m="المراد: أغلق">ختم</button> بوّابة سيناء، كأنها قفل من نار لا يُفتح إلا لأبناء الوطن.</p>
+  <p class="note"><b>حاشية الكتاب:</b> البَرَث: اسم منطقة في جنوب مدينة رفح شمال سيناء شهدت معارك شرسة بين الجيش المصري والجماعات الإرهابية.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كيف ظهرت بطولة «منسي» في يوم ٧ يوليو ٢٠١٧م؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صعد إلى سطح المبنى مظهرًا نفسه ليشغل انتباه الإرهابيين ويمنح جنوده فرصة نقل المصابين</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>انسحب بالجنود لحماية أرواحهم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>انتظر وصول الدعم دون أن يتحرك</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>سلّم الكمين للإرهابيين وتفاوض معهم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>المعنى ببساطة</h3>
+     <p>يوم ٧ يوليو ٢٠١٧ تعرّض كمين البرث في رفح لهجوم غادر استمر أربع ساعات. منسي رفض ينسحب، واتصاب أكتر من مرة، وفي لحظة بطولة صعد على سطح المبنى وظهر نفسه عشان يشغل انتباه الإرهابيين ويدي جنوده فرصة ينقلوا المصابين والشهداء بعيد عن مرمى النيران، وفضل يقاتل لحد ما استشهد.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كم استمرّ الهجوم على كمين «البرث»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حوالي أربع ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>حوالي ثلاث ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حوالي ست ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حوالي تسع ساعات</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">بماذا هاجم الإرهابيون كمين «البرث»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بأسلحة ثقيلة وسيارات مفخخة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بالأسلحة البيضاء فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>بالطائرات المسيّرة فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>بالقوارب السريعة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">المراد بـ«استثنائية»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نادرة، فريدة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تقليدية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مؤقتة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>بسيطة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">جمع «مرمى»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مرامٍ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مرامي</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أرماء</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مرميات</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>المرادف والمضاد ←</button></div></div></div></section>
+<section class="screen" id="f1"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ١</span><h2><span class="stepnum">٩</span>المرادف والمضاد والمفرد والجمع</h2><h3>من تدريبات الكتاب</h3>
+  <p>اختر الإجابة الصحيحة مما بين القوسين.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«غرسَت» في سياقها تعني:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ثبّتت وأكدت</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قالت وكررت</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>نصحت وأخبرت</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تابعت ولاحظت</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «اتسمت»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>اتصفت</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تكوّنت</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تغيّرت</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ظهرت</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «انشغاله»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فراغه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>تخوّفه</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>إهماله</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تفريطه</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى «دافعه»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حافزه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مساعدته</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>معلمه</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>قائده</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «خاض»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>انسحب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>هجم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تردّد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تخوّف</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مفرد «دورات»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>دورة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>دائر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>دائرة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مُدَوَّر</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">جمع «مرمى»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مرامٍ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أرماء</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مرميّات</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مرامية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">مضاد «بارًّا»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>عاقًّا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مطيعًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>محسنًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>كريمًا</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>صحّ أم خطأ ←</button></div></div></div></section>
+<section class="screen" id="f2"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٢</span><h2><span class="stepnum">١٠</span>صحّ أم خطأ</h2><h3>من تدريبات الكتاب</h3>
+  <p>ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة غير الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">الانتماء لا يكون إلا بالمواقف والتضحيات.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — وُلد في ٤ أكتوبر ١٩٧٨م بقرية بني قريش بمركز منيا القمح بالشرقية.">
+    <p class="qt">وُلد البطل منسي في ٤ أكتوبر ١٩٨٧م بقرية بني مزار.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — كان بارًّا بوالديه وخير عون لمن يحتاج المساعدة.">
+    <p class="qt">لم يعطِ منسي الاهتمام الكافي لأهله والمحيطين به بسبب ظروف عمله الخاصة.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — كان يتقدّم الصفوف ولا يترك رجاله.">
+    <p class="qt">كان منسي يترك رجاله في الصفوف الأمامية ويكتفي بتوجيههم.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">سيناء هي بوابة مصر من الناحية الشرقية.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — كانت عملية ناجحة أسفرت عن القضاء على قيادات إرهابية وضبط أسلحة ومتفجرات.">
+    <p class="qt">عملية التطهير التي قام بها منسي وجنوده محدودة ولم تُفضِ بشيء.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="خطأ ✓ — أصيب أكثر من مرّة.">
+    <p class="qt">أُصيب منسي إصابة واحدة أدّت إلى استشهاده.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>خطأ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>صح</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">استُشهد البطل منسي في ٧ يوليو عام ٢٠١٧م.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صح</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>اختيار من متعدد ←</button></div></div></div></section>
+<section class="screen" id="f3"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٣</span><h2><span class="stepnum">١١</span>اختيار من متعدد</h2><h3>من تدريبات الكتاب</h3>
+  <p>اختر الإجابة الصحيحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كان منسي حريصًا على أن يتسلح بالعلم، والسبب في ذلك:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>رغبته في الجمع بين الشجاعة والعلم لخدمة وطنه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خوفه من الجهل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>إصراره على الحصول على الدرجات العلمية العليا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>رغبته في الشهرة العلمية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">حصل منسي على درجة الماجستير في العلوم:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>العسكرية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الاستراتيجية</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>السياسية</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الاقتصادية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كان منسي يطمئن دائمًا على جنوده:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الأحوال الشخصية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الحالة الصحية فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الاستعداد القتالي فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الروح المعنوية فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«كان قائدًا لا يعرف التراجع». يدل التعبير السابق على:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الجرأة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الثقة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الذكاء</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الجدية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">استمرّ الهجوم على كمين «البرث» حوالي:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أربع ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ثلاث ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ست ساعات</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تسع ساعات</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">الدافع الحقيقي وراء قيام منسي بتطهير سيناء من بؤر الإرهاب:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>إيمانه بعظمة هذا الجزء من تراب الوطن وأنه لا يجوز التفريط فيه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>قدسية أرض سيناء الطاهرة المباركة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أهمية الموقع الجغرافي لمحافظة سيناء</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أهمية أرض سيناء من الناحية السياحية والاقتصادية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«وفي لحظة بطولة استثنائية صعد منسي إلى سطح المبنى». هذا التعبير يدل على:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أعلى درجات الفداء والتضحية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أهمية البطولة في تحقيق النصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ضرورة الجرأة في اتخاذ القرار</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التخطيط الجيد لتنفيذ المهام</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«... مظهرًا نفسه ليشغل انتباه الإرهابيين». يمكننا من خلال تلك العبارة وصف منسي بـ:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الذكاء والدهاء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الثقة والهدوء</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>التخطيط الجيد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التأني والحرص</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>أكمل ما يأتي ←</button></div></div></div></section>
+<section class="screen" id="f4"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٤</span><h2><span class="stepnum">١٢</span>أكمل ما يأتي</h2><h3>من تدريبات الكتاب</h3>
+  <p>أكمل ما يأتي باختيار التكملة الصحيحة:</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">وضع البطل أحمد منسي نفسه بين خيارين لا ثالث لهما، هما:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أن يعيش بطلًا أو يموت شهيدًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أن ينتصر أو ينسحب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أن يتعلّم أو يقاتل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أن يبقى في سيناء أو يرجع للقاهرة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">اتسمت شخصية منسي بـ ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الجدية والالتزام والتواضع</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>القسوة والغرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الهزل والإهمال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>التردد والانطواء</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كان منسي يقول دائمًا لجنوده: «......»</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نحن هنا من أجل أن نحمي هذه الأرض، وإذا استشهدنا نموت ونحن رافعون رءوسنا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نحن هنا من أجل الشهرة والمجد</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لا تتراجعوا أبدًا ولو كان الثمن حياتكم جميعًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>العلم سلاح لا يقل أهمية عن البندقية</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">استخدم الإرهابيون في الهجوم على كمين «البرث» ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أسلحة ثقيلة وسيارات مفخخة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أسلحة بيضاء فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>طائرات مسيّرة فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>قوارب سريعة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">صعد منسي إلى سطح مبنى كمين «البرث»، مظهرًا نفسه ليشغل ......</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>انتباه الإرهابيين ليمنح جنوده فرصة نقل المصابين والشهداء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>وقت القوات حتى تصل الطائرات</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>انتباه الإعلام إلى البطولة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>انتباه قادته إلى الهجوم</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>أسئلة المستويات العليا ←</button></div></div></div></section>
+<section class="screen" id="f5"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٥</span><h2><span class="stepnum">١٣</span>أسئلة المستويات العليا</h2><h3>من أسئلة الكتاب</h3>
+  <p>اختر الإجابة الصحيحة، وبعد كل سؤال هيظهر جواب الكتاب كامل.</p>
+  <h3>وأسئلة مقالية تفكر فيها</h3>
+  <ul class="idx">
+    <li>وضح المقصود بعبارة: «الانتماء والوفاء للوطن ليست مجرد كلمات تُقال».</li>
+    <li>بمَ تفسر بقاء سيرة منسي خالدة رغم رحيله؟</li>
+    <li>ما الرسالة التحذيرية التي يمكن أن يستقبلها أي عدو من قراءة هذا النص؟</li>
+    <li>عدّد صفات البطل منسي كما استنتجتها من النص.</li>
+    <li>اشرح التشبيه في: «ختم بوابة سيناء كأنها قفل من نار».</li>
+  </ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«العلم سلاح لا يقل أهمية عن البندقية». كيف طبّق منسي هذه المقولة؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>لم يكتفِ بمهارته العسكرية، بل حصل على دورات متقدمة ونال الماجستير في العلوم العسكرية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ترك الجيش وتفرّغ للدراسة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>اكتفى بالشجاعة وحدها في المعارك</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>علّم جنوده القراءة والكتابة فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>لم يكتفِ منسي بمهارته العسكرية بعد تخرجه في الكلية الحربية، بل سعى لتطوير نفسه علميًّا؛ فحصل على دورات متقدمة في مجال العمليات الخاصة، ونال درجة الماجستير في العلوم العسكرية.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">كيف يوضح النص أن مفهوم «الإنسانية» يسبق «الجدية» في بناء شخصية القائد البطل؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أسرته علّمته كيف يكون إنسانًا قبل أن يكون جنديًّا، فكان ذلك سببًا رئيسًا في كونه قائدًا وبطلًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>كان يترك العمل العسكري لأجل أسرته</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>كان يتسامح مع الإرهابيين</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>كان يخفي جدّيته عن جنوده</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>يوضح النص ذلك من خلال نشأة منسي في أسرة علّمته «كيف يكون إنسانًا قبل أن يكون جنديًّا»؛ فكان ذلك سببًا رئيسًا في كونه قائدًا وبطلًا.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما دلالة وصف سيناء في النص بأنها «بوابة مصر الشرقية»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أهميتها الاستراتيجية والأمنية؛ فحمايتها أمان لمصر والتفريط فيها تهديد لأمنها</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أنها أشهر مكان سياحي في مصر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أنها أكبر محافظة من حيث المساحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أنها البوابة الوحيدة للتجارة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>الأهمية الاستراتيجية والأمنية لسيناء؛ فحمايتها تعني أمان مصر، والتفريط فيها يعني تهديد مصر واختراق أمنها.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">ما العلاقة بين «التواضع» و«البطولة» في ضوء شخصية منسي؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>التواضع محرّك البطولة الصادقة؛ فالبطل المتواضع يرى نفسه خادمًا لوطنه ولجنوده</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>التواضع يقلّل من شجاعة البطل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لا علاقة بينهما</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>البطولة تعني البحث عن المجد الشخصي</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>التواضع هو محرك البطولة الصادقة؛ فالبطل المتواضع لا يبحث عن شهرة أو مجد شخصي، بل يرى نفسه خادمًا لوطنه ولجنوده، وهذا ما يجعله بطلًا مؤثرًا.</p></div>
+  </div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">إلامَ يرمز صعود منسي إلى سطح المبنى في كمين «البرث»؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>إلى التضحية بالذات في سبيل الآخرين، وإلى الذكاء الاستراتيجي بتشتيت العدو وكسب الوقت</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>إلى رغبته في الهروب من الميدان</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>إلى انتظاره وصول أوامر جديدة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>إلى محاولته الاستسلام</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>جواب الكتاب</h3>
+     <p>يرمز إلى أسمى معاني التضحية؛ وهو التضحية بالذات في سبيل الآخرين، ويرمز أيضًا إلى الذكاء الاستراتيجي؛ حيث أراد تشتيت العدو وكسب الوقت لنقل المصابين.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>دلالات الألفاظ ←</button></div></div></div></section>
+<section class="screen" id="f6"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · الفهم والتحليل</span><span class="badge">تدريب ٦</span><h2><span class="stepnum">١٤</span>دلالات الألفاظ</h2><h3>ما دلالة كل تعبير؟</h3>
+  <table class="summary">
+    <tr><td>«ميدان الشرف»</td><td>أن ساحة المعركة رمز للعزة والكرامة.</td></tr>
+    <tr><td>«علّمته كيف يكون إنسانًا قبل أن يكون جنديًّا»</td><td>الأولوية المطلقة للقيم الخُلُقية والإنسانية.</td></tr>
+    <tr><td>«كان حريصًا على أن يتسلح بالعلم»</td><td>إدراك منسي لأهمية العلم الكبرى.</td></tr>
+    <tr><td>«لا يأكل قبل أن يتأكد أن كل جنوده تناولوا طعامهم»</td><td>الشعور بالمسئولية والتحلي بالإيثار.</td></tr>
+    <tr><td>«كان قائدًا لا يعرف التراجع»</td><td>الشجاعة المطلقة والاستعداد للتضحية.</td></tr>
+    <tr><td>«نحن هنا من أجل أن نحمي هذه الأرض»</td><td>إدراك الغاية والإيمان بضرورة السعي لتحقيقها.</td></tr>
+    <tr><td>«نموت ونحن رافعون رءوسنا»</td><td>التحلي بالكرامة وعزة النفس.</td></tr>
+    <tr><td>«هجوم غادر»</td><td>الجُبن والمكر، وعدم المواجهة الشريفة من الإرهابيين.</td></tr>
+    <tr><td>«رمزًا خالدًا للفداء»</td><td>تضحية منسي ستبقى حية وملهمة عبر الأجيال.</td></tr>
+    <tr><td>«كأنها قفل من نار»</td><td>أن سيناء أصبحت سدًّا لا يمكن اختراقه.</td></tr>
+  </table>
+  <h3>والتشبيه في النص</h3>
+  <p>«ختم بوابة سيناء كأنها قفل من نار» — تشبيه بوابة سيناء بقفل مصنوع من نار، يبرزه صمودها.</p>
+  <p>والعلاقة بين «يعيش - يموت - قفل - يُفتح» علاقة <b>تضاد</b> تبرز المعنى وتوضحه.</p><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
+<section class="screen" id="z1"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة</span><span class="badge">خلاصة</span><h2><span class="stepnum">١٥</span>خريطة الدرس</h2><h3>الفكرة الرئيسة</h3>
+  <p>تجسيد أحمد منسي كرمز للتضحية والفداء من أجل الوطن.</p>
+  <h3>الفكر الفرعية</h3>
+  <ul class="idx">
+    <li>نشأة منسي وقيمه الأساسية.</li>
+    <li>صفات منسي القيادية والإنسانية.</li>
+    <li>بطولات منسي في سيناء.</li>
+    <li>ملحمة البرث وتحوّل منسي إلى رمز للفداء والكرامة.</li>
+  </ul>
+  <h3>الغرض من النص</h3>
+  <p>إبراز سيرة البطل أحمد منسي والإشادة به وتمجيده.</p>
+  <h3>الشعور العام</h3>
+  <p>الفخر والاعتزاز الشديد بالشهيد أحمد منسي، والتقدير العميق له.</p>
+  <h3>القيم التي نتعلمها</h3>
+  <p>الانتماء والوفاء للوطن — الشجاعة والإقدام — القيادة الواعية وتحمّل المسئولية — التواضع وبر الوالدين — الشهادة سبيل الكرامة — الصمود وعدم الاستسلام.</p><div class="actions"><button class="btn hidden" data-next>نهاية الدرس ←</button></div></div></div></section>
+<section class="screen" id="end"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة</span><span class="badge">تمّ الدرس</span><h2><span class="stepnum">١٦</span>خلصت الدرس</h2><h3>اللي خدته في الدرس ده</h3>
+  <ul class="idx">
+    <li><b>النص:</b> «أسطورة مصرية» عن البطل أحمد منسي، أربع فقرات.</li>
+    <li><b>المفردات:</b> كلمات الفقرات بمعانيها من الكتاب، ومعاها المرادف والمضاد والمفرد والجمع.</li>
+    <li><b>التدريبات:</b> صحّ وخطأ، والاختيار من متعدد، والإكمال، وأسئلة المستويات العليا، ودلالات الألفاظ.</li>
+  </ul>
+  <h3>وعدّد نجومك</h3>
+  <p>كل إجابة صح خدت عليها نجمة.</p>
+  <h3>مصادر الصور</h3>
+  <ul class="idx">
+    <li><b>جبال سيناء</b> — <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Sinai,_Egypt,_Canyon_through_the_mountains,_majestic_desert_landscape.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>جنود مصريون يرفعون العلم في سيناء (أكتوبر ١٩٧٣)</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Egyptian_soldiers_raising_the_Egyptian_Armed_Forces_flag_in_Sinai.png" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>صورة أرشيفية لتخرّج ضباط مصريين</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Sadat_at_a_military_school_graduation.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>ضابط مصري مع جنوده</b> — أرشيف · ملكية عامة — <a href="https://commons.wikimedia.org/wiki/File:Egyptian_instructing.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>طريق في صحراء سيناء</b> — <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Sinai,_Egypt,_Road_through_the_desert_landscape,_rocky_peaks_and_valleys.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+    <li><b>جبال سيناء (البرث)</b> — <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Sinai_Desert,_Egypt,_Road,_rocky_peaks.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li>
+  </ul>
+  <p>الصور كلها من ويكيميديا كومنز، وكل صورة مكتوب معاها اسم صاحبها ورخصتها. وصورة البطل نفسها مش متاحة برخصة حرة، فالصور بتعبّر عن المكان والزمان اللي عاش فيهما.</p><div class="actions"><a class="btn ghost" href="../">رجوع للوحدة ←</a> <button class="btn ghost" id="restart" type="button">ابدأ من الأول</button></div></div></div></section>
+    </div>
+  </main>
+</div>
+<script>
+window.STEPS = [{"guide":"أنا «ضياء». الدرس ده قراءة عن البطل أحمد منسي. الطريقة زي كل درس: تقرا المثال، وتجاوب على سؤال الكتاب، وبعدها الشرح بيظهر لوحده.","caption":"جبال سيناء"},{"guide":"اقرا التمهيد، وبعدين جاوب. المعنى هيظهر بعد ما تجاوب.","caption":"العلم المصري في سيناء"},{"guide":"جاوب على السؤالين من اللي تعرفه، وبعدها بطاقته كاملة زي ما جاءت في النص.","caption":"صورة أرشيفية لتخرّج ضباط مصريين"},{"guide":"قبل ما نقرا: النص متقسّم أربع فقرات، ولكل فقرة عنوان. شوف الخريطة دي، وبعدها هنمشي فقرة فقرة.","caption":"أربع فقرات — أربع أفكار"},{"guide":"اقرا الفقرة الأول على مهلك، واضغط على أي كلمة ملوّنة يظهر معناها في مكانها، وبعدين جاوب على أسئلة الكتاب.","caption":"صورة أرشيفية لتخرّج ضباط مصريين"},{"guide":"اقرا الفقرة التانية، واضغط على الكلمات الملوّنة تشوف معناها في مكانها، وبعدين جاوب.","caption":"ضابط مصري مع جنوده"},{"guide":"الفقرة الثالثة. اقراها، واضغط على الكلمات الملوّنة، وبعدين جاوب.","caption":"طريق في صحراء سيناء"},{"guide":"الفقرة الأخيرة. اقراها، واضغط على الكلمات الملوّنة، وبعدين جاوب.","caption":"جبال سيناء"},{"guide":"دي أسئلة الكتاب نفسها. اختار الإجابة الصحيحة.","caption":"غرسَت — اتسمت — خاض — مرمى"},{"guide":"العبارات دي من الكتاب. اختار صح أو خطأ.","caption":"ضع علامة صح أو خطأ"},{"guide":"اختار الإجابة الصحيحة زي ما الكتاب طالب.","caption":"أسئلة الكتاب على النص"},{"guide":"اختار التكملة الصحيحة من نص الكتاب.","caption":"من الفقرات الأربع"},{"guide":"دي أسئلة الكتاب اللي بتخليك تفكر، مش بس تحفظ. اختار الإجابة اللي النص بيوصلها.","caption":"فهم أعمق للنص"},{"guide":"دي دلالات التعبيرات زي ما جاءت في الكتاب. اقراها وراجعها، مش فيها سؤال.","caption":"ماذا يوحي كل تعبير؟"},{"guide":"وصلت للخلاصة. شوف الخريطة دي: أربع فقرات في أربع أفكار، وكلها إنت وصلتلها بنفسك.","caption":"أسطورة مصرية"},{"guide":"تمام! خلصت الدرس الثاني. تقدر ترجع لأي خطوة من الشريط فوق، أو ترجع للوحدة.","caption":"★ نجمتك الأخيرة"}];
+window.MAX_STARS = 55;
+window.LESSON_SLUG = "lesson2";
+window.STORAGE_PREFIX = "adwaa1:";
+</script>
+<script>
+(function(){
+  "use strict";
+  var steps = window.STEPS || [];
+  var total = steps.length;
+  var cur = 0;
+  var stars = 0, maxStars = window.MAX_STARS || 0;
+  var slug = window.LESSON_SLUG || (location.pathname.replace(/\/+$/,'').split('/').pop() || 'lesson');
+  var KEY = (window.STORAGE_PREFIX || 'nahw1:') + slug;
+
+  /* ================= من غير حفظ على الجهاز ================= */
+  /* مفيش تخزين لتقدم الطالب: الدرس يبدأ من الأول كل مرة، والنجوم والشريط شغالين جوه الجلسة بس */
+  var saved = {stars:0, solved:[], step:0, total:total, sound:true};
+  (function clearStored(){
+    try{
+      var pref = window.STORAGE_PREFIX || 'nahw1:';
+      for(var i = localStorage.length - 1; i >= 0; i--){
+        var k = localStorage.key(i);
+        if(k && (k === KEY || k.indexOf(pref) === 0)) localStorage.removeItem(k);
+      }
+      localStorage.removeItem(KEY);
+    }catch(e){}
+  })();
+  function persist(){ saved.total = total; }
+
+  var screens = [].slice.call(document.querySelectorAll('.screen'));
+  var scenes  = [].slice.call(document.querySelectorAll('.scene'));
+  var seg     = document.getElementById('seg');
+  var counter = document.getElementById('counter');
+  var starsEl = document.getElementById('stars');
+  var starCount = document.getElementById('starCount');
+  var prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+  var bubble  = document.getElementById('guideText');
+  var capEl   = document.getElementById('capText');
+
+  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+
+  /* ================= الصوت ================= */
+  var soundOn = saved.sound !== false;
+  var actx = null;
+  function beep(kind){
+    if(!soundOn) return;
+    try{
+      if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+      if(actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime;
+      var notes = kind === 'good' ? [[660,0],[880,.085]]
+                : kind === 'bad'  ? [[190,0],[150,.1]]
+                : [[1180,0]];
+      notes.forEach(function(n){
+        var osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = kind === 'bad' ? 'triangle' : 'sine';
+        osc.frequency.value = n[0];
+        var s = t0 + n[1];
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.10 : 0.14, s + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + (kind === 'bad' ? 0.2 : 0.17));
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(s); osc.stop(s + 0.24);
+      });
+    }catch(e){}
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound(){
+    if(!soundBtn) return;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? 'الصوت شغّال — اضغط لكتمه' : 'الصوت مقفول — اضغط لتشغيله');
+    soundBtn.title = soundBtn.getAttribute('aria-label');
+  }
+  if(soundBtn){
+    paintSound();
+    soundBtn.addEventListener('click', function(){
+      soundOn = !soundOn; saved.sound = soundOn; persist(); paintSound();
+      if(soundOn) beep('tap');
+    });
+  }
+
+  /* ================= شرائح التقدم ================= */
+  steps.forEach(function(s,i){
+    var i2=document.createElement('i'); i2.setAttribute('data-i',i); seg.appendChild(i2);
+  });
+  var segs = [].slice.call(seg.children);
+
+  function paint(){
+    segs.forEach(function(s,i){
+      s.classList.toggle('on', i===cur);
+      s.classList.toggle('done', i<cur);
+    });
+    counter.textContent = 'خطوة ' + ar(cur+1) + ' من ' + ar(total);
+    prevBtn.disabled = cur===0;
+    nextBtn.disabled = cur===total-1;
+  }
+
+  function solvedAll(screen){
+    var qs = [].slice.call(screen.querySelectorAll('[data-quiz]'));
+    return qs.every(function(q){ return q.getAttribute('data-solved')==='1'; });
+  }
+  function refreshNext(screen){
+    if(!screen) return;
+    var b = screen.querySelector('[data-next]');
+    if(b) b.classList.toggle('hidden', !solvedAll(screen));
+  }
+
+  function go(i){
+    if(i<0)i=0; if(i>total-1)i=total-1;
+    if(i===cur && screens[i].classList.contains('on')){ return; }
+    cur=i;
+    screens.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    scenes.forEach(function(s,k){
+      var on = k===i;
+      s.classList.toggle('on',on);
+      if(on){ s.style.animation='none'; void s.offsetWidth; s.style.animation=''; }
+    });
+    bubble.textContent = steps[i].guide || '';
+    capEl.textContent = steps[i].caption || '';
+    capEl.style.display = steps[i].caption ? '' : 'none';
+    paint(); refreshNext(screens[i]);
+    var sc = screens[i].querySelector('.scroller'); if(sc) sc.scrollTop = 0;
+    saved.step = i; persist();
+    try{ history.replaceState(null,'','#p'+i); }catch(e){}
+  }
+
+  /* ================= النجوم ================= */
+  function addStar(){
+    stars = Math.min(maxStars, stars+1);
+    starCount.textContent = String(stars);
+    starsEl.classList.remove('bump'); void starsEl.offsetWidth; starsEl.classList.add('bump');
+    saved.stars = stars; persist();
+  }
+  function burst(el){
+    var r = el.getBoundingClientRect();
+    for(var k=0;k<10;k++){
+      var sp=document.createElement('span');
+      sp.className='spark';
+      var a=(Math.PI*2*k)/10, d=38+Math.random()*26;
+      sp.style.left=(r.width/2)+'px'; sp.style.top=(r.height/2)+'px';
+      sp.style.setProperty('--x',(Math.cos(a)*d).toFixed(1)+'px');
+      sp.style.setProperty('--y',(Math.sin(a)*d).toFixed(1)+'px');
+      sp.style.animationDelay=(k*12)+'ms';
+      el.appendChild(sp);
+      setTimeout(function(x){ return function(){ x.remove(); }; }(sp), 900);
+    }
+  }
+
+  /* ================= إتمام سؤال ================= */
+  function solveQuiz(quiz){
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+    var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+    [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+    var qid = quiz.getAttribute('data-qid');
+    if(qid && saved.solved.indexOf(qid) < 0){ saved.solved.push(qid); }
+    addStar(); burst(quiz); beep('good');
+    refreshNext(quiz.closest('.screen'));
+  }
+  function failQuiz(quiz, msg){
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb bad'; fb.textContent = msg || 'مش صح. جرّب تاني.'; fb.hidden=false; }
+    beep('bad');
+  }
+
+  /* ================= تجهيز الأسئلة ================= */
+  var allQuizzes = [];
+  screens.forEach(function(scr, si){
+    [].forEach.call(scr.querySelectorAll('[data-quiz]'), function(q, qi){
+      q.setAttribute('data-qid', si + ':' + qi);
+      allQuizzes.push(q);
+    });
+  });
+
+  function orderList(quiz){ return quiz.querySelector('[data-order]'); }
+  function orderCorrect(list){
+    var kids = [].slice.call(list.children);
+    for(var i=0;i<kids.length;i++){ if(parseInt(kids[i].getAttribute('data-correct'),10) !== i) return false; }
+    return true;
+  }
+  function shuffleKids(col){
+    var kids = [].slice.call(col.children);
+    for(var i=kids.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = kids[i]; kids[i] = kids[j]; kids[j] = t;
+    }
+    kids.forEach(function(k){ col.appendChild(k); });
+  }
+
+  function tapChip(quiz, chip){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    var sel = list.querySelector('.chip.selected');
+    if(!sel){ chip.classList.add('selected'); beep('tap'); return; }
+    if(sel === chip){ chip.classList.remove('selected'); return; }
+    var mark = document.createElement('span');
+    sel.parentNode.insertBefore(mark, sel);
+    chip.parentNode.insertBefore(sel, chip);
+    mark.parentNode.insertBefore(chip, mark);
+    mark.remove();
+    sel.classList.remove('selected');
+    beep('tap');
+  }
+
+  function initOrder(quiz){
+    var list = orderList(quiz); if(!list) return;
+    if(quiz.getAttribute('data-solved')!=='1'){
+      var guard = 0;
+      do{ shuffleKids(list); guard++; }while(orderCorrect(list) && guard < 8);
+    }
+    [].forEach.call(list.querySelectorAll('.chip'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        if(e.pointerType === 'mouse' && e.button !== 0) return;
+        var sx = e.clientX, sy = e.clientY, moved = 0;
+        chip.classList.add('dragging');
+        try{ chip.setPointerCapture(e.pointerId); }catch(err){}
+        function move(ev){
+          moved = Math.max(moved, Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy));
+          if(moved < 6) return;
+          var kids = [].slice.call(list.children).filter(function(c){ return c !== chip; });
+          var y = ev.clientY, ref = null;
+          for(var i=0;i<kids.length;i++){
+            var r = kids[i].getBoundingClientRect();
+            if(y < r.top + r.height/2){ ref = kids[i]; break; }
+          }
+          if(ref !== chip.nextSibling){ list.insertBefore(chip, ref); }
+        }
+        function up(){
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', up);
+          chip.classList.remove('dragging');
+          if(moved < 6){ tapChip(quiz, chip); }
+          chip.setAttribute('data-moved','1');
+          setTimeout(function(){ chip.removeAttribute('data-moved'); }, 90);
+        }
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      chip.addEventListener('click', function(e){
+        if(e.detail === 0){ tapChip(quiz, chip); }   /* لوحة المفاتيح */
+      });
+    });
+  }
+
+  function matchPair(quiz, left, right){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    if(left.classList.contains('done') || right.classList.contains('done')) return;
+    if(left.getAttribute('data-pair') === right.getAttribute('data-pair')){
+      left.classList.remove('selected');
+      left.classList.add('done'); right.classList.add('done');
+      left.disabled = true; right.disabled = true;
+      beep('good');
+      var totalPairs = quiz.querySelectorAll('.mchip[data-side="l"]').length;
+      var donePairs  = quiz.querySelectorAll('.mchip[data-side="l"].done').length;
+      var mp = quiz.querySelector('.mprog');
+      if(mp) mp.textContent = ar(donePairs) + ' من ' + ar(totalPairs);
+      if(donePairs === totalPairs) solveQuiz(quiz);
+    } else {
+      beep('bad');
+      right.classList.add('wrong','shake'); left.classList.add('wrong');
+      var l = left;
+      setTimeout(function(){ right.classList.remove('wrong','shake'); l.classList.remove('wrong','selected'); }, 520);
+    }
+  }
+
+  function initMatch(quiz){
+    var rcol = quiz.querySelector('.mcol[data-side="r"]'); if(!rcol) return;
+    if(quiz.getAttribute('data-solved')!=='1') shuffleKids(rcol);
+    quiz.addEventListener('click', function(e){
+      var chip = e.target.closest && e.target.closest('.mchip');
+      if(!chip || quiz.getAttribute('data-solved')==='1') return;
+      var side = chip.getAttribute('data-side');
+      if(side === 'l'){
+        var sel = quiz.querySelector('.mchip[data-side="l"].selected');
+        if(sel === chip){ chip.classList.remove('selected'); return; }
+        if(sel) sel.classList.remove('selected');
+        chip.classList.add('selected'); beep('tap');
+        return;
+      }
+      var left = quiz.querySelector('.mchip[data-side="l"].selected');
+      if(!left){
+        chip.classList.add('shake');
+        setTimeout(function(){ chip.classList.remove('shake'); }, 430);
+        return;
+      }
+      matchPair(quiz, left, chip);
+    });
+    [].forEach.call(quiz.querySelectorAll('.mchip[data-side="l"]'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        var sx = e.clientX, sy = e.clientY;
+        function up(ev){
+          document.removeEventListener('pointerup', up);
+          if(Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy) < 12) return;
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          var t = el && el.closest && el.closest('.mchip[data-side="r"]');
+          if(t) matchPair(quiz, chip, t);
+        }
+        document.addEventListener('pointerup', up);
+      });
+    });
+  }
+
+  /* مفيش استرجاع: الجلسة بتبدأ من الأول */
+  function restore(){ return; }
+  function restoreUnused(){
+    allQuizzes.forEach(function(quiz){
+      var qid = quiz.getAttribute('data-qid');
+      if(saved.solved.indexOf(qid) < 0) return;
+      quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+      var fb = quiz.querySelector('.fb');
+      if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+      [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+      var ok = quiz.querySelector('.opt[data-ok="1"]'); if(ok) ok.classList.add('correct');
+      [].forEach.call(quiz.querySelectorAll('.mchip'), function(c){ c.classList.add('done'); });
+      var mp = quiz.querySelector('.mprog');
+      if(mp){ var n = quiz.querySelectorAll('.mchip[data-side="l"]').length; mp.textContent = ar(n) + ' من ' + ar(n); }
+      var list = orderList(quiz);
+      if(list){
+        [].slice.call(list.children).sort(function(a,b){ return (+a.getAttribute('data-correct')) - (+b.getAttribute('data-correct')); })
+          .forEach(function(c){ list.appendChild(c); });
+      }
+    });
+  }
+
+  /* ================= كلمة في النص: اضغط يظهر معناها في مكانها ================= */
+  document.addEventListener('click', function(e){
+    var w = e.target.closest && e.target.closest('.w');
+    if(!w) return;
+    var next = w.nextElementSibling;
+    if(next && next.classList && next.classList.contains('wmean')){
+      next.parentNode.removeChild(next);
+      w.setAttribute('aria-expanded','false');
+      return;
+    }
+    var span = document.createElement('span');
+    span.className = 'wmean';
+    span.textContent = w.getAttribute('data-m') || '';
+    w.parentNode.insertBefore(span, w.nextSibling);
+    w.setAttribute('aria-expanded','true');
+    beep('tap');
+  });
+
+  /* ================= اختيار من متعدد ================= */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest && e.target.closest('.opt');
+    if(!opt) return;
+    var quiz = opt.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    if(opt.getAttribute('data-ok')==='1'){
+      opt.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      opt.classList.add('wrong','shake'); opt.disabled=true;
+      setTimeout(function(){ opt.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'مش دي الإجابة. جرّب تاني.');
+    }
+  });
+
+  /* ================= تحقق من الترتيب ================= */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-check-order]');
+    if(!btn) return;
+    var quiz = btn.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    if(orderCorrect(list)){
+      list.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      list.classList.add('shake');
+      setTimeout(function(){ list.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'الترتيب لسه مش مظبوط. اسحب العنصر أو اضغط على عنصرين عشان تبدّل أماكنهم.');
+    }
+  });
+
+  /* ================= الاسم ================= */
+  function norm(s){
+    return String(s||'')
+      .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[^\u0621-\u064A]/g,'');
+  }
+  var nameQuiz = document.querySelector('[data-namequiz]');
+  var nameInput = document.getElementById('nameInput');
+  var nameHint  = document.getElementById('nameHint');
+  var nameTries = 0;
+  function checkName(){
+    if(!nameQuiz || nameQuiz.getAttribute('data-solved')==='1') return;
+    var v = norm(nameInput.value), fb = nameQuiz.querySelector('.fb');
+    if(v==='المغيث' || v==='مغيث'){
+      nameInput.disabled=true; document.getElementById('nameCheck').disabled=true;
+      solveQuiz(nameQuiz);
+    } else {
+      nameTries++;
+      failQuiz(nameQuiz, v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.');
+      if(nameTries>=2) nameHint.hidden=false;
+    }
+  }
+  if(document.getElementById('nameCheck')){
+    document.getElementById('nameCheck').addEventListener('click', checkName);
+    nameInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkName(); } });
+  }
+
+  /* ================= المعنى ================= */
+  var meaningQuiz = document.querySelector('[data-meaningquiz]');
+  if(document.getElementById('meaningCheck')){
+    document.getElementById('meaningCheck').addEventListener('click', function(){
+      if(!meaningQuiz || meaningQuiz.getAttribute('data-solved')==='1') return;
+      var t = document.getElementById('meaningInput');
+      if(!t.value.trim()){ failQuiz(meaningQuiz, 'اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'); return; }
+      t.disabled=true; document.getElementById('meaningCheck').disabled=true;
+      solveQuiz(meaningQuiz);
+    });
+  }
+
+  /* ================= التنقل ================= */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-go],[data-next]');
+    if(!t) return;
+    if(t.hasAttribute('data-next')) go(cur+1);
+    else go(parseInt(t.getAttribute('data-go'),10)||0);
+  });
+  prevBtn.addEventListener('click', function(){ go(cur-1); });
+  nextBtn.addEventListener('click', function(){ go(cur+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.matches && e.target.matches('input,textarea')) return;
+    if(e.key==='ArrowLeft') go(cur+1);
+    else if(e.key==='ArrowRight') go(cur-1);
+    else if(e.key==='Home') go(0);
+    else if(e.key==='End') go(total-1);
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.id==='restart'){
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      saved = {stars:0, solved:[], step:0, total:total, sound:soundOn};
+      location.href = location.pathname + '#p0'; location.reload();
+    }
+  });
+
+  /* ================= البدء ================= */
+  stars = Math.min(maxStars, saved.stars || 0);
+  starCount.textContent = String(stars);
+  allQuizzes.forEach(function(q){
+    if(q.getAttribute('data-type')==='order') initOrder(q);
+    else if(q.getAttribute('data-type')==='match') initMatch(q);
+  });
+  restore();
+  var m = /^#p(\d+)$/.exec(location.hash);
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : (saved.step||0));
+  screens[start] ? null : start = 0;
+  cur = -1; go(start);
+  persist({step:start});
+
+  /* ============ فحص آلي ============ */
+  if(/[?&]test=1/.test(location.search)){
+    var out=[], fails=0;
+    function log(ok,msg){ out.push((ok?'PASS ':'FAIL ')+msg); if(!ok) fails++; }
+    window.onerror=function(msg){ out.push('ERROR '+msg); fails++; };
+    for(var i=0;i<total;i++){
+      go(i);
+      var s = screens[i];
+      var qlist = [].slice.call(s.querySelectorAll('[data-quiz]'));
+      qlist.forEach(function(q,k){
+        if(q.hasAttribute('data-namequiz')){
+          var inp=q.querySelector('input'); inp.value='المغيث';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' name accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' name reveal shown');
+        } else if(q.hasAttribute('data-meaningquiz')){
+          q.querySelector('textarea').value='اللي ينقذ عباده وقت الشدة';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' meaning accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' meaning reveal shown');
+        } else if(q.getAttribute('data-type')==='order'){
+          var list=q.querySelector('[data-order]');
+          [].slice.call(list.children).sort(function(a,b){return (+a.getAttribute('data-correct'))-(+b.getAttribute('data-correct'));}).forEach(function(c){ list.appendChild(c); });
+          q.querySelector('[data-check-order]').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' order solved');
+        } else if(q.getAttribute('data-type')==='match'){
+          var ls=[].slice.call(q.querySelectorAll('.mchip[data-side="l"]'));
+          ls.forEach(function(l){
+            var r=q.querySelector('.mchip[data-side="r"][data-pair="'+l.getAttribute('data-pair')+'"]');
+            l.click(); r.click();
+          });
+          log(q.getAttribute('data-solved')==='1','s'+i+' match solved');
+        } else {
+          var wrong=q.querySelector('.opt[data-ok="0"]');
+          if(wrong){ wrong.click(); log(wrong.disabled===true && q.getAttribute('data-solved')!=='1','s'+i+' wrong rejected'); }
+          var right=q.querySelector('.opt[data-ok="1"]');
+          right.click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' quiz '+k+' solved');
+          log(!q.querySelector('.reveal') || !q.querySelector('.reveal').hidden,'s'+i+' reveal '+k+' shown');
+          log([].every.call(q.querySelectorAll('.opt'),function(b){return b.disabled;}),'s'+i+' options locked');
+        }
+      });
+      var nb=s.querySelector('[data-next]');
+      if(nb) log(!nb.classList.contains('hidden'),'s'+i+' next visible');
+      log(s.classList.contains('on'),'s'+i+' screen visible');
+      log(scenes[i].classList.contains('on'),'s'+i+' scene visible');
+    }
+    log(stars===maxStars,'stars collected '+stars+'/'+maxStars);
+    log(document.querySelectorAll('.screen.on').length===1,'one screen on');
+    log(document.querySelectorAll('.scene.on').length===1,'one scene on');
+    go(0); log(cur===0,'go(0)'); nextBtn.click(); log(cur===1,'next button');
+    prevBtn.click(); log(cur===0,'prev button');
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'})); log(cur===1,'keyboard next');
+    var pre=document.createElement('pre'); pre.id='testout';
+    pre.textContent=out.join('\n')+'\n'+(fails?('FAILURES: '+fails):'ALL PASS');
+    document.body.appendChild(pre);
+    document.title = fails?('TEST FAIL '+fails):'TEST ALL PASS';
+  }
+})();
+
+</script>
+</body>
+</html>
