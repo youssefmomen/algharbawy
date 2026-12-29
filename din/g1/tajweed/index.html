@@ -303,7 +303,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <a class="brand" href="../" title="رجوع لدروس الوحدة الأولى"><span class="mark">&#10022;</span><span>علم التجويد وأهميته</span></a>
     <div class="track">
       <div class="seg" id="seg"></div>
-      <div class="counter" id="counter">خطوة ١ من ٦</div>
+      <div class="counter" id="counter">خطوة ١ من ١١</div>
     </div>
     <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
     <div class="navbtns">
@@ -339,13 +339,72 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <circle cx="470" cy="260" r="1.8" style="animation:drift 10s linear infinite"/>
   </g>
   </svg></div>
-<div class="scene" data-step="1"><div class="art" style="gap:22px">
-    <div style="font-family:var(--quran);font-size:clamp(26px,2.6vw,44px);line-height:2;color:#ffeec2;text-align:center;text-shadow:0 6px 30px rgba(244,193,75,.35)">
-      ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾
-    </div>
-    <div style="font-family:var(--head);color:#cfe0f0;font-size:15px">سورة المزمل: ٤</div>
-  </div></div>
-<div class="scene" data-step="2"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نور ينزل من السماء على الأرض">
+<div class="scene" data-step="1"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صحيفة مفتوحة بآيات مضيئة">
+  <defs>
+    <linearGradient id="tscBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b14"/><stop offset="1" stop-color="#0b1a26"/></linearGradient>
+    <linearGradient id="tscPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e7c8"/><stop offset="1" stop-color="#d9c49a"/></linearGradient>
+    <radialGradient id="tscGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".4"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#tscBg)"/>
+  <rect width="800" height="800" fill="url(#tscGlow)"/>
+  <g transform="translate(0,20)">
+    <rect x="150" y="180" width="500" height="440" rx="18" fill="url(#tscPaper)"/>
+    <rect x="150" y="180" width="500" height="440" rx="18" fill="none" stroke="#b99a63" stroke-width="6"/>
+    <g stroke="#8a6a3c" stroke-width="10" stroke-linecap="round" opacity=".55">
+      <path d="M210 280 h380"/><path d="M210 350 h380"/><path d="M210 420 h300"/><path d="M210 490 h340"/>
+    </g>
+    <g fill="#7a5a2e" opacity=".45">
+      <circle cx="600" cy="560" r="26"/><circle cx="560" cy="580" r="18"/>
+    </g>
+  </g>
+  <g fill="#ffe9a8" opacity=".9"><circle cx="250" cy="130" r="3.4"/><circle cx="560" cy="120" r="2.8"/><circle cx="400" cy="90" r="2.4"/></g>
+  <path d="M0 660 Q200 630 400 656 Q620 686 800 646 L800 800 L0 800 Z" fill="#0a141d" opacity=".6"/>
+  </svg></div>
+<div class="scene" data-step="2"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="حروف عربية مضيئة تدور حول مصحف">
+  <defs>
+    <linearGradient id="tgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b14"/><stop offset="1" stop-color="#0c1a26"/></linearGradient>
+    <radialGradient id="tgGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fe3d6" stop-opacity=".35"/><stop offset="1" stop-color="#8fe3d6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#tgBg)"/>
+  <circle cx="400" cy="400" r="300" fill="url(#tgGlow)"/>
+  <circle cx="400" cy="400" r="210" fill="none" stroke="#2c4b5c" stroke-width="2" stroke-dasharray="10 14"/>
+  <circle cx="400" cy="400" r="300" fill="none" stroke="#1f3947" stroke-width="1.6" stroke-dasharray="6 18"/>
+  <g fill="#d9f2ec" font-family="serif" font-size="72" text-anchor="middle" opacity=".92">
+    <text x="400" y="430">ض</text>
+  </g>
+  <g fill="#8fe3d6" font-size="44" text-anchor="middle" opacity=".8">
+    <text x="250" y="250">ظ</text><text x="560" y="270">ص</text><text x="230" y="580">س</text><text x="575" y="570">ق</text>
+    <text x="400" y="160">م</text><text x="400" y="680">ن</text>
+  </g>
+  <g fill="#ffe9a8" opacity=".85"><circle cx="300" cy="360" r="3"/><circle cx="500" cy="330" r="2.6"/><circle cx="470" cy="500" r="2.4"/><circle cx="320" cy="500" r="2.2"/></g>
+  </svg></div>
+<div class="scene" data-step="3"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="قارئ جالس يتلو القرآن في نور هادئ">
+  <defs>
+    <radialGradient id="tGlow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08172a"/><stop offset="1" stop-color="#050d16"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#tBg)"/>
+  <circle cx="400" cy="380" r="320" fill="url(#tGlow)" style="animation:glowPulse 6s ease-in-out infinite"/>
+  <g fill="#fff" opacity=".6"><circle cx="120" cy="90" r="1.8"/><circle cx="680" cy="120" r="1.6"/><circle cx="90" cy="300" r="1.4"/><circle cx="710" cy="330" r="1.3"/></g>
+  <g transform="translate(400 560)">
+    <ellipse cx="0" cy="120" rx="150" ry="26" fill="#000" opacity=".4"/>
+    <path d="M-70 110 q70 -120 140 0 q-70 30 -140 0" fill="#2f4a63"/>
+    <path d="M-46 10 q46 -70 92 0 l10 96 q-56 22 -112 0 Z" fill="#dfeaf6"/>
+    <circle cx="0" cy="-40" r="34" fill="#eef6ff"/>
+    <path d="M-34 -46 q34 -44 68 0 q-34 -14 -68 0" fill="#f6fbff"/>
+    <path d="M-58 40 q-40 10 -56 46" stroke="#dfeaf6" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M58 40 q40 10 56 46" stroke="#dfeaf6" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <g transform="translate(0 96)">
+      <path d="M-70 0 q70 -18 140 0 q-8 26 -70 26 q-62 0 -70 -26 Z" fill="#f7ecd2"/>
+      <path d="M0 -6 v30" stroke="#d9c9a2" stroke-width="3"/>
+    </g>
+  </g>
+  <g fill="#ffeecb" opacity=".75">
+    <circle cx="330" cy="300" r="2.2" style="animation:drift 8s linear infinite"/>
+    <circle cx="470" cy="260" r="1.8" style="animation:drift 10s linear infinite"/>
+  </g>
+  </svg></div>
+<div class="scene" data-step="4"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نور ينزل من السماء على الأرض">
   <defs>
     <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070f"/><stop offset="1" stop-color="#0a1a26"/></linearGradient>
     <radialGradient id="gGlow" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
@@ -370,18 +429,34 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </g>
   <g fill="#ffd88a" opacity=".85"><rect x="320" y="556" width="12" height="14" rx="2"/><rect x="436" y="568" width="10" height="12" rx="2"/></g>
   </svg></div>
-<div class="scene" data-step="3"><div class="art"><div class="map">
+<div class="scene" data-step="5"><div class="art" style="gap:22px">
+    <div style="font-family:var(--quran);font-size:clamp(26px,2.6vw,44px);line-height:2;color:#ffeec2;text-align:center;text-shadow:0 6px 30px rgba(244,193,75,.35)">
+      ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾
+    </div>
+    <div style="font-family:var(--head);color:#cfe0f0;font-size:15px">سورة المزمل: ٤</div>
+  </div></div>
+<div class="scene" data-step="6"><div class="art"><div class="map">
     <div class="node" style="border-color:rgba(244,193,75,.6)"><span class="ic">١</span><span>التحقيق<em>تمهُّل شديد + كل حرف حقه — أعلى المراتب</em></span></div>
     <div class="node"><span class="ic">٢</span><span>التدوير<em>سُرعة معتدلة مع إتقان التجويد</em></span></div>
     <div class="node"><span class="ic">٣</span><span>الحدر<em>قراءة سريعة مع الحفاظ على قواعد التجويد</em></span></div>
   </div></div></div>
-<div class="scene" data-step="4"><div class="art"><div class="map">
+<div class="scene" data-step="7"><div class="art"><div class="map">
+    <div class="node" style="border-color:rgba(244,193,75,.6)"><span class="ic">١</span><span>التحقيق<em>تمهُّل شديد + كل حرف حقه — أعلى المراتب</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>التدوير<em>سُرعة معتدلة مع إتقان التجويد</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>الحدر<em>قراءة سريعة مع الحفاظ على قواعد التجويد</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="8"><div class="art"><div class="map">
+    <div class="node" style="border-color:rgba(244,193,75,.6)"><span class="ic">١</span><span>التحقيق<em>تمهُّل شديد + كل حرف حقه — أعلى المراتب</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>التدوير<em>سُرعة معتدلة مع إتقان التجويد</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>الحدر<em>قراءة سريعة مع الحفاظ على قواعد التجويد</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="9"><div class="art"><div class="map">
     <div class="node"><span class="ic">✧</span><span>التجويد لغةً<em>التحسين والإتقان</em></span></div>
     <div class="node"><span class="ic">✧</span><span>التجويد اصطلاحًا<em>مخارج الحروف وصفاتها والوقف والابتداء والمد</em></span></div>
     <div class="node"><span class="ic">✧</span><span>الترتيل<em>ما يتم إلا مع تجويد صحيح</em></span></div>
     <div class="node"><span class="ic">✧</span><span>المراتب<em>التحقيق والتدوير والحدر</em></span></div>
   </div></div></div>
-<div class="scene" data-step="5"><div class="art"><div class="map">
+<div class="scene" data-step="10"><div class="art"><div class="map">
     <div class="node"><span class="ic">✧</span><span>التجويد لغةً<em>التحسين والإتقان</em></span></div>
     <div class="node"><span class="ic">✧</span><span>التجويد اصطلاحًا<em>مخارج الحروف وصفاتها والوقف والابتداء والمد</em></span></div>
     <div class="node"><span class="ic">✧</span><span>الترتيل<em>ما يتم إلا مع تجويد صحيح</em></span></div>
@@ -398,54 +473,86 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
           <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
           <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
         </svg>
-        <div class="bubble" id="guideText">أنا «سراج». الدرس ده عن حاجة بنعملها كل يوم وإحنا بنقرا القرآن: التجويد. هتعرف يعني إيه، وليه لازم نتعلّمه، وإيه مراتب التلاوة.</div>
+        <div class="bubble" id="guideText">أنا «سراج». الدرس ده عن حاجة بنعملها كل يوم وإحنا بنقرا القرآن: التجويد.</div>
       </div>
       <div class="cap" id="capText">القرآن نص فريد... بيتقرا بطريقة خاصة</div>
     </div>
     <div class="panel">
-      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">التجويد — تلاوة صحيحة</span><h1>علم التجويد وأهميته</h1><p class="lead">القرآن مش زي أي كتاب تقراه. ما ينفعش تقراه بأي طريقة تحبها؛ لازم تقراه بالطريقة اللي قرأ بيها النبي ﷺ، وهي الطريقة اللي خدها من جبريل عليه السلام.</p>
-  <p>والدليل قول الله تعالى: ﴿لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ ۞ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ ۞ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ﴾ (القيامة: ١٦–١٨). يعني ربنا طمّن النبي ﷺ: ما تستعجلش، إحنا هنحفظه في صدرك ونقراه عليك.</p>
-  <div class="quiz" style="border-color:rgba(57,210,192,.45)"><p class="qt" style="margin:0">يعني إحنا مش بنقرا القرآن بأي طريقة تحبها؛ بنقراه بالطريقة اللي وصلتنا من النبي ﷺ نفسه. والتلاوة دي خدها الصحابة عنه، وبعدهم التابعين. وعشان نضمن التلاوة الصح دي اتولد علم اسمه «علم التجويد».</p></div><div class="actions"><button class="btn" data-go="1">يلا نبدأ ←</button></div></div></div></section>
-<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">تعريفه</span><h2>التجويد لغةً واصطلاحًا</h2><p>كلمة «التجويد» في اللغة معناها التحسين والإتقان؛ يعني تعمل الحاجة وتعملها حلوة ومظبوطة.</p>
-  <p>وفي العلم، التجويد معناه إنك تقرا القرآن زي ما قرأه النبي ﷺ، وده بيحصل بـ٤ حاجات: إنك تطلّع كل حرف من مكانه الصح في الفم، وتدي الحرف صفته (زي التفخيم والترقيق)، وتلتزم بقواعد الوقف والابتداء (يعني تعرف تقف فين وتكمل منين)، وتلتزم بأحكام المد.</p>
-  <p>تخيّل إنك بتعلّم حد ينطق «ض» و«ظ»؛ لو طلّعهم من غير مكانهم الكلمة تتغير. التجويد هو اللي بيحفظ الكلمة من التغيير.</p>
-  <p>وكل ده اتباعًا لأمر الله تعالى: ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ (المزمل: ٤).</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">معنى التجويد لغةً:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التفسير</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التحسين</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>التوضيح</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الترتيب</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>التجويد لغةً: التحسين والإتقان. وفي العلم: إخراج كل حرف من مخرجه الصحيح وإعطاؤه صفاته، مع الالتزام بأحكام الوقف والابتداء والمد وغيرها.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>الترتيل والتجويد ←</button></div></div></div></section>
-<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">العلاقة بينهما</span><h2>الترتيل والتجويد</h2><p>الترتيل فيه التجويد كجزء أساسي، والتجويد هو اللي يضمن إن النطق صح. والترتيل كمان بيخليك تتفاعل مع معاني الآيات؛ لأنك بتقف وتتدبر وتسمع جمال الأداء.</p>
-  <p>ومش ممكن الترتيل يبقى مظبوط من غير تجويد صح. يعني الاتنين مش اختيارين؛ التجويد أساس، والترتيل هو الروح اللي بتخلي التلاوة توصل للقلب.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">هل يمكن أن يتحقق الترتيل المطلوب دون التجويد الصحيح؟</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>نعم؛ الترتيل صوت جميل فقط</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>لا؛ فالتجويد جزء أساسي يضمن النطق الصحيح</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>نعم؛ التجويد للتعليم فقط</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>لا يتحقق الترتيل المطلوب إلا مع التجويد الصحيح؛ لأنه يضمن النطق الصحيح ويعين على التدبّر والتفاعل مع معاني الآيات.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>مراتب التلاوة ←</button></div></div></div></section>
-<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="badge">مراتب التلاوة</span><h2>التحقيق والتدوير والحدر</h2><p>قواعد التجويد ملزمة لكل القراء، والفرق بينهم في سرعة القراءة بس. والتلاوة فيها تلات مراتب:</p>
-  <p><b>١) التحقيق:</b> أعلى مرتبة؛ بتقرا بتمهُّل شديد وبتدي كل حرف حقه من المد والصفات. وبتستخدمها غالبًا في التعليم والتدرّب، وزي «المصحف المعلَّم» للشيخ العَصْري رحمه الله.</p>
-  <p><b>٢) التدوير:</b> المرتبة الوسطى؛ سرعة معتدلة مع إتقان، وبتراعي التجويد من غير ما تطوّل زيادة. وبتستخدمها في التلاوة العادية، وكثير من القراء المشهورين بيفضّلوها.</p>
-  <p><b>٣) الحدر:</b> قراءة سريعة مع الحفاظ على قواعد التجويد. وبتستخدمها غالبًا في قراءة الإمام في الصلاة، وفي قراءة معظم المسلمين عشان يخلّصوا القرآن أكتر من مرة، مع إن النطق يفضل سليم.</p>
-  <p>تخيّل التلاتة زي المشي والجري والعَدو: كلهم توصل بيهم، بس كل واحد بسرعة، والمهم إنك ما تقعش.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">من مراتب التلاوة التي تضمن تلاوة القرآن بتمهُّل شديد مع إعطاء كل حرف حقه:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التدوير</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التحقيق</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحدر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جميع ما سبق</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صح</h3><p>التحقيق هو أعلى المراتب: تمهُّل شديد مع إعطاء كل حرف حقه من المدود والصفات، ويُستخدم غالبًا في التعليم والتدرّب.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>الأنشطة ←</button></div></div></div></section>
-<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">الأنشطة والتدريبات</span><h2>جرّب نفسك</h2><p>الأسئلة دي زي اللي في الكتاب بالظبط. اقرا كل سؤال بهدوء واختار.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">التجويد — تلاوة صحيحة</span><h1>علم التجويد وأهميته</h1><p class="lead">القرآن مش زي أي كتاب تقراه. ما ينفعش تقراه بأي طريقة تحبها.</p>
+  <p>لازم تقراه بالطريقة اللي قرأ بيها النبي ﷺ، وهي الطريقة اللي خدها من جبريل عليه السلام.</p><div class="actions"><button class="btn" data-go="1">يلا نبدأ ←</button></div></div></div></section>
+<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">الدليل</span><h2>من القرآن نفسه</h2><div class="ayah">﴿لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ ۞ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ ۞ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ﴾<span class="src">القيامة: ١٦–١٨</span></div>
+  <p>يعني: ما تستعجلش، إحنا هنحفظه في صدرك ونقراه عليك.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">الطريقة التي ينبغي اتباعها في تلاوة القرآن الكريم:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>تلاوته بسرعة ودون تطبيق التجويد</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>تلاوته كما قرأها النبي ﷺ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>تلاوته بأي طريقة تراها مناسبة دون تجويد</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تلاوته دون الاهتمام بالقواعد والضوابط</span></button>
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+  </div><div class="actions"><button class="btn hidden" data-next>معنى التجويد ←</button></div></div></div></section>
+<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">تعريفه</span><h2>التجويد لغةً</h2><p>كلمة «التجويد» في اللغة معناها التحسين والإتقان؛ يعني تعمل الحاجة وتعملها حلوة ومظبوطة.</p>
+  <p>زي ما تكون بتعلّم حد ينطق «ض» و«ظ»؛ لو طلّعهم من غير مكانهم الكلمة تتغير.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">معنى التجويد لغةً:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التفسير</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التحسين</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>التوضيح</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الترتيب</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>التجويد اصطلاحًا ←</button></div></div></div></section>
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="badge">تعريفه</span><h2>التجويد اصطلاحًا</h2><p>في العلم، التجويد معناه إنك تقرا القرآن زي ما قرأه النبي ﷺ، وده بيحصل بـ٤ حاجات:</p>
+  <p>١) تطلّع كل حرف من مكانه الصح في الفم. ٢) تدي الحرف صفته (زي التفخيم والترقيق). ٣) تلتزم بقواعد الوقف والابتداء. ٤) تلتزم بأحكام المد.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">«إعطاء كل حرف مخرجه وصفته» يدخل في:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>تعريف التجويد اصطلاحًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>معنى التجويد لغةً فقط</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مراتب التلاوة</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صح</h3><p>التجويد اصطلاحًا: إخراج كل حرف من مخرجه الصحيح وإعطاؤه صفاته، مع الالتزام بأحكام الوقف والابتداء والمد وغيرها.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>الترتيل ←</button></div></div></div></section>
+<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">العلاقة بينهما</span><h2>الترتيل والتجويد</h2><p>الترتيل فيه التجويد كجزء أساسي، والتجويد هو اللي يضمن إن النطق صح.</p>
+  <p>والترتيل كمان بيخليك تتفاعل مع معاني الآيات؛ لأنك بتقف وتتدبر وتسمع جمال الأداء.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">هل يمكن أن يتحقق الترتيل المطلوب دون التجويد الصحيح؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>نعم؛ الترتيل صوت جميل فقط</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>لا؛ فالتجويد جزء أساسي يضمن النطق الصحيح</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>نعم؛ التجويد للتعليم فقط</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صح</h3><p>لا يتحقق الترتيل المطلوب إلا مع التجويد الصحيح؛ لأنه يضمن النطق الصحيح ويعين على التدبّر.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>أمر ربنا بالترتيل ←</button></div></div></div></section>
+<section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">الأمر</span><h2>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</h2><div class="ayah">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾<span class="src">المزمل: ٤</span></div>
+  <p>والنبي ﷺ قرأ بالترتيل، والصحابة خدوا عنه، وبعدهم التابعين.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">بم أمرنا الله عند تلاوة القرآن الكريم؟</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بالترتيل</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>بالإسراع</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>بالجهر الشديد</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>مراتب التلاوة ←</button></div></div></div></section>
+<section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="badge">مراتب التلاوة</span><h2>التحقيق</h2><p><b>التحقيق:</b> أعلى مرتبة؛ بتقرا بتمهُّل شديد وبتدي كل حرف حقه من المد والصفات.</p>
+  <p>وبتستخدمها غالبًا في التعليم والتدرّب، وزي «المصحف المعلَّم» للشيخ العَصْري رحمه الله.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">من مراتب التلاوة التي تضمن تلاوة القرآن بتمهُّل شديد مع إعطاء كل حرف حقه:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التدوير</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التحقيق</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحدر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جميع ما سبق</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صح</h3><p>التحقيق هو أعلى المراتب: تمهُّل شديد مع إعطاء كل حرف حقه من المدود والصفات.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>التدوير ←</button></div></div></div></section>
+<section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="badge">مراتب التلاوة</span><h2>التدوير</h2><p><b>التدوير:</b> المرتبة الوسطى؛ سرعة معتدلة مع إتقان، وبتراعي التجويد من غير ما تطوّل زيادة.</p>
+  <p>وبتستخدمها في التلاوة العادية، وكثير من القراء المشهورين بيفضّلوها.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">المرتبة التي تجمع بين السرعة المعتدلة والإتقان، وتُستخدم في التلاوة العامة:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التحقيق</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التدوير</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحدر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جميع ما سبق</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الحدر ←</button></div></div></div></section>
+<section class="screen" id="s8"><div class="scroller"><div class="inner"><span class="badge">مراتب التلاوة</span><h2>الحدر</h2><p><b>الحدر:</b> قراءة سريعة مع الحفاظ على قواعد التجويد.</p>
+  <p>وبتستخدمها غالبًا في قراءة الإمام في الصلاة، وفي قراءة معظم المسلمين عشان يخلّصوا القرآن أكتر من مرة، مع إن النطق يفضل سليم.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">الحدر: هو القراءة السريعة مع الحفاظ على قواعد التجويد.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الأنشطة ←</button></div></div></div></section>
+<section class="screen" id="s9"><div class="scroller"><div class="inner"><span class="badge">الأنشطة والتدريبات</span><h2>جرّب نفسك</h2><p>اقرا كل سؤال بهدوء واختار.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">«المصحف المعلَّم» للشيخ العَصْري مثالٌ على مرتبة:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>الحدر</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>التدوير</span></button><button class="opt" type="button" data-ok="1"><span class="k">C</span><span>التحقيق</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جميع ما سبق</span></button>
@@ -453,14 +560,6 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     
   </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">المرتبة التي تجمع بين السرعة المعتدلة والإتقان، وتُستخدم في التلاوة العامة:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>التحقيق</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>التدوير</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الحدر</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جميع ما سبق</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    
-  </div><div class="actions"><button class="btn hidden" data-next>صح أو خطأ ←</button></div></div></div></section>
-<section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">المراجعة الأخيرة</span><h2>صح أو خطأ</h2><p>خمس عبارات من الكتاب، قول صح ولا خطأ. وبعدها سؤال المناقشة ومشاركة أسرتك.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">التجويد يعني مجرد تحسين النطق فقط.</p>
     <div class="opts two">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>خطأ</span></button>
@@ -468,6 +567,14 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>خطأ</h3><p>التجويد أوسع من كده: إخراج الحروف من مخارجها، وإعطاؤها صفاتها، والالتزام بأحكام الوقف والابتداء والمد والتفخيم والترقيق.</p></div>
   </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
+    <p class="qt">التدوير: هو المرتبة الأعلى من مراتب التلاوة.</p>
+    <div class="opts two">
+      <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>خطأ</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>خطأ</h3><p>التدوير مرتبة وسطى بين التحقيق والحدر. أما أعلى المراتب فهي التحقيق.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>المراجعة الأخيرة ←</button></div></div></div></section>
+<section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="badge">المراجعة الأخيرة</span><h2>صح أو خطأ</h2><p>وبعدها سؤال المناقشة ومشاركة أسرتك.</p><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
     <p class="qt">يجب على القارئ اتباع الطريقة التي قرأ بها النبي ﷺ القرآن كما تلقّاه من جبريل.</p>
     <div class="opts two">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
@@ -482,19 +589,12 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     
   </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">الحدر: هو القراءة السريعة مع الحفاظ على قواعد التجويد.</p>
-    <div class="opts two">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>خطأ</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    
-  </div><div class="quiz" data-quiz data-fb="إجابة صحيحة ✓">
-    <p class="qt">التدوير: هو المرتبة الأعلى من مراتب التلاوة.</p>
+    <p class="qt">الترتيل يتحقق دون التجويد.</p>
     <div class="opts two">
       <button class="opt" type="button" data-ok="0"><span class="k">A</span><span>صواب</span></button><button class="opt" type="button" data-ok="1"><span class="k">B</span><span>خطأ</span></button>
     </div>
     <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>خطأ</h3><p>التدوير مرتبة وسطى بين التحقيق والحدر. أما أعلى المراتب فهي التحقيق.</p></div>
+    
   </div><h3>ناقش</h3>
   <p>بم تتميز قراءة النص القرآني عن غيره من النصوص؟ وبم أمرنا الله عند تلاوة القرآن الكريم؟</p>
   <h3>شارك أسرتك</h3>
@@ -504,8 +604,8 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </main>
 </div>
 <script>
-window.STEPS = [{"guide":"أنا «سراج». الدرس ده عن حاجة بنعملها كل يوم وإحنا بنقرا القرآن: التجويد. هتعرف يعني إيه، وليه لازم نتعلّمه، وإيه مراتب التلاوة.","caption":"القرآن نص فريد... بيتقرا بطريقة خاصة"},{"guide":"كلمة «التجويد» نفسها بتقول لك معناها. خد بالك من المعنيين: معنى في اللغة، ومعنى في العلم.","caption":"﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾"},{"guide":"طيب لو رتّلنا من غير تجويد، يبقى إحنا رتّلنا؟ الإجابة في الفقرة دي.","caption":"الترتيل من غير تجويد... مش ترتيل"},{"guide":"قواعد التجويد ملزمة لكل القراء، والفرق بينهم في سرعة القراءة. في تلات مراتب، خلّي بالك من الفرق بينهم.","caption":"تلات مراتب... وكلها ملتزمة بالتجويد"},{"guide":"الأسئلة دي زي اللي في الكتاب بالظبط. اقرا كل سؤال بهدوء واختار.","caption":"أسئلة الكتاب... واحدة واحدة"},{"guide":"آخر محطة: خمس عبارات من الكتاب، قول صح ولا خطأ. وبعدها سؤال المناقشة ومشاركة أسرتك.","caption":"آخر محطة... راجع وأجب"}];
-window.MAX_STARS = 11;
+window.STEPS = [{"guide":"أنا «سراج». الدرس ده عن حاجة بنعملها كل يوم وإحنا بنقرا القرآن: التجويد.","caption":"القرآن نص فريد... بيتقرا بطريقة خاصة"},{"guide":"ربنا طمّن النبي ﷺ إنه مش محتاج يستعجل. اقرا الآيات.","caption":"﴿لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ﴾"},{"guide":"كلمة «التجويد» نفسها بتقول لك معناها.","caption":"التحسين والإتقان"},{"guide":"في العلم، التجويد مش كلمة واحدة؛ هو أربع حاجات مع بعض.","caption":"أربع حاجات تعملها وإنت بتقرا"},{"guide":"طيب لو رتّلنا من غير تجويد، يبقى إحنا رتّلنا؟","caption":"الترتيل من غير تجويد... مش ترتيل"},{"guide":"الترتيل مش حاجة نعملها لو حبينا؛ ده أمر.","caption":"أمر من ربنا... مش اختيار"},{"guide":"قواعد التجويد ملزمة لكل القراء، والفرق بينهم في سرعة القراءة.","caption":"أعلى مرتبة... تَمَهُّل شديد"},{"guide":"مش سريع ولا بطيء... في النص.","caption":"المرتبة الوسطى"},{"guide":"آخر مرتبة: سريعة، لكن مش بأي شكل.","caption":"قراءة سريعة... بس بالتجويد"},{"guide":"الأسئلة دي زي اللي في الكتاب بالظبط.","caption":"أسئلة الكتاب... واحدة واحدة"},{"guide":"آخر محطة: عبارات من الكتاب، قول صح ولا خطأ.","caption":"آخر محطة... راجع وأجب"}];
+window.MAX_STARS = 14;
 </script>
 <script>
 (function(){
