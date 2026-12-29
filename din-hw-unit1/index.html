@@ -160,7 +160,7 @@ b{color:#fff}
 .lessons li{display:flex;align-items:center;gap:9px;font-size:clamp(13.5px,1.2vw,15px);color:#dbe8e0;
   background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .lessons li i{font-style:normal;font-family:var(--head);font-size:11px;color:#8fb3a0}
-.cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta{margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button.go{font-family:var(--head);font-weight:800;font-size:clamp(15px,1.5vw,17px);cursor:pointer;
   color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:14px;
   padding:13px 28px;box-shadow:0 12px 30px rgba(244,193,75,.3);transition:.2s}
@@ -293,15 +293,15 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
           <span class="badge">٥ أسئلة لكل درس</span>
           <h1>مباراة الواجب</h1>
           <p class="lead">٢٠ سؤالًا في ملعب واحد: خمسة أسئلة من كل درس. تجيب صح، تسجّل هدفًا في مرمى الخصم؛ تجيب خطأ، يسجّل هو عليك.</p>
+          <div class="cta">
+            <button class="go" id="startBtn" type="button">ابدأ المباراة</button>
+          </div>
           <div class="rule"><span class="ic">١</span><span>سؤال واحد في كل مرة، والتغذية الراجعة تظهر فور اختيارك.</span></div>
           <div class="rule"><span class="ic">٢</span><span>بعد ما تختار الإجابة، السؤال يتقفل ومينفعش تغيّرها.</span></div>
           <div class="rule"><span class="ic">٣</span><span>تقدّمك محفوظ: لو قفلت الصفحة ورجعت، تكمّل من مكانك وبنفس النتيجة.</span></div>
           <div class="rule"><span class="ic">٤</span><span>في آخر المباراة تظهر نتيجتك ودرجتك من ٢٠ ونسبتك.</span></div>
           <h3>دروس الوحدة</h3>
           <ul class="lessons" id="lessonList"></ul>
-          <div class="cta">
-            <button class="go" id="startBtn" type="button">ابدأ المباراة</button>
-          </div>
           <p class="note" id="introNote">ملحوظة: الإجابات بتتسجّل أول ما تختار، فخد وقتك في التفكير قبل ما تضغط.</p>
         </div></div>
       </section>
