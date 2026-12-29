@@ -232,7 +232,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
 .bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;
   background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:9px 13px}
 .bar .n{font-size:clamp(12.5px,1.15vw,14.5px);color:#dbe8e0}
-.bar .v{font-family:var(--head);font-size:13px;color:var(--gold2)}
+.bar .v{font-family:var(--head);font-size:17px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
 .bar .g{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .bar .g i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold))}
 
@@ -694,8 +694,9 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
       var n=0,t=0;
       for(var j=0;j<TOTAL;j++){ if(Q[j].L===i){ t++; if(answered(j) && isCorrect(j)) n++; } }
       var w = Math.round(n/t*100);
+      var lbl = (n===t) ? "كُلُّهَا صَحِيحَة" : (ar(n)+" مِنْ "+ar(t)+" صَحِيحَة");
       h += '<div class="bar"><span class="n">'+LESSON_TAG[i]+' · '+LESSONS[i]+'</span>'+
-           '<span class="v">'+ar(n)+' من '+ar(t)+'</span>'+
+           '<span class="v">'+lbl+'</span>'+
            '<span class="g"><i style="width:'+w+'%"></i></span></div>';
     }
     bars.innerHTML=h;
