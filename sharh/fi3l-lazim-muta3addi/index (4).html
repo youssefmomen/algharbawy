@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<title>الفعل اللازم والفعل المتعدي — شرح فيديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#0b1b2b; --ink2:#122a41; --ink3:#1b3b58;
+  --cream:#fdf6e7; --cream2:#f6ead0;
+  --gold:#f4c14b; --gold2:#ffd97a; --gold3:#b8862a;
+  --teal:#39d2c0; --teal2:#1ba79a;
+  --sky:#7fc4ff; --violet:#8b7bf7;
+  --red:#ff6b5e; --green:#3ddc97;
+  --panel:rgba(9,24,38,.72);
+  --line:rgba(255,255,255,.14);
+  --shadow:0 26px 70px rgba(0,0,0,.45);
+  --r:26px;
+  --head:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;
+  --body:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  --quran:"Amiri","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body); color:#eaf2fb; background:#08131f;
+  min-height:100dvh; overflow:hidden;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, #1b3d5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 5% 110%, #123a3a 0%, transparent 62%),
+    linear-gradient(160deg,#07121d 0%,#0b1e2f 45%,#08161f 100%);
+}
+body::before{ /* نجوم الخلفية */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 28% 62%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 74%, #ffe9b8 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 78% 28%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 91% 58%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 84%, #fff 50%, transparent 51%);
+  animation:twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.28}to{opacity:.7}}
+
+.app{position:relative;height:100dvh;display:flex;flex-direction:column;isolation:isolate}
+
+/* ================= الهيدر ================= */
+.topbar{
+  display:flex;align-items:center;gap:18px;padding:12px clamp(14px,2.2vw,34px);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(6,17,27,.85),rgba(6,17,27,.35));
+  backdrop-filter:blur(9px);
+  flex:0 0 auto; z-index:6;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;font-family:var(--head);font-weight:800;
+  font-size:clamp(15px,1.15vw,19px);letter-spacing:.2px;white-space:nowrap}
+.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gold),#e0912b);color:#2a1a00;font-size:18px;
+  box-shadow:0 8px 20px rgba(244,193,75,.28)}
+.track{flex:1 1 auto;display:flex;align-items:center;gap:12px;min-width:0}
+.seg{display:flex;gap:6px;flex:1 1 auto;min-width:0}
+.seg i{height:7px;border-radius:99px;flex:1 1 0;background:rgba(255,255,255,.13);position:relative;overflow:hidden;transition:.45s}
+.seg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 16px rgba(244,193,75,.55)}
+.seg i.done{background:rgba(57,210,192,.6)}
+.counter{font-family:var(--head);font-weight:700;font-size:13px;color:#b9cfe4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stars{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;
+  background:rgba(244,193,75,.12);border:1px solid rgba(244,193,75,.4);white-space:nowrap}
+.stars .ic{font-size:16px;line-height:1}
+.stars b{font-family:var(--head);font-size:17px;color:#fff3d0;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;min-width:16px;text-align:center}
+.stars.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.22);box-shadow:0 0 26px rgba(244,193,75,.7)}100%{transform:scale(1)}}
+.navbtns{display:flex;gap:8px}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:#e7f0fa;font-size:22px;cursor:pointer;
+  display:grid;place-items:center;transition:.2s;font-family:var(--head)}
+.iconbtn:hover:not(:disabled){background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.iconbtn:disabled{opacity:.3;cursor:default}
+
+/* ================= المسرح ================= */
+.stage{flex:1 1 auto;min-height:0;display:grid;
+  grid-template-columns:minmax(430px,44%) minmax(0,1fr);
+  grid-template-areas:"panel scene";
+  gap:clamp(12px,1.6vw,26px);padding:clamp(12px,1.6vw,26px);
+  position:relative;overflow:hidden}
+
+/* لوحة المشهد */
+.scene-panel{grid-area:scene;position:relative;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);min-height:0;background:#04101a;
+  display:flex;align-items:stretch}
+.scene-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease, transform .6s ease;transform:scale(1.03)}
+.scene.on{opacity:1;visibility:visible;transform:scale(1)}
+.scene svg{width:100%;height:100%;display:block}
+.cap{position:absolute;bottom:14px;right:16px;left:16px;z-index:3;
+  font-family:var(--head);font-size:clamp(12px,1vw,15px);color:#e9f3ff;
+  background:rgba(4,14,22,.55);border:1px solid var(--line);
+  padding:8px 14px;border-radius:99px;backdrop-filter:blur(6px);
+  text-align:center;width:max-content;max-width:90%;margin:0 auto}
+.guide{position:absolute;top:16px;left:16px;z-index:4;display:flex;align-items:flex-start;gap:8px;max-width:70%}
+.guide .bubble{background:var(--cream);color:#1a2a38;font-weight:500;font-size:clamp(12px,.95vw,14.5px);
+  line-height:1.6;padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 12px 28px rgba(0,0,0,.35);
+  position:relative;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.guide .bubble::after{content:"";position:absolute;left:-7px;top:14px;width:0;height:0;
+  border:7px solid transparent;border-right-color:var(--cream)}
+.guide .buddy{width:clamp(44px,3.4vw,58px);height:auto;filter:drop-shadow(0 8px 18px rgba(244,193,75,.4));animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+
+/* لوحة المحتوى */
+.panel{grid-area:panel;position:relative;min-height:0;display:flex;flex-direction:column}
+.screen{display:none;height:100%;min-height:0}
+.screen.on{display:flex;flex-direction:column;animation:enter .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.scroller{overflow:auto;min-height:0;padding:clamp(16px,1.6vw,26px) clamp(16px,1.7vw,28px);
+  border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(13,33,50,.86),rgba(8,22,35,.9));
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.inner{display:flex;flex-direction:column;gap:14px;margin-block:auto;width:100%}
+.scroller::-webkit-scrollbar{width:9px}
+.scroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+.badge{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:12.5px;
+  padding:5px 13px;border-radius:99px;color:#0b1b2b;
+  background:linear-gradient(120deg,var(--gold2),var(--gold));letter-spacing:.2px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,2.5vw,42px);line-height:1.22;margin:2px 0 0}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(22px,1.9vw,32px);line-height:1.25;margin:0}
+h3{font-family:var(--head);font-weight:700;font-size:clamp(16px,1.15vw,19px);margin:4px 0 0;color:var(--gold2)}
+p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
+.lead{font-size:clamp(15px,1.12vw,19px);color:#f1f7ff}
+.lead b,.scroller strong{color:var(--gold2);font-weight:700}
+
+/* كلمة في النص تفتح معناها في مكانها */
+.w{font:inherit;font-weight:700;color:#ffe9a8;background:rgba(244,193,75,.13);border:0;
+  border-bottom:2px dotted #f4c14b;border-radius:6px 6px 0 0;padding:1px 5px;margin:0 1px;cursor:pointer;
+  line-height:1.5;transition:background .15s ease}
+.w:hover{background:rgba(244,193,75,.26)}
+.w::after{content:"؟";font-size:.72em;vertical-align:super;color:#f4c14b;opacity:.85;margin-inline-start:2px}
+.wmean{display:inline-block;margin:0 6px;padding:2px 10px;border-radius:9px;
+  background:rgba(57,210,192,.16);border:1px solid rgba(57,210,192,.5);color:#d9fffa;
+  font-size:.93em;font-weight:600;animation:pop .22s ease}
+
+/* ================= الأسئلة ================= */
+.quiz{border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:clamp(13px,1.1vw,18px);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  display:flex;flex-direction:column;gap:11px;transition:.3s;position:relative;overflow:hidden}
+.quiz.solved{border-color:rgba(61,220,151,.55);background:linear-gradient(180deg,rgba(61,220,151,.12),rgba(61,220,151,.03))}
+.qt{font-family:var(--head);font-weight:600;font-size:clamp(15px,1.12vw,18px);line-height:1.75;margin:0;color:#fff}
+.opts{display:grid;gap:9px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  text-align:right;font-family:var(--body);font-weight:500;font-size:clamp(14px,.98vw,16.5px);
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17);
+  border-radius:14px;padding:10px 14px;cursor:pointer;transition:.18s;position:relative;
+  display:flex;align-items:center;gap:10px;line-height:1.6
+}
+.opt .k{width:26px;height:26px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);font-family:var(--head);font-weight:700;font-size:13px;color:#cfe0f0}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.6);transform:translateX(-3px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:linear-gradient(120deg,rgba(61,220,151,.28),rgba(61,220,151,.12));
+  border-color:var(--green);color:#eafff5;box-shadow:0 0 0 3px rgba(61,220,151,.15),0 10px 30px rgba(61,220,151,.2)}
+.opt.correct .k{background:var(--green);color:#04231a}
+.opt.wrong{background:rgba(255,107,94,.16);border-color:rgba(255,107,94,.65);opacity:.72}
+.opt.wrong .k{background:var(--red);color:#2a0500}
+.shake{animation:shake .42s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+.fb{font-family:var(--head);font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;animation:pop .35s}
+.fb.good{background:rgba(61,220,151,.16);color:#8ff0c2;border:1px solid rgba(61,220,151,.45)}
+.fb.bad{background:rgba(255,107,94,.14);color:#ffb4ac;border:1px solid rgba(255,107,94,.4)}
+.reveal{border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;animation:slidein .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.reveal h3{color:var(--gold2);margin-bottom:4px}
+.ayah{font-family:var(--quran);font-size:clamp(19px,1.5vw,25px);line-height:2.15;color:#ffeec2;
+  background:rgba(244,193,75,.09);border:1px solid rgba(244,193,75,.32);border-radius:16px;
+  padding:12px 16px;margin:8px 0;text-align:center}
+.ayah .src{display:block;font-family:var(--body);font-size:12.5px;color:#c9d8e6;margin-top:6px}
+.dua{font-family:var(--quran);font-size:clamp(18px,1.4vw,23px);line-height:2.1;color:#fff3d4;
+  background:rgba(255,255,255,.06);border:1px solid rgba(244,193,75,.35);border-radius:16px;padding:12px 16px}
+.dua .src{display:block;font-family:var(--body);font-size:12.5px;color:#b9cfe0;margin-top:6px}
+
+/* إدخال نصي */
+.txt{width:100%;font-family:var(--body);font-size:clamp(15px,1.05vw,17px);color:#0d2030;
+  background:var(--cream);border:2px solid transparent;border-radius:14px;padding:13px 16px;outline:none;transition:.2s}
+.txt:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,193,75,.2)}
+textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
+.hint{font-size:13.5px;color:#ffd97a;background:rgba(244,193,75,.12);border-radius:12px;padding:9px 13px;border:1px dashed rgba(244,193,75,.45)}
+
+/* أزرار */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font-family:var(--head);font-weight:800;font-size:clamp(14px,1.02vw,16.5px);
+  border:0;border-radius:16px;padding:13px 24px;cursor:pointer;transition:.2s;
+  background:linear-gradient(120deg,var(--gold2),#f0a92c);color:#2a1a00;
+  box-shadow:0 14px 34px rgba(244,193,75,.28);display:inline-flex;align-items:center;gap:9px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(244,193,75,.4)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e8f2fc;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.teal{background:linear-gradient(120deg,#5ef0dd,#18a999);color:#00302b;box-shadow:0 14px 34px rgba(57,210,192,.3)}
+.btn.hidden{display:none}
+
+/* ================= الكشف / الخلاصة ================= */
+.big-name{font-family:var(--quran);font-weight:700;font-size:clamp(52px,7vw,120px);line-height:1.1;
+  background:linear-gradient(180deg,#fff6d6,#f4c14b 55%,#c98d18);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 40px rgba(244,193,75,.45));text-align:center;margin:6px 0}
+.reveal-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3;text-align:center;padding:20px}
+.reveal-wrap .sub{font-family:var(--head);font-weight:600;color:#dbe9f6;font-size:clamp(13px,1vw,16px);margin:0}
+.rays{position:absolute;inset:-25%;z-index:1;
+  background:conic-gradient(from 0deg,rgba(244,193,75,.0) 0deg,rgba(244,193,75,.28) 12deg,rgba(244,193,75,0) 26deg,
+    rgba(244,193,75,0) 40deg,rgba(244,193,75,.24) 52deg,rgba(244,193,75,0) 66deg,
+    rgba(244,193,75,0) 90deg,rgba(244,193,75,.22) 104deg,rgba(244,193,75,0) 118deg,
+    rgba(244,193,75,0) 150deg,rgba(244,193,75,.26) 164deg,rgba(244,193,75,0) 178deg,
+    rgba(244,193,75,0) 210deg,rgba(244,193,75,.2) 224deg,rgba(244,193,75,0) 238deg,
+    rgba(244,193,75,0) 270deg,rgba(244,193,75,.24) 284deg,rgba(244,193,75,0) 298deg,
+    rgba(244,193,75,0) 330deg,rgba(244,193,75,.22) 344deg,rgba(244,193,75,0) 358deg);
+  animation:spin 40s linear infinite;opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}
+.summary{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:clamp(12.5px,.88vw,14.5px)}
+.summary th{font-family:var(--head);font-size:13px;color:#b9cfe0;text-align:right;padding:0 12px 4px}
+.summary td{background:rgba(255,255,255,.06);padding:8px 12px;vertical-align:top;line-height:1.6}
+.summary tr td:first-child{border-radius:0 14px 14px 0;font-family:var(--head);font-weight:600;color:var(--gold2);white-space:nowrap}
+.summary tr td:last-child{border-radius:14px 0 0 14px}
+.foot{text-align:center;font-size:12px;color:#8fa6bb;padding:2px 0 4px}
+
+/* ================= حركات المشاهد ================= */
+@keyframes flicker{0%,100%{opacity:.85;transform:scaleY(1)}35%{opacity:1;transform:scaleY(1.06)}70%{opacity:.78;transform:scaleY(.97)}}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes drift{to{transform:translateY(-140px)}}
+@keyframes rise{to{transform:translateY(-260px)}}
+@keyframes sway{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes beam{0%,100%{opacity:.35}50%{opacity:.7}}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}8%{opacity:1}60%{opacity:1}100%{transform:translate(-260px,180px);opacity:0}}
+@keyframes wave{to{transform:translateX(-120px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* ================= الشاشات الصغيرة ================= */
+@media (max-width:1080px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto;grid-template-areas:"scene" "panel";padding:12px;gap:12px}
+  .scene-panel{min-height:min(46vh,340px);order:1}
+  .panel{order:2}
+  .screen.on{height:auto}
+  .scroller{overflow:visible}
+  .topbar{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{display:none}
+  .guide{max-width:66%}.guide .bubble{font-size:11.5px;padding:8px 11px}
+  .track{order:3;flex-basis:100%}
+  .guide{bottom:44px;max-width:82%}
+  h1{font-size:26px}
+  .opts.two{grid-template-columns:1fr}
+  .foot{display:none}
+}
+@media (max-width:420px){
+  .scene-panel{min-height:38vh}
+  .cap{font-size:11px;padding:6px 10px}
+  .btn{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* ================= تنظيم الخطوات ================= */
+.sect{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.2px;
+  color:#9fe6da;border:1px solid rgba(57,210,192,.45);background:rgba(57,210,192,.1);
+  padding:4px 11px;border-radius:99px}
+.stepnum{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-end:.45em;
+  border-radius:50%;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2a1a00;
+  font-size:.62em;vertical-align:.12em;box-shadow:0 6px 16px rgba(244,193,75,.3)}
+h3{margin-top:6px}
+h3:first-of-type{margin-top:2px}
+.def{background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.35);border-radius:14px;
+  padding:11px 14px;color:#eafffb}
+.def b{color:var(--gold2)}
+ul.idx{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.idx li{position:relative;padding:9px 34px 9px 12px;border-radius:13px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);font-size:clamp(13.5px,.96vw,16px);line-height:1.8;color:#dbe7f3}
+ul.idx li::before{content:"◆";position:absolute;inset-inline-end:12px;top:9px;color:var(--gold);font-size:11px}
+ul.idx li b{color:var(--gold2)}
+
+/* ================= الترتيب والتوصيل ================= */
+.qorder .orderlist{display:flex;flex-direction:column;gap:9px;margin:4px 0}
+.chip{display:flex;align-items:center;gap:10px;text-align:right;
+  font-family:var(--head);font-weight:600;font-size:clamp(14px,.98vw,16.5px);line-height:1.6;
+  color:#eef6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:11px 14px;cursor:grab;transition:.16s;touch-action:none;-webkit-user-select:none;user-select:none}
+.chip .grip{color:#8fb0c9;font-size:15px;letter-spacing:-2px}
+.chip .ct{flex:1}
+.chip:hover{border-color:rgba(244,193,75,.6);background:rgba(255,255,255,.12)}
+.chip.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,193,75,.22);background:rgba(244,193,75,.12)}
+.chip.dragging{cursor:grabbing;border-color:var(--teal);box-shadow:0 16px 34px rgba(0,0,0,.45);background:rgba(57,210,192,.14)}
+.chip:disabled{cursor:default;opacity:.95}
+.chip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.22),rgba(61,220,151,.08));color:#eafff5}
+
+.qmatch .matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mchip{text-align:right;font-family:var(--body);font-weight:600;font-size:clamp(13.5px,.95vw,16px);line-height:1.55;
+  color:#e9f2fb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:10px 12px;cursor:pointer;transition:.16s;touch-action:manipulation;min-height:46px}
+.mchip:hover:not(:disabled){background:rgba(255,255,255,.13);border-color:rgba(244,193,75,.55)}
+.mchip.selected{border-color:var(--gold);background:rgba(244,193,75,.16);box-shadow:0 0 0 3px rgba(244,193,75,.18)}
+.mchip.done{border-color:var(--green);background:linear-gradient(120deg,rgba(61,220,151,.26),rgba(61,220,151,.1));color:#eafff5;cursor:default}
+.mchip.done .ct::after{content:" ✓";color:#8ff0c2;font-weight:800}
+.mchip.wrong{border-color:var(--red);background:rgba(255,107,94,.16)}
+.mprog{font-family:var(--head);font-size:12.5px;color:#9fc4dd;text-align:center}
+.iconbtn.off{opacity:.55}
+@media (max-width:560px){.qmatch .matchwrap{gap:7px}.mchip{font-size:12.5px;padding:8px 9px;line-height:1.45;min-height:44px}.chip{font-size:13.5px;padding:10px 11px}}
+
+/* ================= مشاهد مصغّرة (خريطة / كشف / خلاصة) ================= */
+.art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px}
+.map{position:relative;width:min(92%,560px);display:grid;gap:12px}
+.node{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  font-family:var(--head);font-weight:600;font-size:clamp(13px,.95vw,15.5px);color:#eaf3fb;
+  animation:pop .5s both}
+.node .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,rgba(244,193,75,.9),rgba(224,145,43,.75));font-size:19px;color:#2a1a00}
+.node:nth-child(1){animation-delay:.05s}.node:nth-child(2){animation-delay:.15s}
+.node:nth-child(3){animation-delay:.25s}.node:nth-child(4){animation-delay:.35s}
+.node:nth-child(5){animation-delay:.45s}
+.node em{font-style:normal;color:var(--gold2);font-family:var(--body);font-weight:500;font-size:.9em;display:block;opacity:.85}
+.mapline{position:absolute;top:8px;bottom:8px;right:19px;width:2px;
+  background:linear-gradient(180deg,transparent,rgba(244,193,75,.7),transparent)}
+
+.halo-art{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.halo-art .big-name{position:relative;z-index:3}
+.halo-art .rings{position:absolute;width:min(86%,560px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(244,193,75,.28);animation:pulseRing 6s ease-in-out infinite}
+.halo-art .rings:nth-child(2){width:min(66%,430px);animation-delay:1.2s}
+.halo-art .rings:nth-child(3){width:min(46%,300px);animation-delay:2.4s}
+@keyframes pulseRing{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.03);opacity:.8}}
+
+.chart-art{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.chart-art svg{width:88%;height:auto}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold2);
+  box-shadow:0 0 12px var(--gold);pointer-events:none;animation:sparkOut .8s ease-out forwards}
+@keyframes sparkOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+.card-block{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card-block h3{margin-top:0}
+.foot{display:block}
+
+@media (max-width:820px){ .guide{top:auto;bottom:14px} .art{padding:18px 18px 158px} .cap{bottom:106px} .scene-panel:has(.map){min-height:430px} }
+
+/* صور حقيقية تملأ لوحة المشهد */
+.ph{position:absolute;inset:0;margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;top:10px;right:12px;z-index:2;padding:4px 10px;border-radius:99px;
+  background:rgba(4,14,22,.66);border:1px solid var(--line);font-family:var(--body);font-size:10.5px;
+  line-height:1.5;color:#d5e9f5;backdrop-filter:blur(6px);max-width:56%;text-align:center}
+.ph figcaption b{font-weight:600;color:#fff}
+@media (max-width:820px){ .ph img{object-position:50% 30%} }
+
+/* روابط داخل الدرس */
+.idx a{color:#6ee0d2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.idx a:hover{color:#ffe9a8}
+
+.iconbtn.on{background:rgba(244,193,75,.25);border-color:rgba(244,193,75,.6);box-shadow:0 0 0 3px rgba(244,193,75,.15)}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../" title="رجوع إلى صفحة الشروح"><span class="mark">&#10022;</span><span>شرح</span></a>
+    <div class="track">
+      <div class="seg" id="seg"></div>
+      <div class="counter" id="counter">خطوة ١ من ١٥</div>
+    </div>
+    <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
+    <div class="navbtns">
+      <button class="iconbtn" id="speakBtn" type="button" aria-label="اسمع الشرح" title="اسمع الشرح بصوت عالي">🗣</button>
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت">🔊</button>
+      <button class="iconbtn" id="prev" aria-label="السابق" type="button">‹</button>
+      <button class="iconbtn" id="next" aria-label="التالي" type="button">›</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="scene-panel" id="scenePanel">
+            <div class="scene on" data-step="0"><figure class="ph"><img src="img/classroom.jpg" alt="فصل مصري — تلاميذ وأستاذة" style="object-position:50% 45%"><figcaption>صورة: <span dir="ltr">Linda Herrera · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="1"><figure class="ph"><img src="img/nap.jpg" alt="أطفال في وقت القيلولة" style="object-position:50% 45%"><figcaption>صورة: <span dir="ltr">Chell Hill · CC BY-SA 3.0</span></figcaption></figure></div>
+      <div class="scene" data-step="2"><figure class="ph"><img src="img/milk.jpg" alt="طفل بيشرب اللبن" style="object-position:50% 35%"><figcaption>صورة: <span dir="ltr">jencu · CC BY 2.0</span></figcaption></figure></div>
+      <div class="scene" data-step="3"><figure class="ph"><img src="img/greenwheat.jpg" alt="سنابل القمح وهي خضراء" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Hbegzee · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="4"><figure class="ph"><img src="img/farmer.jpg" alt="فلاح مصري في أرضه" style="object-position:50% 30%"><figcaption>صورة: <span dir="ltr">Ahmed Flex777 · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="5"><figure class="ph"><img src="img/write.jpg" alt="إيد بتكتب بقلم" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Mummelgrummel · CC BY-SA 3.0</span></figcaption></figure></div>
+      <div class="scene" data-step="6"><figure class="ph"><img src="img/rain.jpg" alt="مطر على الشباك" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Frank Vincentz · CC BY-SA 3.0</span></figcaption></figure></div>
+      <div class="scene" data-step="7"><figure class="ph"><img src="img/harvest.jpg" alt="حصاد القمح في مصر" style="object-position:50% 40%"><figcaption>صورة: <span dir="ltr">Doaa Adel · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="8"><figure class="ph"><img src="img/kidwrite.jpg" alt="تلميذ بيكتب" style="object-position:50% 40%"><figcaption>صورة: <span dir="ltr">dotmatchbox · CC BY-SA 2.0</span></figcaption></figure></div>
+      <div class="scene" data-step="9"><figure class="ph"><img src="img/plough.jpg" alt="حرث وزرع الأرض" style="object-position:50% 45%"><figcaption>صورة: <span dir="ltr">Ahmed Flex777 · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="10"><figure class="ph"><img src="img/quran.jpg" alt="قراءة القرآن في القاهرة" style="object-position:50% 40%"><figcaption>صورة: <span dir="ltr">مصطفى الشربجى · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="11"><figure class="ph"><img src="img/mosque.jpg" alt="مأذنة في القاهرة الإسلامية" style="object-position:50% 35%"><figcaption>صورة: <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="12"><figure class="ph"><img src="img/car.jpg" alt="عربية مسرعة" style="object-position:50% 50%"><figcaption>صورة: <span dir="ltr">Franck Michel · CC BY 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="13"><figure class="ph"><img src="img/classroom2.jpg" alt="فصل أولى ابتدائي في مصر" style="object-position:50% 45%"><figcaption>صورة: <span dir="ltr">Linda Herrera · CC BY-SA 4.0</span></figcaption></figure></div>
+      <div class="scene" data-step="14"><figure class="ph"><img src="img/mirror.jpg" alt="مرآة في اليد" style="object-position:50% 30%"><figcaption>صورة: <span dir="ltr">Korenchy László · Fortepan · CC BY-SA 3.0</span></figcaption></figure></div>
+      <div class="scene" data-step="15"><div class="halo-art">
+        <div class="rings"></div><div class="rings"></div><div class="rings"></div>
+        <div class="reveal-wrap" style="position:relative;z-index:3">
+          <div class="big-name" style="font-size:clamp(30px,4.4vw,68px)">★</div>
+          <p class="sub">خلصت درس الفعل اللازم والفعل المتعدي</p>
+        </div>
+      </div></div>
+      <div class="guide">
+        <svg class="buddy" viewBox="0 0 60 84" aria-hidden="true">
+          <defs><radialGradient id="buddyGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff4cc"/><stop offset="1" stop-color="#f4c14b"/></radialGradient></defs>
+          <path d="M30 2 v10" stroke="#b8862a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="30" cy="2" r="3" fill="#ffd97a"/>
+          <rect x="12" y="14" width="36" height="46" rx="12" fill="url(#buddyGlow)" stroke="#b8862a" stroke-width="2"/>
+          <rect x="18" y="22" width="24" height="26" rx="8" fill="#fff8e2" opacity=".95"/>
+          <circle cx="25" cy="34" r="3" fill="#2a1a00"/><circle cx="35" cy="34" r="3" fill="#2a1a00"/>
+          <path d="M26 42 q4 4 8 0" stroke="#2a1a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="18" y="60" width="24" height="10" rx="5" fill="#b8862a"/>
+        </svg>
+        <div class="bubble" id="guideText">أنا «ضياء». الدرس ده شرح لفيديو الفعل اللازم والفعل المتعدي. الطريقة: تقرا المثال، وتجاوب، وبعدها الشرح بيظهر لوحده.</div>
+      </div>
+      <div class="cap" id="capText">فصل مصري — تلاميذ وأستاذة</div>
+    </div>
+    <div class="panel">
+          <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">الصف الأول الإعدادي · النحو</span><span class="badge">شرح فيديو</span><h1><span class="stepnum">١</span>الفعل اللازم والفعل المتعدي</h1><p class="lead">ده شرح كامل لدرس <b>«الفعل اللازم والفعل المتعدي»</b> من فيديو قناة <b>لسان العرب التعليمية</b> للأستاذ رجب أبوالخير، الصف الأول الإعدادي، الفصل الدراسي الأول.</p><h3>الدرس في سطرين</h3><p>الجملة الفعلية ليها ركنين أساسيين: <b>الفعل</b> و<b>الفاعل</b>. فيه أفعال بتوقف عند الفاعل وخلاص، وفيه أفعال تانية محتاجة <b>مفعول به</b> عشان المعنى يتم. الأول اسمه فعل لازم، والتاني اسمه فعل متعدي.</p><h3>الطريقة</h3><ul class="idx"><li><b>مثال الأول، وبعدين إنت تجاوب،</b> والشرح بيظهر لوحده بعد الإجابة.</li><li><b>الكلمة الملوّنة</b> دوس عليها يظهر معناها في مكانها.</li><li>كل إجابة صح بتاخد <b>نجمة</b>، والنجوم في الجلسة دي بس، والدرس بيبدأ من الأول كل مرة.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">الجملة الفعلية بتتكون من ركنين أساسيين، هما:</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الفعل والفاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفعل والمفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الفاعل والمفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>المفعول به والحال</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>ليه؟</h3><p>المفعول به مكمّل مش ركن أساسي، وعشان كده فيه جمل فعلية بتستغنى عنه خالص. ودي بالظبط اللي هتفرق بين الفعل اللازم والفعل المتعدي.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">المفعول به في الجملة الفعلية...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مكمّل للجملة، مش ركن أساسي</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ركن أساسي زي الفاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لازم يكون موجود دايمًا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>بيقوم مقام الفاعل</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الخلاصة</h3><p>لو الجملة استغنت عن المفعول به وتمّ معناها، يبقى الفعل مش محتاجه. ولو وقفت ناقصة من غيره، يبقى الفعل محتاجه.</p></div></div><div class="actions"><button class="btn hidden" data-next>أول مثال ←</button></div></div></div></section>
+    <section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · الفعل اللازم</span><span class="badge">المثال الأول</span><h2><span class="stepnum">٢</span>«نام الطفل» — المعنى تم؟</h2><h3>المثال زي ما قاله في الفيديو</h3><p class="lead">نام الطفل.</p><p>قبل أي شرح: لو وقفت عند الجملة دي وبس، فهمك ناقص ولا تام؟</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«نام الطفل» — الجملة دي...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>تامة المعنى، مش محتاجة حاجة تانية</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ناقصة، محتاجة مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ناقصة، محتاجة حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ناقصة، محتاجة فاعل</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«نام» فعل، و«الطفل» فاعل. اسأل نفسك: مين اللي نام؟ هتلاقي إجابة: الطفل. يبقى الجملة تمّت، ومحتاجتش أي حاجة تانية.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«نام» نصب مفعول به؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>لأ، مفيش مفعول به أصلاً</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أيوه، والمفعول به محذوف</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أيوه، والطفل هو المفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أيوه، وفي مفعولين</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>مفيش مفعول به، ومفيش سؤال «نام إيه؟» له إجابة. يبقى الفعل ده اكتفى بالفاعل.</p></div></div><h3>يبقى اسمه إيه؟</h3><p>الفعل اللي يكتفي بالفاعل وما يطلبش مفعول به اسمه <b>فعل لازم</b>.</p><h3>وليه اسمه «لازم»؟</h3><p>لأنه <button class="w" type="button" data-m="يلتصق بـ، ما يفارقه">يلازم</button> الفاعل: الاتنين أصحاب ما بيفترقوش. فهو يلزم الفاعل، وما يلزمش <button class="w" type="button" data-m="اللي بيقع عليه فعل الفاعل، ويكون منصوبًا">المفعول به</button>.</p><div class="actions"><button class="btn hidden" data-next>المثال التاني ←</button></div></div></div></section>
+    <section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · الفعل المتعدي</span><span class="badge">المثال التاني</span><h2><span class="stepnum">٣</span>«شرب الطفل اللبن»</h2><h3>الأول من غير آخر الجملة</h3><p class="lead">شرب الطفل.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">لو وقفت هنا، المعنى تم؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>لأ، محتاجة حاجة كمان</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>أيوه، الجملة تامة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>أيوه، لأن فيها فعل وفاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>لأ، محتاجة فاعل تاني</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>هتسأل على طول: الطفل شرب إيه؟ يبقى المعنى لسه ناقص، والفعل محتاج حاجة تكمّله.</p></div></div><h3>ونكمّلها</h3><p class="lead">شرب الطفل <button class="w" type="button" data-m="مفعول به منصوب، وعلامة نصبه الفتحة">اللبن</button>.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">إيه اللي كمّل معنى الجملة؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>اللبن، وهو مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>اللبن، وهو فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>اللبن، وهو حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مفيش حاجة، الجملة كانت تامة</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«اللبن» هو اللي وقع عليه فعل الشرب، ويبقى مفعول به منصوب. الفعل «شرب» ما اكتفاش بالفاعل، فطلب مفعول به عشان المعنى يتم.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">يبقى الفعل «شرب»...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل جامد</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>ليه؟</h3><p>سموه متعدي لأنه <b>تعدّى</b> الفاعل ونصب المفعول به. أما اللازم فسمّوه لازم لأنه يلزم الفاعل وما يتعداهوش.</p></div></div><div class="actions"><button class="btn hidden" data-next>ليه الاسمين دول؟ ←</button></div></div></div></section>
+    <section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · التسمية</span><span class="badge">منين جت الأسماء</span><h2><span class="stepnum">٤</span>ليه «لازم» وليه «متعدي»؟</h2><p>الاسمين جايين من شغل الفعل نفسه، مش من شكله:</p><ul class="idx"><li><b>اللازم:</b> يلزم الفاعل، وما ينصبش مفعولًا به.</li><li><b>المتعدي:</b> يتعدّى الفاعل، وينصب مفعولًا به.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">أي وصف يطابق الاسم صح؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>اللازم يلزم الفاعل، والمتعدي يتعدّاه للمفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>اللازم يلزم المفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>المتعدي يلزم الفاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الاتنين بيعملوا نفس الحاجة</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>الاسم على قد الشغل: لازم = ملازم للفاعل. متعدي = تعدّى الفاعل لحد المفعول به.</p></div></div><h3>جرّب على مثال جديد من السبورة</h3><p class="lead">اخضرّ الزرعُ.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«اخضرّ الزرع» — الفعل ده إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل أمر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«الزرع» فاعل، ومفيش سؤال «اخضرّ إيه؟» له إجابة. وجرّب تحط هاء: «اخضرّه» ما تنفعش. يبقى الفعل لازم.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">والفعل «اخضرّ» معناه:</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>بقى أخضر بعد ما نبت</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>زرع الأرض</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حصَد الزرع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>باع الزرع</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>معنى الكلمة</h3><p>اخضرّ الزرع: بقى لونه أخضر بعد ما كان حبّ ونبت. وده فعل لازم، لأن النبات هو اللي بقى أخضر، ومفيش حاجة تانية وقع عليها الفعل.</p></div></div><div class="actions"><button class="btn hidden" data-next>المرآة ←</button></div></div></div></section>
+    <section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="sect">القسم التاني · المرآة</span><span class="badge">الطريقة الأولى</span><h2><span class="stepnum">٥</span>المرآة: اسأل الفاعل «عمل إيه؟»</h2><p>الأستاذ في الفيديو سمّى الطريقة دي «المرآة»، لأنك بتبص على الفعل وتعرف نوعه من غير حفظ. الطريقة الأولى: وقف عند الفاعل واسأله: <b>إنت عملت إيه؟</b></p><ul class="idx"><li>لو طلع لك <b>مفعول به</b> في الإجابة، يبقى الفعل <b>متعدي</b>.</li><li>لو مفيش إجابة، يبقى الفعل <b>لازم</b>.</li></ul><h3>مثال</h3><p class="lead">يحقق الطالبُ هدفَه.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">اسأل الطالب: أنت حقّقت إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>هدفه، يبقى مفعول به والفعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفيش إجابة، يبقى الفعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>هدفه، يبقى حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>هدفه، يبقى فاعل</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«هدفه» مفعول به، والفعل «يحقق» نصب مفعولًا به، يبقى فعل متعدٍّ.</p></div></div><h3>وجرّب على مثال تاني</h3><p class="lead">اطمأنّ الفلاحُ على زرعِه.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«على زرعه» في الجملة دي...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>جار ومجرور، مش مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مفعول به تاني</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«على» حرف جر، و«زرع» اسم مجرور، والهاء ضمير في محل جر مضاف إليه. مفيش مفعول به خالص، يبقى «اطمأنّ» فعل لازم. و<button class="w" type="button" data-m="سكن وارتاح: اطمأنّ الفلاح على زرعه يعني رضي وارتاح">اطمأنّ</button> معناه رضي وارتاح.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">يبقى الفعل «اطمأنّ»...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل أمر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>اكتفى بالفاعل وما نصبش مفعولًا به، يبقى لازم. وجرّب «اطمأنّه» أو «اطمأنّك»: ما تنفعش.</p></div></div><div class="actions"><button class="btn hidden" data-next>الطريقة التانية ←</button></div></div></div></section>
+    <section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="sect">القسم التاني · المرآة</span><span class="badge">الطريقة الثانية</span><h2><span class="stepnum">٦</span>«ناهيك»: أربع ضمائر تحسم الفعل</h2><p>الطريقة التانية أسرع: جرّب تحطّ في الفعل ضميرًا من ضمائر النصب. لو الفعل قبل الضمير، يبقى الفعل متعدٍّ، والضمير في محل نصب مفعول به.</p><h3>الضمائر الأربعة مجموعة في كلمة «ناهيك»</h3><ul class="idx"><li><b>نا</b> المفعولين: أعجبنا.</li><li><b>هاء</b> الغيبة: شفاه.</li><li><b>ياء</b> المتكلم: كرمني.</li><li><b>كاف</b> الخطاب: سمعك.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«يحققه» — إعراب الهاء؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ضمير متصل في محل نصب مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>ضمير في محل جر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فاعل مرفوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مبتدأ</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>أي فعل يتصل بيه ضمير من الضمائر دي، اعرف على طول إنه متعدٍّ، لأن الضمير نصب مفعولًا به.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">أي فعل من دول ينفع ياخد هاء الغيبة؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>يحققه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>اخضره</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>اطمأنه</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>جلسه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«اخضره» و«اطمأنه» و«جلسه» ما ينفعوش، لأنها أفعال لازمة ما بتنصبش مفعولًا به. «يحققه» بس هي اللي تنفع.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">في «سمعك المعلم» — الضمير «ك» إعرابه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>في محل نصب مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>في محل جر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف إليه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«سمعك»: الفعل متعدٍّ، والكاف مفعول به. وكذلك «كرمني المدير» و«أعجبنا الشرح» و«شفاه الله»، كلها أفعال متعدية.</p></div></div><div class="actions"><button class="btn hidden" data-next>تطبيق على اللازم ←</button></div></div></div></section>
+    <section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · تطبيق</span><span class="badge">أمثلة لازمة</span><h2><span class="stepnum">٧</span>ست جمل، كلها أفعال لازمة</h2><p>يلا نطبق المرآة على الجمل دي من السبورة، وكلها طلعت أفعال لازمة:</p><ul class="idx"><li>عاش المؤمن مسرورًا.</li><li>ذهبتُ إلى أخي.</li><li>طال وقتُ الانتظار.</li><li>يعطف الكبير على الصغير.</li><li>نزل المطر بغزارة.</li><li>جلس الطالب في الفصل.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«عاش المؤمن مسرورًا» — إعراب «مسرورًا»؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مفعول به تاني</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>خبر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>بنسأل «كيف عاش؟» فيطلع «مسرور». و«كيف» بتسأل عن الحال، يبقى مسرورًا حال مش مفعول به. والفعل «عاش» لازم.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«ذهبتُ إلى أخي» — «إلى أخي» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>جار ومجرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ظرف</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«ذهب» فعل لازم، والتاء فاعل، و«إلى أخي» جار ومجرور. وجرّب «ذهبتك»: ما تنفعش.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«طال وقتُ الانتظار» — «الانتظار» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مضاف إليه</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فاعل</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«وقت» فاعل، و«الانتظار» مضاف إليه مجرور. يبقى الفعل «طال» رفع فاعل وما نصبش مفعولًا به، فهو لازم.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«نزل المطر بغزارة» — «بغزارة» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>جار ومجرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مفعول مطلق</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>الباء حرف جر، و«غزارة» اسم مجرور. والفعل «نزل» لازم، وجرّب «نزلك»: ما تنفعش.</p></div></div><p>ملاحظة سريعة: الأفعال اللازمة غالبًا بييجي بعدها <b>جار ومجرور</b> أو <b>حال</b> أو <b>ظرف</b>، فما تفتكرش إن اللي بعدها مفعول به على طول.</p><div class="actions"><button class="btn hidden" data-next>تطبيق على المتعدي ←</button></div></div></div></section>
+    <section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · تطبيق</span><span class="badge">أمثلة متعدية</span><h2><span class="stepnum">٨</span>ثلاث جمل، كلها أفعال متعدية</h2><p>نفس المرآة بالظبط، بس المرة دي الفعل نصب مفعولًا به، فالنتيجة أفعال متعدية:</p><ul class="idx"><li>يحصد الفلاحُ القمحَ.</li><li>ساعد القويُّ الضعيفَ.</li><li>اكتبْ واجبَك.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«يحصد الفلاح القمح» — «القمح» إعرابه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مفعول به منصوب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف إليه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«الفلاح» فاعل، و«القمح» مفعول به منصوب. والفعل «يحصد» متعدٍّ لأنه نصب مفعولًا به، وجرّب «يحصده»: تنفع.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«اكتب واجبك» — مين الفاعل؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>ضمير مستتر تقديره «أنت»</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>واجبك</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مفيش فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>ضمير متصل</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«اكتب» فعل أمر، وفاعله ضمير مستتر تقديره أنت، و«واجبك» مفعول به. والفعل «كتب» متعدٍّ لأن «كتبه» تنفع.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«أطاع الولدُ والديه» — «والديه» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مفعول به منصوب وعلامة نصبه الياء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضاف إليه</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حال</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«الوالدين» مثنى، وعلامة نصبه الياء. والفعل «أطاع» متعدٍّ.</p></div></div><div class="actions"><button class="btn hidden" data-next>ملاحظة في الإعراب ←</button></div></div></div></section>
+    <section class="screen" id="s8"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · ملاحظات</span><span class="badge">ملاحظة ١</span><h2><span class="stepnum">٩</span>«لازم» و«متعدي» مش في الإعراب</h2><p>كلمتين «فعل لازم» و«فعل متعدي» بيطلبهم سؤال واحد بس: <b>استخرج من الفقرة فعلًا لازمًا وفعلًا متعديًا</b>. إنما لو المطلوب إعراب الفعل، تكتب «فعل ماضٍ» أو «فعل مضارع» وخلاص، وما تكتبش «لازم».</p><p>الأستاذ في الفيديو نبّه على النقطة دي، لأن الطالب بيكتب «فعل ماضٍ لازم» في الإعراب وده مش صح.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">لو المطلوب إعراب «اخضرّ» في جملة، تكتب:</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل ماضٍ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل ماضٍ لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل متعدٍّ</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«لازم» و«متعدي» وصف للفعل في سؤال الاستخراج بس، مش في الإعراب. في الإعراب: فعل ماضٍ، والفاعل اللي بعده مرفوع.</p></div></div><div class="actions"><button class="btn hidden" data-next>المفعول المحذوف ←</button></div></div></div></section>
+    <section class="screen" id="s9"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · ملاحظات</span><span class="badge">ملاحظة ٢</span><h2><span class="stepnum">١٠</span>المتعدي ممكن مفعوله يكون محذوف</h2><p>دي أهم ملاحظة في الفيديو: مش لازم المفعول به يكون مكتوب في الجملة عشان الفعل يبقى متعديًا. المفعول به ممكن يكون <b>محذوف</b>، والفعل يفضل متعديًا زي ما هو.</p><h3>مثال من السبورة</h3><p class="lead">يزرع الفلاحُ في سرورٍ.</p><p>شكلها جار ومجرور ومفيش مفعول به ظاهر. بس اسأل: الفلاح بيزرع إيه؟ في إجابة في دماغك: الأرض. وجرّب تحط هاء: «زرعه» تنفع.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«يزرع الفلاح في سرور» — الفعل ده إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>متعدٍّ، ومفعوله محذوف</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>لازم، لأن مفيش مفعول به ظاهر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>لازم، لأن بعده جار ومجرور</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>مش لأن المفعول مش مكتوب يبقى الفعل لازم. المفعول محذوف، والفعل متعدٍّ، والدليل إن «زرعه» تنفع.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«شرح المعلمُ في الفصل» — الفعل ده إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>متعدٍّ، والمفعول محذوف (الدرس)</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أمر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«شرحه» تنفع، يبقى الفعل متعدٍّ، والمفعول (الدرس) محذوف من الجملة.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«الطالب يكتب» — الفعل ده إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>متعدٍّ، والمفعول محذوف</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مبني للمجهول</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«يكتبه» تنفع، يبقى «يكتب» متعدٍّ، والمفعول به محذوف. وما تفتكرش إن الفعل لازم عشان الجملة قصيرة.</p></div></div><div class="actions"><button class="btn hidden" data-next>كان وأخواتها ←</button></div></div></div></section>
+    <section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · ملاحظات</span><span class="badge">ملاحظة ٣</span><h2><span class="stepnum">١١</span>كان وأخواتها: لا لازم ولا متعدي</h2><p>فيه أفعال ما تتوصفش بلزوم ولا تعدية خالص: <b>كان وأخواتها</b>، يعني: كان، أصبح، أمسى، بات، ظل، ليس. دي اسمها <b>أفعال ناقصة</b>.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«كان الله غفورًا» — الفعل «كان» إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل ناقص، لا لازم ولا متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل أمر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>الأفعال الناقصة مالهاش دعوة باللازم والمتعدي. لو جالك «كان» في القطعة، سيبك منه وكمّل، وما تحطّوش في إجابة «استخرج فعلًا لازمًا». و«غفورًا» هنا خبر «كان» منصوب.</p></div></div><div class="actions"><button class="btn hidden" data-next>أفعال لازم دايمًا ←</button></div></div></div></section>
+    <section class="screen" id="s11"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · ملاحظات</span><span class="badge">ملاحظة ٤</span><h2><span class="stepnum">١٢</span>أفعال لازم دايمًا</h2><p>فيه أفعال لو شفتها في القطعة، تعرف على طول إنها لازمة، من غير ما تجرب حاجة:</p><ul class="idx"><li>يجب، ينبغي، يحسن.</li><li>طال، قصر، ظهر.</li><li>احمرّ، اخضرّ، انكسر، تحطم.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«يجب عليكم الحفاظ على المدرسة» — الفعل «يجب» إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل أمر</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«يجب» دايمًا فعل لازم، وفاعله هنا «الحفاظ». وما ينفعش «يوجبه».</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«انكسر الزجاج» — الفعل «انكسر» إيه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل مبني للمجهول</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>انكسر، تحطم، اخضرّ، احمرّ: كلها أفعال لازمة، لأن الحاجة هي اللي اتغيرت، ومفيش مفعول به وقع عليها الفعل. و«انكسره» ما تنفعش.</p></div></div><div class="actions"><button class="btn hidden" data-next>تطبيق نهائي ←</button></div></div></div></section>
+    <section class="screen" id="s12"><div class="scroller"><div class="inner"><span class="sect">القسم الخامس · تطبيق نهائي</span><span class="badge">أربع جمل</span><h2><span class="stepnum">١٣</span>آخر أربع جمل من السبورة</h2><p>آخر أربع جمل من السبورة. طبق المرآة على كل واحدة، وبعدين شوف النتيجة:</p><ul class="idx"><li>جلس الطالبُ في الفصل.</li><li>تحركت السيارةُ مسرعةً.</li><li>أطاع الولدُ والديه.</li><li>سمع الطالبُ كلامَ معلمه.</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«تحركت السيارة مسرعة» — «مسرعة» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف إليه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>السؤال «كيف تحركت؟» يجاوب «مسرعة»، يبقى حال منصوب. والفعل «تحرك» لازم، و«تحركتك» ما تنفعش.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«سمع الطالب كلام معلمه» — «كلام» إعرابها؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مفعول به</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف إليه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«الطالب» فاعل، و«كلام» مفعول به، و«معلمه» مضاف إليه. والفعل «سمع» متعدٍّ لأن «سمعه» تنفع.</p></div></div><p>النتيجة: جملتين لازم (جلس، تحركت)، وجملتين متعدي (أطاع، سمع). وده اللي هيطلب منك في الامتحان: تستخرج الاتنين من قطعة واحدة.</p><div class="actions"><button class="btn hidden" data-next>للمتفوقين ←</button></div></div></div></section>
+    <section class="screen" id="s13"><div class="scroller"><div class="inner"><span class="sect">القسم السادس · للمتفوقين</span><span class="badge">زيادة</span><h2><span class="stepnum">١٤</span>اللازم يبقى متعديًا بالهمزة والتضعيف</h2><p>ده مش في منهج أولى إعدادي، بس الأستاذ قاله للمتفوقين: الفعل اللازم ممكن تخلّيه متعديًا بالهمزة أو بالتضعيف. وده هتاخده بالتفصيل في «المجرد والمزيد» في تانية إعدادي.</p><ul class="idx"><li>جلس محمدٌ في بيته. ← <b>أجلس</b> محمدٌ الضيفَ. (بالهمزة)</li><li>خرج محمدٌ من البيت. ← <b>خرّجت</b> الجامعةُ الطلابَ. (بالتضعيف)</li></ul><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«أجلس محمدٌ الضيفَ» — «الضيف» إعرابه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مفعول به منصوب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف إليه</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«أجلس» متعدٍّ بالهمزة، ومحمد فاعل، والضيف مفعول به منصوب. الفعل الأصلي «جلس» كان لازم، والهمزة خلّته متعديًا.</p></div></div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">«خرّجت الجامعةُ الطلابَ» — «الطلاب» إعرابه؟</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مفعول به منصوب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فاعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>حال</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>تمييز</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>«خرّج» بالتضعيف بقى متعديًا، والجامعة فاعل، والطلاب مفعول به منصوب.</p></div></div><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
+    <section class="screen" id="s14"><div class="scroller"><div class="inner"><span class="sect">القسم السابع · الخلاصة</span><span class="badge">خلاصة</span><h2><span class="stepnum">١٥</span>خريطة الدرس</h2><p>كل اللي في الجدول ده إنت وصلتله بنفسك من الأمثلة:</p><table class="summary"><tr><th>الحالة</th><th>الشرح والمثال</th></tr>
+<tr><td>فعل لازم</td><td>ما ينصبش مفعولًا به، ويكتفي بالفاعل. مثال: نام الطفل، اخضرّ الزرع.</td></tr>
+<tr><td>فعل متعدٍّ</td><td>ينصب مفعولًا به. مثال: شرب الطفل اللبن، يحصد الفلاح القمح.</td></tr>
+<tr><td>الطريقة ١</td><td>اسأل الفاعل: إنت عملت إيه؟ لو في إجابة فيها مفعول به، يبقى متعدٍّ.</td></tr>
+<tr><td>الطريقة ٢</td><td>حط ضميرًا من «ناهيك»: نا، هـ، ي، ك. لو نفع، يبقى متعدٍّ.</td></tr>
+<tr><td>مفعول محذوف</td><td>يزرع الفلاح في سرور، شرح المعلم في الفصل، الطالب يكتب: كلها متعدية.</td></tr>
+<tr><td>أفعال ناقصة</td><td>كان وأخواتها: لا لازم ولا متعدي.</td></tr>
+<tr><td>لازم دايمًا</td><td>يجب، ينبغي، يحسن، طال، قصر، ظهر، احمرّ، اخضرّ، انكسر، تحطم.</td></tr>
+<tr><td>في الإعراب</td><td>«لازم» و«متعدي» في سؤال الاستخراج بس، مش في الإعراب.</td></tr>
+</table><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓"><p class="qt">اختبار سريع: الفعل اللي ما ينصبش مفعولًا به اسمه...</p><div class="opts"><button class="opt" type="button" data-ok="1"><span class="k">A</span><span>فعل لازم</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعل متعدٍّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فعل ناقص</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فعل جامد</span></button></div><div class="fb" hidden></div><div class="reveal" hidden><h3>الشرح</h3><p>لازم، لأنه يلزم الفاعل وما يتعداهوش لمفعول به.</p></div></div><div class="actions"><button class="btn hidden" data-next>نهاية الدرس ←</button></div></div></div></section>
+    <section class="screen" id="s15"><div class="scroller"><div class="inner"><span class="sect">القسم السابع · الخلاصة</span><span class="badge">تمّ الدرس</span><h2><span class="stepnum">١٦</span>خلصت الدرس</h2><h3>اللي خدته في الدرس ده</h3><ul class="idx"><li><b>الفعل اللازم:</b> يكتفي بالفاعل، وما ينصبش مفعولًا به.</li><li><b>الفعل المتعدي:</b> ينصب مفعولًا به، وممكن مفعوله يكون محذوف.</li><li><b>المرآة:</b> اسأل الفاعل «عملت إيه؟»، وجرّب ضمائر «ناهيك».</li><li><b>الاستثناءات:</b> كان وأخواتها أفعال ناقصة، وفيه أفعال لازم دايمًا.</li><li><b>في الإعراب:</b> «لازم» و«متعدي» في الاستخراج بس.</li></ul><h3>النجوم</h3><p>كل إجابة صح بنجمة. النجوم دي في الجلسة دي بس، والدرس بيبدأ من الأول كل مرة.</p><h3>مصدر الدرس</h3><ul class="idx"><li><b>الفيديو:</b> «الفعل اللازم والفعل المتعدي، بأدق التفاصيل» — قناة لسان العرب التعليمية (رجب أبوالخير)، الصف الأول الإعدادي، الفصل الدراسي الأول — <a href="https://youtu.be/0xeMP4rPjJE" target="_blank" rel="noopener">يوتيوب</a></li></ul><h3>مصادر الصور</h3><ul class="idx"><li><b>Classroom Egypt, 2019</b> — <span dir="ltr">Linda Herrera · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Classroom_Egypt,_2019.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Township preschool - nap (2008)</b> — <span dir="ltr">Chell Hill · CC BY-SA 3.0</span> — <a href="https://commons.wikimedia.org/wiki/File:2008-02-12_Township_preschool_-_nap.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Drinking milk</b> — <span dir="ltr">jencu · CC BY 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Drinking_milk.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>The green wheat</b> — <span dir="ltr">Hbegzee · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:The_green_wheat.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Egyptian farmer during wheat harvest season</b> — <span dir="ltr">Ahmed Flex777 · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Egyptian_farmer_during_wheat_harvest_season.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Schreiben mit Kugelschreiber</b> — <span dir="ltr">Mummelgrummel · CC BY-SA 3.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Schreiben_mit_Kugelschreiber.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Rain drops on window</b> — <span dir="ltr">Frank Vincentz · CC BY-SA 3.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Rain_drops_on_window_02_ies.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Wheat harvest in Egypt</b> — <span dir="ltr">Doaa Adel · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Wheat_harvest_in_Egypt.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>A kid drawing or writing</b> — <span dir="ltr">dotmatchbox · CC BY-SA 2.0</span> — <a href="https://commons.wikimedia.org/wiki/File:A-kid-drawing-or-writing.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Wheat ploughing</b> — <span dir="ltr">Ahmed Flex777 · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Wheat_ploughing.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Woman reading the Quran during Ramadan in Cairo</b> — <span dir="ltr">مصطفى الشربجى · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Woman_reading_the_Quran_during_Ramadan_in_Cairo,_Egypt.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Mosque of Sultan al-Muayyad minaret</b> — <span dir="ltr">Vyacheslav Argenberg · CC BY 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Egypt,_Cairo,_Mosque_of_Sultan_al-Muayyad_minaret_in_Islamic_Cairo.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>0197-395A7906</b> — <span dir="ltr">Franck Michel · CC BY 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:0197-395A7906_-_Flickr_-_Franck_Michel.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>First Grade Classroom - Egypt 2018</b> — <span dir="ltr">Linda Herrera · CC BY-SA 4.0</span> — <a href="https://commons.wikimedia.org/wiki/File:First_Grade_Classroom-Egypt-2018.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li><li><b>Portrait, woman, mirror, reflection (Fortepan 29523)</b> — <span dir="ltr">Korenchy László · Fortepan · CC BY-SA 3.0</span> — <a href="https://commons.wikimedia.org/wiki/File:Portrait,_woman,_mirror,_reflection,_smile,_headscarf_Fortepan_29523.jpg" target="_blank" rel="noopener">ويكيميديا كومنز</a></li></ul><p>الصور كلها من ويكيميديا كومنز برخص المشاع الإبداعي، وكل صورة مكتوب معاها اسم صاحبها ورخصتها.</p><div class="actions"><a class="btn ghost" href="../">رجوع للشروح ←</a> <button class="btn ghost" id="restart" type="button">ابدأ من الأول</button></div></div></div></section>
+    </div>
+  </main>
+</div>
+<script>
+window.STEPS = [{"guide": "أنا «ضياء». الدرس ده شرح لفيديو الفعل اللازم والفعل المتعدي. الطريقة: تقرا المثال، وتجاوب، وبعدها الشرح بيظهر لوحده.", "caption": "فصل مصري — تلاميذ وأستاذة"}, {"guide": "اقرا المثال الأول، وجاوب: الجملة دي ناقصة ولا لأ؟ وبعدها هتعرف ليه سموه فعل لازم.", "caption": "أطفال في وقت القيلولة"}, {"guide": "شيل آخر الجملة الأول، وشوف المعنى ناقص، وبعدين كمّلها.", "caption": "طفل بيشرب اللبن"}, {"guide": "دلوقتي عرفت الفرق. جرّب على مثال جديد من السبورة.", "caption": "سنابل القمح وهي خضراء"}, {"guide": "دي الطريقة الأولى اللي سمّاها «المرآة»: اسأل الفاعل: إنت عملت إيه؟", "caption": "فلاح مصري في أرضه"}, {"guide": "الطريقة التانية أسرع: جرّب تحط ضمير من ضمائر النصب في الفعل.", "caption": "إيد بتكتب بقلم"}, {"guide": "يلا نطبق على ست جمل من السبورة، كلها أفعال لازمة.", "caption": "مطر على الشباك"}, {"guide": "نفس المرآة، بس المرة دي النتيجة أفعال متعدية.", "caption": "حصاد القمح في مصر"}, {"guide": "ملاحظة مهمة: «لازم» و«متعدي» في سؤال الاستخراج بس، مش في الإعراب.", "caption": "تلميذ بيكتب"}, {"guide": "أهم ملاحظة في الفيديو: المفعول به ممكن يكون محذوف والفعل يفضل متعدي.", "caption": "حرث وزرع الأرض"}, {"guide": "استثناء لازم تعرفه: كان وأخواتها أفعال ناقصة، لا لازم ولا متعدي.", "caption": "قراءة القرآن في القاهرة"}, {"guide": "أفعال لو شفتها في القطعة، تعرف على طول إنها لازمة.", "caption": "مأذنة في القاهرة الإسلامية"}, {"guide": "آخر أربع جمل من السبورة، طبق المرآة بنفسك.", "caption": "عربية مسرعة"}, {"guide": "زيادة للمتفوقين، وهتاخدها بالتفصيل في تانية إعدادي.", "caption": "فصل أولى ابتدائي في مصر"}, {"guide": "وصلت للخلاصة. شوف الجدول ده، وكل حاجة فيه إنت وصلتلها بنفسك.", "caption": "مرآة في اليد"}, {"guide": "تمام! خلصت الدرس. تقدر ترجع لأي خطوة من الشريط فوق، أو ترجع لصفحة الشروح.", "caption": "★ نجمتك الأخيرة"}];
+window.MAX_STARS = 35;
+window.LESSON_SLUG = "fi3l-lazim-muta3addi";
+window.STORAGE_PREFIX = "sharh1:";
+</script>
+<script>
+(function(){
+  "use strict";
+  var steps = window.STEPS || [];
+  var total = steps.length;
+  var cur = 0;
+  var stars = 0, maxStars = window.MAX_STARS || 0;
+  var slug = window.LESSON_SLUG || (location.pathname.replace(/\/+$/,'').split('/').pop() || 'lesson');
+  var KEY = (window.STORAGE_PREFIX || 'nahw1:') + slug;
+
+  /* ================= من غير حفظ على الجهاز ================= */
+  /* مفيش تخزين لتقدم الطالب: الدرس يبدأ من الأول كل مرة، والنجوم والشريط شغالين جوه الجلسة بس */
+  var saved = {stars:0, solved:[], step:0, total:total, sound:true};
+  (function clearStored(){
+    try{
+      var pref = window.STORAGE_PREFIX || 'nahw1:';
+      for(var i = localStorage.length - 1; i >= 0; i--){
+        var k = localStorage.key(i);
+        if(k && (k === KEY || k.indexOf(pref) === 0)) localStorage.removeItem(k);
+      }
+      localStorage.removeItem(KEY);
+    }catch(e){}
+  })();
+  function persist(){ saved.total = total; }
+
+  var screens = [].slice.call(document.querySelectorAll('.screen'));
+  var scenes  = [].slice.call(document.querySelectorAll('.scene'));
+  var seg     = document.getElementById('seg');
+  var counter = document.getElementById('counter');
+  var starsEl = document.getElementById('stars');
+  var starCount = document.getElementById('starCount');
+  var prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+  var bubble  = document.getElementById('guideText');
+  var capEl   = document.getElementById('capText');
+
+  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+
+  /* ================= الصوت ================= */
+  var soundOn = saved.sound !== false;
+  var actx = null;
+  function beep(kind){
+    if(!soundOn) return;
+    try{
+      if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; actx = new AC(); }
+      if(actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime;
+      var notes = kind === 'good' ? [[660,0],[880,.085]]
+                : kind === 'bad'  ? [[190,0],[150,.1]]
+                : [[1180,0]];
+      notes.forEach(function(n){
+        var osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = kind === 'bad' ? 'triangle' : 'sine';
+        osc.frequency.value = n[0];
+        var s = t0 + n[1];
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.exponentialRampToValueAtTime(kind === 'bad' ? 0.10 : 0.14, s + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + (kind === 'bad' ? 0.2 : 0.17));
+        osc.connect(g); g.connect(actx.destination);
+        osc.start(s); osc.stop(s + 0.24);
+      });
+    }catch(e){}
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  function paintSound(){
+    if(!soundBtn) return;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('off', !soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', soundOn ? 'الصوت شغّال — اضغط لكتمه' : 'الصوت مقفول — اضغط لتشغيله');
+    soundBtn.title = soundBtn.getAttribute('aria-label');
+  }
+  if(soundBtn){
+    paintSound();
+    soundBtn.addEventListener('click', function(){
+      soundOn = !soundOn; saved.sound = soundOn; persist(); paintSound();
+      if(soundOn) beep('tap');
+    });
+  }
+
+  /* ================= شرائح التقدم ================= */
+  steps.forEach(function(s,i){
+    var i2=document.createElement('i'); i2.setAttribute('data-i',i); seg.appendChild(i2);
+  });
+  var segs = [].slice.call(seg.children);
+
+  function paint(){
+    segs.forEach(function(s,i){
+      s.classList.toggle('on', i===cur);
+      s.classList.toggle('done', i<cur);
+    });
+    counter.textContent = 'خطوة ' + ar(cur+1) + ' من ' + ar(total);
+    prevBtn.disabled = cur===0;
+    nextBtn.disabled = cur===total-1;
+  }
+
+  function solvedAll(screen){
+    var qs = [].slice.call(screen.querySelectorAll('[data-quiz]'));
+    return qs.every(function(q){ return q.getAttribute('data-solved')==='1'; });
+  }
+  function refreshNext(screen){
+    if(!screen) return;
+    var b = screen.querySelector('[data-next]');
+    if(b) b.classList.toggle('hidden', !solvedAll(screen));
+  }
+
+  function go(i){
+    if(i<0)i=0; if(i>total-1)i=total-1;
+    if(i===cur && screens[i].classList.contains('on')){ return; }
+    cur=i;
+    screens.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    scenes.forEach(function(s,k){
+      var on = k===i;
+      s.classList.toggle('on',on);
+      if(on){ s.style.animation='none'; void s.offsetWidth; s.style.animation=''; }
+    });
+    bubble.textContent = steps[i].guide || '';
+    capEl.textContent = steps[i].caption || '';
+    capEl.style.display = steps[i].caption ? '' : 'none';
+    paint(); refreshNext(screens[i]);
+    var sc = screens[i].querySelector('.scroller'); if(sc) sc.scrollTop = 0;
+    saved.step = i; persist();
+    try{ history.replaceState(null,'','#p'+i); }catch(e){}
+  }
+
+  /* ================= النجوم ================= */
+  function addStar(){
+    stars = Math.min(maxStars, stars+1);
+    starCount.textContent = String(stars);
+    starsEl.classList.remove('bump'); void starsEl.offsetWidth; starsEl.classList.add('bump');
+    saved.stars = stars; persist();
+  }
+  function burst(el){
+    var r = el.getBoundingClientRect();
+    for(var k=0;k<10;k++){
+      var sp=document.createElement('span');
+      sp.className='spark';
+      var a=(Math.PI*2*k)/10, d=38+Math.random()*26;
+      sp.style.left=(r.width/2)+'px'; sp.style.top=(r.height/2)+'px';
+      sp.style.setProperty('--x',(Math.cos(a)*d).toFixed(1)+'px');
+      sp.style.setProperty('--y',(Math.sin(a)*d).toFixed(1)+'px');
+      sp.style.animationDelay=(k*12)+'ms';
+      el.appendChild(sp);
+      setTimeout(function(x){ return function(){ x.remove(); }; }(sp), 900);
+    }
+  }
+
+  /* ================= إتمام سؤال ================= */
+  function solveQuiz(quiz){
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+    var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+    [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+    var qid = quiz.getAttribute('data-qid');
+    if(qid && saved.solved.indexOf(qid) < 0){ saved.solved.push(qid); }
+    addStar(); burst(quiz); beep('good');
+    refreshNext(quiz.closest('.screen'));
+  }
+  function failQuiz(quiz, msg){
+    var fb = quiz.querySelector('.fb');
+    if(fb){ fb.className='fb bad'; fb.textContent = msg || 'مش صح. جرّب تاني.'; fb.hidden=false; }
+    beep('bad');
+  }
+
+  /* ================= تجهيز الأسئلة ================= */
+  var allQuizzes = [];
+  screens.forEach(function(scr, si){
+    [].forEach.call(scr.querySelectorAll('[data-quiz]'), function(q, qi){
+      q.setAttribute('data-qid', si + ':' + qi);
+      allQuizzes.push(q);
+    });
+  });
+
+  function orderList(quiz){ return quiz.querySelector('[data-order]'); }
+  function orderCorrect(list){
+    var kids = [].slice.call(list.children);
+    for(var i=0;i<kids.length;i++){ if(parseInt(kids[i].getAttribute('data-correct'),10) !== i) return false; }
+    return true;
+  }
+  function shuffleKids(col){
+    var kids = [].slice.call(col.children);
+    for(var i=kids.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = kids[i]; kids[i] = kids[j]; kids[j] = t;
+    }
+    kids.forEach(function(k){ col.appendChild(k); });
+  }
+
+  function tapChip(quiz, chip){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    var sel = list.querySelector('.chip.selected');
+    if(!sel){ chip.classList.add('selected'); beep('tap'); return; }
+    if(sel === chip){ chip.classList.remove('selected'); return; }
+    var mark = document.createElement('span');
+    sel.parentNode.insertBefore(mark, sel);
+    chip.parentNode.insertBefore(sel, chip);
+    mark.parentNode.insertBefore(chip, mark);
+    mark.remove();
+    sel.classList.remove('selected');
+    beep('tap');
+  }
+
+  function initOrder(quiz){
+    var list = orderList(quiz); if(!list) return;
+    if(quiz.getAttribute('data-solved')!=='1'){
+      var guard = 0;
+      do{ shuffleKids(list); guard++; }while(orderCorrect(list) && guard < 8);
+    }
+    [].forEach.call(list.querySelectorAll('.chip'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        if(e.pointerType === 'mouse' && e.button !== 0) return;
+        var sx = e.clientX, sy = e.clientY, moved = 0;
+        chip.classList.add('dragging');
+        try{ chip.setPointerCapture(e.pointerId); }catch(err){}
+        function move(ev){
+          moved = Math.max(moved, Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy));
+          if(moved < 6) return;
+          var kids = [].slice.call(list.children).filter(function(c){ return c !== chip; });
+          var y = ev.clientY, ref = null;
+          for(var i=0;i<kids.length;i++){
+            var r = kids[i].getBoundingClientRect();
+            if(y < r.top + r.height/2){ ref = kids[i]; break; }
+          }
+          if(ref !== chip.nextSibling){ list.insertBefore(chip, ref); }
+        }
+        function up(){
+          document.removeEventListener('pointermove', move);
+          document.removeEventListener('pointerup', up);
+          chip.classList.remove('dragging');
+          if(moved < 6){ tapChip(quiz, chip); }
+          chip.setAttribute('data-moved','1');
+          setTimeout(function(){ chip.removeAttribute('data-moved'); }, 90);
+        }
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+      });
+      chip.addEventListener('click', function(e){
+        if(e.detail === 0){ tapChip(quiz, chip); }   /* لوحة المفاتيح */
+      });
+    });
+  }
+
+  function matchPair(quiz, left, right){
+    if(quiz.getAttribute('data-solved')==='1') return;
+    if(left.classList.contains('done') || right.classList.contains('done')) return;
+    if(left.getAttribute('data-pair') === right.getAttribute('data-pair')){
+      left.classList.remove('selected');
+      left.classList.add('done'); right.classList.add('done');
+      left.disabled = true; right.disabled = true;
+      beep('good');
+      var totalPairs = quiz.querySelectorAll('.mchip[data-side="l"]').length;
+      var donePairs  = quiz.querySelectorAll('.mchip[data-side="l"].done').length;
+      var mp = quiz.querySelector('.mprog');
+      if(mp) mp.textContent = ar(donePairs) + ' من ' + ar(totalPairs);
+      if(donePairs === totalPairs) solveQuiz(quiz);
+    } else {
+      beep('bad');
+      right.classList.add('wrong','shake'); left.classList.add('wrong');
+      var l = left;
+      setTimeout(function(){ right.classList.remove('wrong','shake'); l.classList.remove('wrong','selected'); }, 520);
+    }
+  }
+
+  function initMatch(quiz){
+    var rcol = quiz.querySelector('.mcol[data-side="r"]'); if(!rcol) return;
+    if(quiz.getAttribute('data-solved')!=='1') shuffleKids(rcol);
+    quiz.addEventListener('click', function(e){
+      var chip = e.target.closest && e.target.closest('.mchip');
+      if(!chip || quiz.getAttribute('data-solved')==='1') return;
+      var side = chip.getAttribute('data-side');
+      if(side === 'l'){
+        var sel = quiz.querySelector('.mchip[data-side="l"].selected');
+        if(sel === chip){ chip.classList.remove('selected'); return; }
+        if(sel) sel.classList.remove('selected');
+        chip.classList.add('selected'); beep('tap');
+        return;
+      }
+      var left = quiz.querySelector('.mchip[data-side="l"].selected');
+      if(!left){
+        chip.classList.add('shake');
+        setTimeout(function(){ chip.classList.remove('shake'); }, 430);
+        return;
+      }
+      matchPair(quiz, left, chip);
+    });
+    [].forEach.call(quiz.querySelectorAll('.mchip[data-side="l"]'), function(chip){
+      chip.addEventListener('pointerdown', function(e){
+        if(quiz.getAttribute('data-solved')==='1') return;
+        var sx = e.clientX, sy = e.clientY;
+        function up(ev){
+          document.removeEventListener('pointerup', up);
+          if(Math.abs(ev.clientX-sx) + Math.abs(ev.clientY-sy) < 12) return;
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          var t = el && el.closest && el.closest('.mchip[data-side="r"]');
+          if(t) matchPair(quiz, chip, t);
+        }
+        document.addEventListener('pointerup', up);
+      });
+    });
+  }
+
+  /* مفيش استرجاع: الجلسة بتبدأ من الأول */
+  function restore(){ return; }
+  function restoreUnused(){
+    allQuizzes.forEach(function(quiz){
+      var qid = quiz.getAttribute('data-qid');
+      if(saved.solved.indexOf(qid) < 0) return;
+      quiz.setAttribute('data-solved','1'); quiz.classList.add('solved');
+      var fb = quiz.querySelector('.fb');
+      if(fb){ fb.className='fb good'; fb.textContent = quiz.getAttribute('data-fb') || 'إجابة صحيحة ✓'; fb.hidden=false; }
+      var rv = quiz.querySelector('.reveal'); if(rv) rv.hidden=false;
+      [].forEach.call(quiz.querySelectorAll('button'), function(b){ b.disabled = true; });
+      var ok = quiz.querySelector('.opt[data-ok="1"]'); if(ok) ok.classList.add('correct');
+      [].forEach.call(quiz.querySelectorAll('.mchip'), function(c){ c.classList.add('done'); });
+      var mp = quiz.querySelector('.mprog');
+      if(mp){ var n = quiz.querySelectorAll('.mchip[data-side="l"]').length; mp.textContent = ar(n) + ' من ' + ar(n); }
+      var list = orderList(quiz);
+      if(list){
+        [].slice.call(list.children).sort(function(a,b){ return (+a.getAttribute('data-correct')) - (+b.getAttribute('data-correct')); })
+          .forEach(function(c){ list.appendChild(c); });
+      }
+    });
+  }
+
+  /* ================= كلمة في النص: اضغط يظهر معناها في مكانها ================= */
+  document.addEventListener('click', function(e){
+    var w = e.target.closest && e.target.closest('.w');
+    if(!w) return;
+    var next = w.nextElementSibling;
+    if(next && next.classList && next.classList.contains('wmean')){
+      next.parentNode.removeChild(next);
+      w.setAttribute('aria-expanded','false');
+      return;
+    }
+    var span = document.createElement('span');
+    span.className = 'wmean';
+    span.textContent = w.getAttribute('data-m') || '';
+    w.parentNode.insertBefore(span, w.nextSibling);
+    w.setAttribute('aria-expanded','true');
+    beep('tap');
+  });
+
+  /* ================= اختيار من متعدد ================= */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest && e.target.closest('.opt');
+    if(!opt) return;
+    var quiz = opt.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    if(opt.getAttribute('data-ok')==='1'){
+      opt.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      opt.classList.add('wrong','shake'); opt.disabled=true;
+      setTimeout(function(){ opt.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'مش دي الإجابة. جرّب تاني.');
+    }
+  });
+
+  /* ================= تحقق من الترتيب ================= */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-check-order]');
+    if(!btn) return;
+    var quiz = btn.closest('[data-quiz]');
+    if(!quiz || quiz.getAttribute('data-solved')==='1') return;
+    var list = orderList(quiz); if(!list) return;
+    if(orderCorrect(list)){
+      list.classList.add('correct');
+      solveQuiz(quiz);
+    } else {
+      list.classList.add('shake');
+      setTimeout(function(){ list.classList.remove('shake'); }, 460);
+      failQuiz(quiz, 'الترتيب لسه مش مظبوط. اسحب العنصر أو اضغط على عنصرين عشان تبدّل أماكنهم.');
+    }
+  });
+
+  /* ================= الاسم ================= */
+  function norm(s){
+    return String(s||'')
+      .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[^\u0621-\u064A]/g,'');
+  }
+  var nameQuiz = document.querySelector('[data-namequiz]');
+  var nameInput = document.getElementById('nameInput');
+  var nameHint  = document.getElementById('nameHint');
+  var nameTries = 0;
+  function checkName(){
+    if(!nameQuiz || nameQuiz.getAttribute('data-solved')==='1') return;
+    var v = norm(nameInput.value), fb = nameQuiz.querySelector('.fb');
+    if(v==='المغيث' || v==='مغيث'){
+      nameInput.disabled=true; document.getElementById('nameCheck').disabled=true;
+      solveQuiz(nameQuiz);
+    } else {
+      nameTries++;
+      failQuiz(nameQuiz, v ? 'مش ده الاسم. جرّب تاني.' : 'اكتب الاسم الأول.');
+      if(nameTries>=2) nameHint.hidden=false;
+    }
+  }
+  if(document.getElementById('nameCheck')){
+    document.getElementById('nameCheck').addEventListener('click', checkName);
+    nameInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkName(); } });
+  }
+
+  /* ================= المعنى ================= */
+  var meaningQuiz = document.querySelector('[data-meaningquiz]');
+  if(document.getElementById('meaningCheck')){
+    document.getElementById('meaningCheck').addEventListener('click', function(){
+      if(!meaningQuiz || meaningQuiz.getAttribute('data-solved')==='1') return;
+      var t = document.getElementById('meaningInput');
+      if(!t.value.trim()){ failQuiz(meaningQuiz, 'اكتب معناها بكلماتك الأول، وبعدين شوف معنى الكتاب.'); return; }
+      t.disabled=true; document.getElementById('meaningCheck').disabled=true;
+      solveQuiz(meaningQuiz);
+    });
+  }
+
+  /* ================= التنقل ================= */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('[data-go],[data-next]');
+    if(!t) return;
+    if(t.hasAttribute('data-next')) go(cur+1);
+    else go(parseInt(t.getAttribute('data-go'),10)||0);
+  });
+  prevBtn.addEventListener('click', function(){ go(cur-1); });
+  nextBtn.addEventListener('click', function(){ go(cur+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.matches && e.target.matches('input,textarea')) return;
+    if(e.key==='ArrowLeft') go(cur+1);
+    else if(e.key==='ArrowRight') go(cur-1);
+    else if(e.key==='Home') go(0);
+    else if(e.key==='End') go(total-1);
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.id==='restart'){
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      saved = {stars:0, solved:[], step:0, total:total, sound:soundOn};
+      location.href = location.pathname + '#p0'; location.reload();
+    }
+  });
+
+  /* ================= البدء ================= */
+  stars = Math.min(maxStars, saved.stars || 0);
+  starCount.textContent = String(stars);
+  allQuizzes.forEach(function(q){
+    if(q.getAttribute('data-type')==='order') initOrder(q);
+    else if(q.getAttribute('data-type')==='match') initMatch(q);
+  });
+  restore();
+  var m = /^#p(\d+)$/.exec(location.hash);
+  var qs = /[?&]step=(\d+)/.exec(location.search);
+  var start = qs ? parseInt(qs[1],10) : (m ? parseInt(m[1],10) : (saved.step||0));
+  screens[start] ? null : start = 0;
+  cur = -1; go(start);
+  persist({step:start});
+
+  /* ============ فحص آلي ============ */
+  if(/[?&]test=1/.test(location.search)){
+    var out=[], fails=0;
+    function log(ok,msg){ out.push((ok?'PASS ':'FAIL ')+msg); if(!ok) fails++; }
+    window.onerror=function(msg){ out.push('ERROR '+msg); fails++; };
+    for(var i=0;i<total;i++){
+      go(i);
+      var s = screens[i];
+      var qlist = [].slice.call(s.querySelectorAll('[data-quiz]'));
+      qlist.forEach(function(q,k){
+        if(q.hasAttribute('data-namequiz')){
+          var inp=q.querySelector('input'); inp.value='المغيث';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' name accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' name reveal shown');
+        } else if(q.hasAttribute('data-meaningquiz')){
+          q.querySelector('textarea').value='اللي ينقذ عباده وقت الشدة';
+          q.querySelector('button').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' meaning accepted');
+          log(!q.querySelector('.reveal').hidden,'s'+i+' meaning reveal shown');
+        } else if(q.getAttribute('data-type')==='order'){
+          var list=q.querySelector('[data-order]');
+          [].slice.call(list.children).sort(function(a,b){return (+a.getAttribute('data-correct'))-(+b.getAttribute('data-correct'));}).forEach(function(c){ list.appendChild(c); });
+          q.querySelector('[data-check-order]').click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' order solved');
+        } else if(q.getAttribute('data-type')==='match'){
+          var ls=[].slice.call(q.querySelectorAll('.mchip[data-side="l"]'));
+          ls.forEach(function(l){
+            var r=q.querySelector('.mchip[data-side="r"][data-pair="'+l.getAttribute('data-pair')+'"]');
+            l.click(); r.click();
+          });
+          log(q.getAttribute('data-solved')==='1','s'+i+' match solved');
+        } else {
+          var wrong=q.querySelector('.opt[data-ok="0"]');
+          if(wrong){ wrong.click(); log(wrong.disabled===true && q.getAttribute('data-solved')!=='1','s'+i+' wrong rejected'); }
+          var right=q.querySelector('.opt[data-ok="1"]');
+          right.click();
+          log(q.getAttribute('data-solved')==='1','s'+i+' quiz '+k+' solved');
+          log(!q.querySelector('.reveal') || !q.querySelector('.reveal').hidden,'s'+i+' reveal '+k+' shown');
+          log([].every.call(q.querySelectorAll('.opt'),function(b){return b.disabled;}),'s'+i+' options locked');
+        }
+      });
+      var nb=s.querySelector('[data-next]');
+      if(nb) log(!nb.classList.contains('hidden'),'s'+i+' next visible');
+      log(s.classList.contains('on'),'s'+i+' screen visible');
+      log(scenes[i].classList.contains('on'),'s'+i+' scene visible');
+    }
+    log(stars===maxStars,'stars collected '+stars+'/'+maxStars);
+    log(document.querySelectorAll('.screen.on').length===1,'one screen on');
+    log(document.querySelectorAll('.scene.on').length===1,'one scene on');
+    go(0); log(cur===0,'go(0)'); nextBtn.click(); log(cur===1,'next button');
+    prevBtn.click(); log(cur===0,'prev button');
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'})); log(cur===1,'keyboard next');
+    var pre=document.createElement('pre'); pre.id='testout';
+    pre.textContent=out.join('\n')+'\n'+(fails?('FAILURES: '+fails):'ALL PASS');
+    document.body.appendChild(pre);
+    document.title = fails?('TEST FAIL '+fails):'TEST ALL PASS';
+  }
+})();
+
+</script>
+
+<script>
+(function(){
+  var b = document.getElementById('speakBtn');
+  if(!b) return;
+  var ss = window.speechSynthesis;
+  function stop(){ try{ if(ss) ss.cancel(); }catch(e){} b.classList.remove('on'); }
+  if(!ss){ b.title = 'الصوت مش متاح على المتصفح ده'; }
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!ss){ return; }
+    if(ss.speaking){ stop(); return; }
+    var el = document.getElementById('guideText');
+    var txt = (el ? el.textContent : '') || '';
+    if(!txt.trim()) return;
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ar-EG'; u.rate = 0.95; u.pitch = 1;
+    try{
+      var vs = ss.getVoices() || [];
+      var ar = vs.filter(function(v){ return /^ar/i.test(v.lang || ''); });
+      var eg = ar.filter(function(v){ return /EG|Egypt/i.test((v.lang||'') + ' ' + (v.name||'')); })[0] || ar[0];
+      if(eg) u.voice = eg;
+    }catch(e){}
+    u.onend = function(){ b.classList.remove('on'); };
+    u.onerror = function(){ b.classList.remove('on'); };
+    b.classList.add('on');
+    ss.speak(u);
+  });
+  document.addEventListener('click', function(e){ if(e.target && e.target.id !== 'speakBtn') stop(); }, true);
+  if(ss && ss.addEventListener){ ss.addEventListener('voiceschanged', function(){}); }
+})();
+</script>
+</body>
+</html>
