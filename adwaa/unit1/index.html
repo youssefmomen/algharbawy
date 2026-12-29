@@ -138,6 +138,16 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
 .lead{font-size:clamp(15px,1.12vw,19px);color:#f1f7ff}
 .lead b,.scroller strong{color:var(--gold2);font-weight:700}
 
+/* كلمة في النص تفتح معناها في مكانها */
+.w{font:inherit;font-weight:700;color:#ffe9a8;background:rgba(244,193,75,.13);border:0;
+  border-bottom:2px dotted #f4c14b;border-radius:6px 6px 0 0;padding:1px 5px;margin:0 1px;cursor:pointer;
+  line-height:1.5;transition:background .15s ease}
+.w:hover{background:rgba(244,193,75,.26)}
+.w::after{content:"؟";font-size:.72em;vertical-align:super;color:#f4c14b;opacity:.85;margin-inline-start:2px}
+.wmean{display:inline-block;margin:0 6px;padding:2px 10px;border-radius:9px;
+  background:rgba(57,210,192,.16);border:1px solid rgba(57,210,192,.5);color:#d9fffa;
+  font-size:.93em;font-weight:600;animation:pop .22s ease}
+
 /* ===== صفحة الوحدة الرئيسية ===== */
 .hub{min-height:100dvh;display:flex;flex-direction:column;background:
   radial-gradient(1000px 620px at 88% -8%, #1b3d5e 0%, transparent 62%),
@@ -236,20 +246,13 @@ p{font-size:clamp(14.5px,1.02vw,17.5px);line-height:1.95;color:#dbe7f3;margin:0}
 </div>
 <script>
 (function(){
-  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
-  function read(slug){
-    try{ return JSON.parse(localStorage.getItem('adwaa1:'+slug)||'null'); }catch(e){ return null; }
-  }
-  [].forEach.call(document.querySelectorAll('[data-slug]'), function(card){
-    var d = read(card.getAttribute('data-slug'));
-    if(!d || !d.solved || !d.solved.length) return;
-    var n = d.solved.length, t = d.total || parseInt(card.getAttribute('data-total'),10) || 0;
-    var pct = t ? Math.round(n/t*100) : 0;
-    var pi = card.querySelector('.prog i'), pt = card.querySelector('.progtxt');
-    if(pi) pi.style.width = pct+'%';
-    if(pt) pt.textContent = 'خلّصت ' + ar(n) + ' من ' + ar(t) + ' خطوة · ★ ' + ar(d.stars||0);
-    card.classList.add(pct>=100 ? 'done' : 'started');
-  });
+  /* مفيش حفظ للتقدم: بنمسح أي مفاتيح قديمة، والكروت بتفضل زي ما هي */
+  try{
+    for(var i = localStorage.length - 1; i >= 0; i--){
+      var k = localStorage.key(i);
+      if(k && k.indexOf('adwaa1:') === 0) localStorage.removeItem(k);
+    }
+  }catch(e){}
 })();
 </script>
 </body>
