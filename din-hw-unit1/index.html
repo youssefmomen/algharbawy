@@ -681,9 +681,10 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     var right = correctCount(), wrong = TOTAL-right, pct = Math.round(right/TOTAL*100);
     fFor.textContent = ar(right); fAg.textContent = ar(wrong);
     var v;
-    if(pct>=90) v = "مُبَارَاةُ الْعُمْرِ! 🏆";
-    else if(pct>=75) v = "فَوْزٌ مُسْتَحَقٌّ! ⭐";
-    else if(pct>=50) v = "فَوْزٌ بِجُهْدٍ… كَمِّلْ تَدْرِيبَكَ 💪";
+    if(right>=18) v = "مُبَارَاةُ الْعُمْرِ! 🏆";
+    else if(right>wrong && pct>=75) v = "فَوْزٌ مُسْتَحَقٌّ! ⭐";
+    else if(right>wrong) v = "فَوْزٌ بِجُهْدٍ… أَحْسَنْتَ 💪";
+    else if(right===wrong) v = "تَعَادُلٌ! الْمُبَارَاةُ الْقَادِمَةُ لَكَ 💪";
     else v = "الْمُبَارَاةُ تَحْتَاجُ مُرَاجَعَةَ الدُّرُوسِ 📚";
     verdict.textContent = v;
     pctLine.innerHTML = "صَحّ <b>"+ar(right)+"</b> مِنْ <b>"+ar(TOTAL)+"</b> · النِّسْبَةُ <b>"+ar(pct)+"٪</b>";
