@@ -779,6 +779,10 @@ textarea.txt{min-height:110px;resize:vertical}
   buildDots();
   var m = /^#p(\d+)$/.exec(location.hash);
   go(m ? parseInt(m[1], 10) : 0);
+  window.addEventListener('hashchange', function(){
+    var h = /^#p(\d+)$/.exec(location.hash);
+    if(h){ var n = parseInt(h[1], 10); if(n !== cur) go(n); }
+  });
 
   /* ---------- عرض الحالة المجابة (?solved=1) ---------- */
   if(/[?&]solved=1/.test(location.search)){
