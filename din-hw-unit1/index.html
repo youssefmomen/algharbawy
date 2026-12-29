@@ -160,10 +160,13 @@ b{color:#fff}
 .lessons li{display:flex;align-items:center;gap:9px;font-size:clamp(15px,1.3vw,17px);color:#dbe8e0;
   background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .lessons li i{font-style:normal;font-family:var(--head);font-size:11px;color:#8fb3a0}
-.cta{margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button.go{font-family:var(--head);font-weight:800;font-size:clamp(17px,1.6vw,20px);cursor:pointer;
-  color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:14px;
-  padding:13px 28px;box-shadow:0 12px 30px rgba(244,193,75,.3);transition:.2s}
+.cta{margin:30px 0 6px;display:flex;justify-content:center}
+#sIntro .inner{text-align:center}
+#sIntro h1{margin:16px 0 0}
+button.go{font-family:var(--head);font-weight:800;font-size:clamp(23px,2.7vw,32px);cursor:pointer;
+  color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:20px;
+  padding:24px 30px;width:100%;max-width:480px;line-height:1.35;letter-spacing:.5px;
+  box-shadow:0 18px 44px rgba(244,193,75,.4);transition:.2s}
 button.go:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(244,193,75,.4)}
 .note{font-size:12.5px;color:#8fb3a0;line-height:1.8;margin-top:12px}
 
@@ -171,7 +174,7 @@ button.go:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(244,193,7
 .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .lesson{font-family:var(--head);font-size:13.5px;line-height:1.9;color:#cfe3d7;background:rgba(255,255,255,.07);
   border:1px solid var(--line);padding:5px 13px;border-radius:99px}
-.qnum{font-family:var(--head);font-size:12px;color:#8fb3a0;margin-inline-start:auto}
+.qnum{font-family:var(--head);font-size:12px;color:#8fb3a0;margin-inline-start:auto;display:none}
 .qtext{font-family:var(--head);font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.95;color:#fff;margin:4px 0 14px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;cursor:pointer;
@@ -239,7 +242,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
 @media (max-width:900px){
   body{overflow:auto}
   .app{height:auto;min-height:100dvh}
-  .stage{grid-template-columns:1fr;gap:10px;padding:10px;align-items:start}
+  .stage{grid-template-columns:1fr;gap:10px;padding:10px;align-items:start;align-content:start}
   .scene-panel{padding:10px;gap:8px}
   .pitch{aspect-ratio:16/7}
   .brand .t-full{display:none}
@@ -251,6 +254,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   .topbar{gap:10px;padding:8px 12px}
   .counter{display:none}
   .seg{display:none}
+  .qnum{display:inline}
   .stars{padding:5px 10px}
 }
 @media (max-width:520px){
@@ -299,7 +303,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
         <div class="sep">–</div>
         <div class="team them"><b id="gAg">٠</b><span>عَلَيْكَ</span></div>
       </div>
-      <div class="hint" id="hint">كُلُّ إِجَابَةٍ صَحِيحَةٍ هَدَفٌ لَكَ. وَكُلُّ خَطَأٍ هَدَفٌ عَلَيْكَ.</div>
     </div>
 
     <div class="panel">
@@ -307,19 +310,10 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
       <section class="screen on" id="sIntro">
         <div class="scroller"><div class="inner">
           <span class="sect">الْوَحْدَةُ الْأُولَى · التَّرْبِيَةُ الدِّينِيَّةُ · أُولَى إِعْدَادِيٍّ</span>
-          <span class="badge">٥ أَسْئِلَةٍ لِكُلِّ دَرْسٍ</span>
           <h1>مُبَارَاةُ الْوَاجِبِ</h1>
-          <p class="lead">عِشْرُونَ سُؤَالًا. خَمْسَةٌ مِنْ كُلِّ دَرْسٍ. أَجِبْ صَحِيحًا فَتُسَجِّلَ هَدَفًا. أَخْطِئْ فَيُسَجِّلَ الْخَصْمُ عَلَيْكَ.</p>
           <div class="cta">
             <button class="go" id="startBtn" type="button">ابْدَأِ الْمُبَارَاةَ</button>
           </div>
-          <div class="rule"><span class="ic">١</span><span>سُؤَالٌ وَاحِدٌ فِي كُلِّ مَرَّةٍ.</span></div>
-          <div class="rule"><span class="ic">٢</span><span>بَعْدَ الِاخْتِيَارِ يُغْلَقُ السُّؤَالُ، وَلَا تَتَغَيَّرُ الْإِجَابَةُ.</span></div>
-          <div class="rule"><span class="ic">٣</span><span>تَقَدُّمُكَ مَحْفُوظٌ. ارْجِعْ فَتُكْمِلْ مِنْ حَيْثُ تَوَقَّفْتَ.</span></div>
-          <div class="rule"><span class="ic">٤</span><span>فِي النِّهَايَةِ تَظْهَرُ دَرَجَتُكَ مِنْ ٢٠ وَنِسْبَتُكَ.</span></div>
-          <h3>دُرُوسُ الْوَحْدَةِ</h3>
-          <ul class="lessons" id="lessonList"></ul>
-          <p class="note" id="introNote">مُلَاحَظَةٌ: تُسَجَّلُ الْإِجَابَةُ فَوْرَ اخْتِيَارِهَا. فَكِّرْ قَبْلَ الضَّغْطِ.</p>
         </div></div>
       </section>
 
@@ -332,7 +326,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
           </div>
           <h2 class="qtext" id="qText"></h2>
           <div class="gloss" id="gloss"></div>
-          <button class="listen" id="listenBtn" type="button"><span class="ic">🔊</span><span id="listenTxt">اسْمَعِ السُّؤَالَ</span></button>
           <div class="opts" id="opts"></div>
           <div class="fb" id="fb"></div>
           <div class="nextwrap"><button class="next" id="nextBtn" type="button">السُّؤَالُ التَّالِي ›</button></div>
@@ -342,7 +335,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
       <!-- ============ النهاية ============ -->
       <section class="screen" id="sEnd">
         <div class="scroller"><div class="inner final">
-          <div class="endhead"><span class="sect">صَافِرَةُ النِّهَايَةِ</span><span class="badge">النَّتِيجَةُ</span></div>
+          <div class="endhead"><span class="sect">صَافِرَةُ النِّهَايَةِ</span></div>
           <div class="score" id="finalScore">
             <div class="t you"><b id="fFor">٠</b><span>أَهْدَافُكَ</span></div>
             <div class="dash">–</div>
@@ -351,7 +344,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
           <div class="verdict" id="verdict"></div>
           <div class="pct" id="pctLine"></div>
           <div class="bars" id="bars"></div>
-          <p class="note">إِجَابَاتُكَ مَحْفُوظَةٌ عَلَى هَذَا الْجِهَازِ، وَلَا تَتَغَيَّرُ بَعْدَ التَّسْجِيلِ.</p>
         </div></div>
       </section>
     </div>
@@ -478,42 +470,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   }
   function isCorrect(i){ return +state.a[i]===Q[i].a; }
 
-  /* ---------- قراءة السؤال بالصوت ---------- */
-  var speakBtn = el("listenBtn"), speakTxt = el("listenTxt");
-  function pickVoice(){
-    try{
-      var vs = window.speechSynthesis ? (speechSynthesis.getVoices()||[]) : [];
-      var ar = vs.filter(function(v){ return /^ar/i.test(v.lang||""); });
-      if(!ar.length) return null;
-      for(var i=0;i<ar.length;i++){ if(/ar-EG/i.test(ar[i].lang)) return ar[i]; }
-      return ar[0];
-    }catch(e){ return null; }
-  }
-  if(window.speechSynthesis){
-    speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
-  }
-  function speakQuestion(){
-    if(!("speechSynthesis" in window)) return;
-    try{ speechSynthesis.cancel(); }catch(e){}
-    var q = Q[cur];
-    var list = (q.type==="tf") ? [TF[0].t, TF[1].t] : q.o;
-    var names = ["الِاخْتِيَارُ الْأَوَّل","الِاخْتِيَارُ الثَّانِي","الِاخْتِيَارُ الثَّالِث","الِاخْتِيَارُ الرَّابِع"];
-    var txt = q.q + " . ";
-    for(var i=0;i<list.length;i++){ txt += names[i] + " : " + list[i] + " . "; }
-    var u = new SpeechSynthesisUtterance(txt);
-    var v = pickVoice();
-    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = "ar-EG"; }
-    u.rate = 0.8; u.pitch = 1;
-    u.onend = function(){ speakBtn.classList.remove("on"); speakTxt.textContent = "اسْمَعِ السُّؤَالَ"; };
-    u.onerror = u.onend;
-    speakBtn.classList.add("on"); speakTxt.textContent = "جَارِي الْقِرَاءَة…";
-    speechSynthesis.speak(u);
-  }
-  speakBtn.addEventListener("click", function(){
-    if(speakBtn.classList.contains("on")){ try{speechSynthesis.cancel();}catch(e){} speakBtn.classList.remove("on"); speakTxt.textContent = "اسْمَعِ السُّؤَالَ"; return; }
-    speakQuestion();
-  });
-
   /* ---------- أصوات ---------- */
   var AC=null;
   function tone(freq, when, dur, type, gain){
@@ -563,16 +519,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     sIntro.classList.toggle("on", which==="intro");
     sQ.classList.toggle("on", which==="q");
     sEnd.classList.toggle("on", which==="end");
-  }
-
-  function lessonList(){
-    var ul = el("lessonList"), h="";
-    for(var i=0;i<LESSONS.length;i++){
-      var n=0, t=0;
-      for(var j=0;j<TOTAL;j++) if(Q[j].L===i){ t++; if(answered(j)) n++; }
-      h += '<li><i>'+LESSON_TAG[i]+'</i><span>'+LESSONS[i]+'</span></li>';
-    }
-    ul.innerHTML=h;
   }
 
   /* ---------- رسم السؤال ---------- */
@@ -719,7 +665,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
 
   function boot(){
     buildSeg();
-    lessonList();
     var c = answeredCount(), n = firstUnanswered();
     if(n===-1 && c===TOTAL){
       finish();
@@ -729,7 +674,6 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     if(c>0){
       var b=el("startBtn");
       b.textContent = "أَكْمِلْ مِنْ سُؤَال " + ar(n+1);
-      el("introNote").innerHTML = "عِنْدَكَ <b>"+ar(c)+"</b> إِجَابَةً مُسَجَّلَةً. وَالنَّتِيجَةُ الْآنَ <b>"+ar(correctCount())+" – "+ar(c-correctCount())+"</b>. الْإِجَابَاتُ الْقَدِيمَةُ مُغْلَقَةٌ.";
       cur=n;
       paintHeader();
       renderQuestion();
