@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07140d">
-<title>واجب التربية الدينية — الوحدة الأولى</title>
+<title>وَاجِبُ التَّرْبِيَةِ الدِّينِيَّةِ — الْوَحْدَةُ الْأُولَى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -52,13 +52,13 @@ body::before{
 
 /* ================= الهيدر ================= */
 .topbar{
-  display:flex;align-items:center;gap:16px;padding:10px clamp(12px,2.2vw,30px);
+  display:flex;align-items:center;gap:16px;padding:15px clamp(12px,2.2vw,30px) 13px;
   border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,rgba(4,14,9,.9),rgba(4,14,9,.35));
   backdrop-filter:blur(9px);flex:0 0 auto;z-index:6;
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;
-  font-family:var(--head);font-weight:800;font-size:clamp(14px,1.1vw,18px);white-space:nowrap}
+  font-family:var(--head);font-weight:800;font-size:clamp(14px,1.1vw,18px);white-space:nowrap;line-height:1.7}
 .brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
   background:linear-gradient(150deg,var(--gold),#e0912b);color:#2a1a00;font-size:17px;
   box-shadow:0 8px 20px rgba(244,193,75,.28)}
@@ -143,25 +143,25 @@ body::before{
 .screen.on{display:flex;flex-direction:column}
 .scroller{overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,2.2vw,30px);flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center}
 .inner{max-width:720px;margin:0 auto;width:100%}
-.sect{display:inline-block;font-family:var(--head);font-size:11.5px;letter-spacing:.6px;color:var(--teal);
+.sect{display:inline-block;font-family:var(--head);font-size:12px;line-height:1.9;letter-spacing:.6px;color:var(--teal);
   background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.3);padding:3px 11px;border-radius:99px}
-.badge{display:inline-block;margin-inline-start:8px;font-family:var(--head);font-size:11.5px;letter-spacing:.6px;
+.badge{display:inline-block;margin-inline-start:8px;font-family:var(--head);font-size:12px;line-height:1.9;letter-spacing:.6px;
   color:#2a1a00;background:linear-gradient(150deg,var(--gold),#e0912b);padding:3px 11px;border-radius:99px;font-weight:700}
 h1{font-family:var(--head);font-weight:800;font-size:clamp(24px,3.2vw,38px);margin:14px 0 10px;color:#fff;line-height:1.25}
 h2{font-family:var(--head);font-weight:700;font-size:clamp(18px,2.1vw,25px);margin:0 0 6px;color:#fff;line-height:1.45}
 h3{font-family:var(--head);font-weight:700;font-size:clamp(15px,1.5vw,17px);margin:18px 0 8px;color:var(--gold2)}
-p{line-height:1.9;font-size:clamp(14px,1.25vw,16px);color:#dbe8e0;margin:0 0 10px}
-p.lead{font-size:clamp(15px,1.4vw,17.5px);color:#eaf5ee}
+p{line-height:2;font-size:clamp(15px,1.3vw,17px);color:#dbe8e0;margin:0 0 10px}
+p.lead{font-size:clamp(17px,1.5vw,19px);line-height:2.1;color:#eaf5ee}
 b{color:#fff}
-.rule{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:clamp(13.5px,1.2vw,15.5px);color:#dbe8e0;line-height:1.75}
+.rule{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:clamp(15px,1.3vw,17px);color:#dbe8e0;line-height:1.9}
 .rule .ic{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;
   background:rgba(244,193,75,.14);border:1px solid rgba(244,193,75,.3);color:var(--gold2)}
 .lessons{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.lessons li{display:flex;align-items:center;gap:9px;font-size:clamp(13.5px,1.2vw,15px);color:#dbe8e0;
+.lessons li{display:flex;align-items:center;gap:9px;font-size:clamp(15px,1.3vw,17px);color:#dbe8e0;
   background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .lessons li i{font-style:normal;font-family:var(--head);font-size:11px;color:#8fb3a0}
 .cta{margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button.go{font-family:var(--head);font-weight:800;font-size:clamp(15px,1.5vw,17px);cursor:pointer;
+button.go{font-family:var(--head);font-weight:800;font-size:clamp(17px,1.6vw,20px);cursor:pointer;
   color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:14px;
   padding:13px 28px;box-shadow:0 12px 30px rgba(244,193,75,.3);transition:.2s}
 button.go:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(244,193,75,.4)}
@@ -169,35 +169,47 @@ button.go:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(244,193,7
 
 /* ---------- السؤال ---------- */
 .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.lesson{font-family:var(--head);font-size:12px;color:#cfe3d7;background:rgba(255,255,255,.07);
-  border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.lesson{font-family:var(--head);font-size:13.5px;line-height:1.9;color:#cfe3d7;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);padding:5px 13px;border-radius:99px}
 .qnum{font-family:var(--head);font-size:12px;color:#8fb3a0;margin-inline-start:auto}
-.qtext{font-family:var(--head);font-weight:700;font-size:clamp(17px,2vw,23px);line-height:1.65;color:#fff;margin:2px 0 16px}
+.qtext{font-family:var(--head);font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.95;color:#fff;margin:4px 0 14px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;cursor:pointer;
-  font-family:var(--body);font-size:clamp(14px,1.35vw,16.5px);line-height:1.65;color:#eaf5ee;
-  background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:15px;padding:13px 15px;transition:.16s}
-.opt .k{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--body);font-size:clamp(16.5px,1.5vw,19px);line-height:1.95;color:#f2fbf6;
+  background:rgba(255,255,255,.055);border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;min-height:58px;transition:.16s}
+.opt .k{flex:0 0 auto;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
   font-family:var(--head);font-size:13px;color:#2a1a00;background:linear-gradient(150deg,var(--gold2),#e0912b);font-weight:700}
 .opt:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(244,193,75,.5)}
 .opt:disabled{cursor:default}
-.opt.correct{background:rgba(61,220,151,.16);border-color:var(--green);box-shadow:0 0 0 1px rgba(61,220,151,.4) inset}
-.opt.wrong{background:rgba(255,107,94,.14);border-color:var(--red)}
+.opt.correct{background:rgba(61,220,151,.26);border-color:var(--green);border-width:2.5px;box-shadow:0 0 22px rgba(61,220,151,.35)}
+.opt.wrong{background:rgba(255,107,94,.22);border-color:var(--red);border-width:2.5px}
 .opt.dim{opacity:.5}
-.opt .tick{margin-inline-start:auto;font-size:16px}
-.tf .opt{justify-content:center;font-family:var(--head);font-weight:700;font-size:clamp(16px,1.7vw,20px)}
+.opt .tick{margin-inline-start:auto;font-size:24px;font-weight:800}
+.opt.correct .tick{color:#3ddc97}
+.opt.wrong .tick{color:#ff6b5e}
+.tf .opt{justify-content:center;font-family:var(--head);font-weight:800;font-size:clamp(20px,1.9vw,24px)}
 .tf .opt .k{display:none}
-.fb{margin-top:14px;border-radius:14px;padding:12px 15px;font-size:clamp(13.5px,1.25vw,15.5px);line-height:1.8;display:none}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:clamp(16px,1.4vw,18px);line-height:1.95;display:none}
 .fb.on{display:block;animation:fbin .25s ease}
 @keyframes fbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.45);color:#c6ffe4}
 .fb.no{background:rgba(255,107,94,.1);border:1px solid rgba(255,107,94,.45);color:#ffd8d3}
 .fb b{color:#fff}
 .nextwrap{margin-top:18px;display:flex;justify-content:flex-end}
-button.next{font-family:var(--head);font-weight:800;font-size:15px;cursor:pointer;color:#2a1a00;
+button.next{font-family:var(--head);font-weight:800;font-size:clamp(16px,1.4vw,18px);cursor:pointer;color:#2a1a00;
   background:linear-gradient(150deg,var(--gold2),#e0912b);border:none;border-radius:13px;padding:12px 26px;
   box-shadow:0 10px 26px rgba(244,193,75,.28);visibility:hidden}
 button.next.on{visibility:visible;animation:fbin .25s ease}
+.gloss{display:none;margin:0 0 14px;padding:11px 14px;border-radius:13px;font-size:clamp(14px,1.25vw,16.5px);
+  line-height:1.95;color:#c8f3ea;background:rgba(57,210,192,.09);border:1px solid rgba(57,210,192,.3)}
+.gloss.on{display:block}
+.listen{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;cursor:pointer;
+  font-family:var(--head);font-weight:800;font-size:clamp(15px,1.35vw,17px);color:#2a1a00;
+  background:linear-gradient(150deg,#9fe8ff,#5cc6f5);border:none;border-radius:14px;padding:12px 20px;
+  box-shadow:0 10px 26px rgba(92,198,245,.25)}
+.listen:active{transform:scale(.98)}
+.listen.on{background:linear-gradient(150deg,#ffd97a,#e0912b)}
+.listen .ic{font-size:17px}
 .locked{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#8fb3a0;font-family:var(--head)}
 
 /* ---------- النهاية ---------- */
@@ -245,17 +257,22 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   .board{padding:6px 14px}
   h1{font-size:26px}
 }
+
+/* lock feedback must win over any base option styling */
+.opt.correct{background:rgba(61,220,151,.26)!important;border-color:#3ddc97!important;border-width:2.5px!important;box-shadow:0 0 22px rgba(61,220,151,.35)!important}
+.opt.wrong{background:rgba(255,107,94,.22)!important;border-color:#ff6b5e!important;border-width:2.5px!important}
+.opt .tick{font-size:24px!important;font-weight:800}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="#" onclick="return false" title="واجب التربية الدينية"><span class="mark">⚽</span><span class="t-full">واجب التربية الدينية</span><span class="t-short">واجب الدين</span></a>
+    <a class="brand" href="#" onclick="return false" title="وَاجِبُ التَّرْبِيَةِ الدِّينِيَّةِ"><span class="mark">⚽</span><span class="t-full">وَاجِبُ التَّرْبِيَةِ الدِّينِيَّةِ</span><span class="t-short">وَاجِبُ الدِّينِ</span></a>
     <div class="track">
       <div class="seg" id="seg"></div>
-      <div class="counter" id="counter">سؤال ١ من ٢٠</div>
+      <div class="counter" id="counter">سُؤَال ١ مِنْ ٢٠</div>
     </div>
-    <div class="stars" id="stars" dir="ltr" title="النجوم"><span class="ic">★</span><b id="starCount">٠</b></div>
+    <div class="stars" id="stars" dir="ltr" title="النُّجُوم"><span class="ic">★</span><b id="starCount">٠</b></div>
     <button class="iconbtn" id="soundBtn" type="button" aria-label="الصوت" title="الصوت">🔊</button>
   </header>
 
@@ -278,31 +295,31 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
         <div class="callout" id="callout"><span id="calloutText">هدف!</span></div>
       </div>
       <div class="board" id="board">
-        <div class="team you"><b id="gFor">٠</b><span>أهدافك</span></div>
+        <div class="team you"><b id="gFor">٠</b><span>أَهْدَافُكَ</span></div>
         <div class="sep">–</div>
-        <div class="team them"><b id="gAg">٠</b><span>عليك</span></div>
+        <div class="team them"><b id="gAg">٠</b><span>عَلَيْكَ</span></div>
       </div>
-      <div class="hint" id="hint">كل إجابة صحيحة هدف في مرمى الخصم، وكل إجابة خطأ هدف عليك</div>
+      <div class="hint" id="hint">كُلُّ إِجَابَةٍ صَحِيحَةٍ هَدَفٌ لَكَ. وَكُلُّ خَطَأٍ هَدَفٌ عَلَيْكَ.</div>
     </div>
 
     <div class="panel">
       <!-- ============ البداية ============ -->
       <section class="screen on" id="sIntro">
         <div class="scroller"><div class="inner">
-          <span class="sect">الوحدة الأولى · التربية الدينية · أولى إعدادي</span>
-          <span class="badge">٥ أسئلة لكل درس</span>
-          <h1>مباراة الواجب</h1>
-          <p class="lead">٢٠ سؤالًا في ملعب واحد: خمسة أسئلة من كل درس. تجيب صح، تسجّل هدفًا في مرمى الخصم؛ تجيب خطأ، يسجّل هو عليك.</p>
+          <span class="sect">الْوَحْدَةُ الْأُولَى · التَّرْبِيَةُ الدِّينِيَّةُ · أُولَى إِعْدَادِيٍّ</span>
+          <span class="badge">٥ أَسْئِلَةٍ لِكُلِّ دَرْسٍ</span>
+          <h1>مُبَارَاةُ الْوَاجِبِ</h1>
+          <p class="lead">عِشْرُونَ سُؤَالًا. خَمْسَةٌ مِنْ كُلِّ دَرْسٍ. أَجِبْ صَحِيحًا فَتُسَجِّلَ هَدَفًا. أَخْطِئْ فَيُسَجِّلَ الْخَصْمُ عَلَيْكَ.</p>
           <div class="cta">
-            <button class="go" id="startBtn" type="button">ابدأ المباراة</button>
+            <button class="go" id="startBtn" type="button">ابْدَأِ الْمُبَارَاةَ</button>
           </div>
-          <div class="rule"><span class="ic">١</span><span>سؤال واحد في كل مرة، والتغذية الراجعة تظهر فور اختيارك.</span></div>
-          <div class="rule"><span class="ic">٢</span><span>بعد ما تختار الإجابة، السؤال يتقفل ومينفعش تغيّرها.</span></div>
-          <div class="rule"><span class="ic">٣</span><span>تقدّمك محفوظ: لو قفلت الصفحة ورجعت، تكمّل من مكانك وبنفس النتيجة.</span></div>
-          <div class="rule"><span class="ic">٤</span><span>في آخر المباراة تظهر نتيجتك ودرجتك من ٢٠ ونسبتك.</span></div>
-          <h3>دروس الوحدة</h3>
+          <div class="rule"><span class="ic">١</span><span>سُؤَالٌ وَاحِدٌ فِي كُلِّ مَرَّةٍ.</span></div>
+          <div class="rule"><span class="ic">٢</span><span>بَعْدَ الِاخْتِيَارِ يُغْلَقُ السُّؤَالُ، وَلَا تَتَغَيَّرُ الْإِجَابَةُ.</span></div>
+          <div class="rule"><span class="ic">٣</span><span>تَقَدُّمُكَ مَحْفُوظٌ. ارْجِعْ فَتُكْمِلْ مِنْ حَيْثُ تَوَقَّفْتَ.</span></div>
+          <div class="rule"><span class="ic">٤</span><span>فِي النِّهَايَةِ تَظْهَرُ دَرَجَتُكَ مِنْ ٢٠ وَنِسْبَتُكَ.</span></div>
+          <h3>دُرُوسُ الْوَحْدَةِ</h3>
           <ul class="lessons" id="lessonList"></ul>
-          <p class="note" id="introNote">ملحوظة: الإجابات بتتسجّل أول ما تختار، فخد وقتك في التفكير قبل ما تضغط.</p>
+          <p class="note" id="introNote">مُلَاحَظَةٌ: تُسَجَّلُ الْإِجَابَةُ فَوْرَ اخْتِيَارِهَا. فَكِّرْ قَبْلَ الضَّغْطِ.</p>
         </div></div>
       </section>
 
@@ -314,25 +331,27 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
             <span class="qnum" id="qNum">سؤال ١ من ٢٠</span>
           </div>
           <h2 class="qtext" id="qText"></h2>
+          <div class="gloss" id="gloss"></div>
+          <button class="listen" id="listenBtn" type="button"><span class="ic">🔊</span><span id="listenTxt">اسْمَعِ السُّؤَالَ</span></button>
           <div class="opts" id="opts"></div>
           <div class="fb" id="fb"></div>
-          <div class="nextwrap"><button class="next" id="nextBtn" type="button">السؤال التالي ›</button></div>
+          <div class="nextwrap"><button class="next" id="nextBtn" type="button">السُّؤَالُ التَّالِي ›</button></div>
         </div></div>
       </section>
 
       <!-- ============ النهاية ============ -->
       <section class="screen" id="sEnd">
         <div class="scroller"><div class="inner final">
-          <div class="endhead"><span class="sect">صافرة النهاية</span><span class="badge">النتيجة</span></div>
+          <div class="endhead"><span class="sect">صَافِرَةُ النِّهَايَةِ</span><span class="badge">النَّتِيجَةُ</span></div>
           <div class="score" id="finalScore">
-            <div class="t you"><b id="fFor">٠</b><span>أهدافك</span></div>
+            <div class="t you"><b id="fFor">٠</b><span>أَهْدَافُكَ</span></div>
             <div class="dash">–</div>
-            <div class="t them"><b id="fAg">٠</b><span>عليك</span></div>
+            <div class="t them"><b id="fAg">٠</b><span>عَلَيْكَ</span></div>
           </div>
           <div class="verdict" id="verdict"></div>
           <div class="pct" id="pctLine"></div>
           <div class="bars" id="bars"></div>
-          <p class="note">إجاباتك محفوظة على هذا الجهاز، ومينفعش تتغيّر بعد التسجيل.</p>
+          <p class="note">إِجَابَاتُكَ مَحْفُوظَةٌ عَلَى هَذَا الْجِهَازِ، وَلَا تَتَغَيَّرُ بَعْدَ التَّسْجِيلِ.</p>
         </div></div>
       </section>
     </div>
@@ -344,60 +363,79 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   "use strict";
 
   var LESSONS = [
-    "من أسماء الله الحسنى (المُغيث)",
-    "علم التجويد وأهميته",
-    "صلاة الجنازة",
-    "يوسف عليه السلام في قصر العزيز"
+    "مِنْ أَسْمَاءِ اللَّهِ الْحُسْنَى (الْمُغِيث)",
+    "عِلْمُ التَّجْوِيدِ وَأَهَمِّيَّتُهُ",
+    "صَلَاةُ الْجَنَازَةِ",
+    "يُوسُفُ عَلَيْهِ السَّلَامُ فِي قَصْرِ الْعَزِيزِ"
   ];
-  var LESSON_TAG = ["الدرس الأول","الدرس الثالث","الدرس الرابع","الدرس الخامس"];
+  var LESSON_TAG = ["الدَّرْسُ الْأَوَّل","الدَّرْسُ الثَّالِث","الدَّرْسُ الرَّابِع","الدَّرْسُ الْخَامِس"];
 
-  /* بيانات الأسئلة كما هي في ورقة الواجب */
+  /* الأسئلة كما هي في ورقة الواجب، مع سطر توضيح بالكلام البسيط */
   var Q = [
     /* ===== الدرس الأول ===== */
-    {L:0,type:"mcq",q:"معنى اسم الله (المُغيث):",
-     o:["الذي يجيب دعاء الملهوف ويرفع عنه الكرب","القويُّ العزيز","الذي يعلم الغيب","الذي يُحيي ويُميت"],a:0},
-    {L:0,type:"mcq",q:"من أمثلة إغاثة الله لخلقه:",
-     o:["إنزال الأمطار","استجابة دعاء المضطر","تفريج كرب المكروبين","جميع ما سبق"],a:3},
-    {L:0,type:"mcq",q:"ماذا فعل الله بنبيه إبراهيم عليه السلام حين ألقاه قومه في النار؟",
-     o:["جعل النار بردًا وسلامًا","أطفأها المطر","أخرجته الملائكة من بينها","هبَّت ريحٌ فأخمدتها"],a:0},
-    {L:0,type:"tf",q:"اسم الله (المُغيث) معناه الذي يرسل المطر فقط.",a:1},
-    {L:0,type:"tf",q:"من صور إغاثة الله لعباده إنزال المطر واستجابة دعاء المضطر.",a:0},
+    {L:0,type:"mcq",q:"مَعْنَى اسْمِ اللَّهِ (الْمُغِيثِ):",
+     h:"الْمَلْهُوفُ: الْمَكْرُوبُ الْمُحْتَاجُ. وَالْكَرْبُ: الْحُزْنُ وَالشِّدَّةُ.",
+     o:["الَّذِي يُجِيبُ دُعَاءَ الْمَلْهُوفِ وَيَرْفَعُ عَنْهُ الْكَرْبَ","الْقَوِيُّ الْعَزِيزُ","الَّذِي يَعْلَمُ الْغَيْبَ","الَّذِي يُحْيِي وَيُمِيتُ"],a:0},
+    {L:0,type:"mcq",q:"مِنْ أَمْثِلَةِ إِغَاثَةِ اللَّهِ لِخَلْقِهِ:",
+     h:"الْإِغَاثَةُ: النَّجْدَةُ وَالْمُسَاعَدَةُ وَتَفْرِيجُ الْكَرْبِ.",
+     o:["إِنْزَالُ الْأَمْطَارِ","اسْتِجَابَةُ دُعَاءِ الْمُضْطَرِّ","تَفْرِيجُ كَرْبِ الْمَكْرُوبِينَ","جَمِيعُ مَا سَبَقَ"],a:3},
+    {L:0,type:"mcq",q:"مَاذَا فَعَلَ اللَّهُ بِنَبِيِّهِ إِبْرَاهِيمَ عَلَيْهِ السَّلَامُ حِينَ أَلْقَاهُ قَوْمُهُ فِي النَّارِ؟",
+     h:"قَوْمُهُ أَلْقَوْهُ فِي النَّارِ لِيُحْرِقُوهُ. فَمَاذَا فَعَلَ اللَّهُ؟",
+     o:["جَعَلَ النَّارَ بَرْدًا وَسَلَامًا","أَطْفَأَهَا الْمَطَرُ","أَخْرَجَتْهُ الْمَلَائِكَةُ مِنْ بَيْنِهَا","هَبَّتْ رِيحٌ فَأَخْمَدَتْهَا"],a:0},
+    {L:0,type:"tf",q:"اسْمُ اللَّهِ (الْمُغِيثِ) مَعْنَاهُ الَّذِي يُرْسِلُ الْمَطَرَ فَقَطْ.",
+     h:"فَقَطْ: لَا شَيْءَ آخَرَ. الْمَعْنَى أَوْسَعُ مِنَ الْمَطَرِ.",a:1},
+    {L:0,type:"tf",q:"مِنْ صُوَرِ إِغَاثَةِ اللَّهِ لِعِبَادِهِ إِنْزَالُ الْمَطَرِ وَاسْتِجَابَةُ دُعَاءِ الْمُضْطَرِّ.",
+     h:"صُوَرٌ: أَنْوَاعٌ وَأَشْكَالٌ.",a:0},
 
     /* ===== الدرس الثالث ===== */
-    {L:1,type:"mcq",q:"معنى التجويد لغةً:",
-     o:["التفسير","التحسين","التوضيح","الترتيب"],a:1},
-    {L:1,type:"mcq",q:"من مراتب التلاوة التي تضمن تلاوة القرآن بتمهُّل شديد مع إعطاء كل حرف حقّه:",
-     o:["التدوير","التحقيق","الحدر","جميع ما سبق"],a:1},
-    {L:1,type:"mcq",q:"الطريقة التي ينبغي اتباعها في تلاوة القرآن الكريم:",
-     o:["تلاوته بسرعة ودون تطبيق التجويد","تلاوته كما قرأها النبي ﷺ","تلاوته بأي طريقة تراها مناسبة دون تجويد","تلاوته دون الاهتمام بالقواعد والضوابط"],a:1},
-    {L:1,type:"tf",q:"التجويد يعني مجرّد تحسين النُّطق فقط.",a:1},
-    {L:1,type:"tf",q:"الحدر هو القراءة السريعة مع الحفاظ على قواعد التجويد.",a:0},
+    {L:1,type:"mcq",q:"مَعْنَى التَّجْوِيدِ لُغَةً:",
+     h:"لُغَةً: فِي اللُّغَةِ، لَا فِي الشَّرِيعَةِ.",
+     o:["التَّفْسِيرُ","التَّحْسِينُ","التَّوْضِيحُ","التَّرْتِيبُ"],a:1},
+    {L:1,type:"mcq",q:"مِنْ مَرَاتِبِ التِّلَاوَةِ الَّتِي تَضْمَنُ تِلَاوَةَ الْقُرْآنِ بِتَمَهُّلٍ شَدِيدٍ مَعَ إِعْطَاءِ كُلِّ حَرْفٍ حَقَّهُ:",
+     h:"تَمَهُّلٌ: قِرَاءَةٌ بِبُطْءٍ وَتُؤَدَةٍ. وَحَقُّ الْحَرْفِ: مَخْرَجُهُ وَصِفَتُهُ.",
+     o:["التَّدْوِيرُ","التَّحْقِيقُ","الْحَدْرُ","جَمِيعُ مَا سَبَقَ"],a:1},
+    {L:1,type:"mcq",q:"الطَّرِيقَةُ الَّتِي يَنْبَغِي اتِّبَاعُهَا فِي تِلَاوَةِ الْقُرْآنِ الْكَرِيمِ:",
+     h:"يَنْبَغِي: يَجِبُ.",
+     o:["تِلَاوَتُهُ بِسُرْعَةٍ وَدُونَ تَطْبِيقِ التَّجْوِيدِ","تِلَاوَتُهُ كَمَا قَرَأَهَا النَّبِيُّ ﷺ","تِلَاوَتُهُ بِأَيِّ طَرِيقَةٍ تَرَاهَا مُنَاسِبَةً دُونَ تَجْوِيدٍ","تِلَاوَتُهُ دُونَ الِاهْتِمَامِ بِالْقَوَاعِدِ وَالضَّوَابِطِ"],a:1},
+    {L:1,type:"tf",q:"التَّجْوِيدُ يَعْنِي مُجَرَّدَ تَحْسِينِ النُّطْقِ فَقَطْ.",
+     h:"مُجَرَّدَ: فَقَطْ، لَا أَكْثَرَ.",a:1},
+    {L:1,type:"tf",q:"الْحَدْرُ هُوَ الْقِرَاءَةُ السَّرِيعَةُ مَعَ الْحِفَاظِ عَلَى قَوَاعِدِ التَّجْوِيدِ.",
+     h:"الْحِفَاظُ: الْمُحَافَظَةُ.",a:0},
 
     /* ===== الدرس الرابع ===== */
-    {L:2,type:"mcq",q:"عدد تكبيرات صلاة الجنازة:",
-     o:["ثلاث","أربع","اثنتان","سبع"],a:1},
-    {L:2,type:"mcq",q:"تُقرأ سورة (الفاتحة) في صلاة الجنازة بعد التكبيرة:",
-     o:["الأولى","الثانية","الثالثة","الرابعة"],a:0},
-    {L:2,type:"mcq",q:"في صلاة الجنازة:",
-     o:["ثماني سجدات","أربع سجدات","لا يوجد سجود","ست سجدات"],a:2},
-    {L:2,type:"tf",q:"صلاة الجنازة أربع تكبيرات.",a:0},
-    {L:2,type:"tf",q:"الأفضل الانصراف قبل الصلاة على الجنازة.",a:1},
+    {L:2,type:"mcq",q:"عَدَدُ تَكْبِيرَاتِ صَلَاةِ الْجَنَازَةِ:",
+     h:"التَّكْبِيرَةُ: قَوْلُ «اللَّهُ أَكْبَرُ».",
+     o:["ثَلَاثٌ","أَرْبَعٌ","اثْنَتَانِ","سَبْعٌ"],a:1},
+    {L:2,type:"mcq",q:"تُقْرَأُ سُورَةُ (الْفَاتِحَةِ) فِي صَلَاةِ الْجَنَازَةِ بَعْدَ التَّكْبِيرَةِ:",
+     h:"السُّؤَالُ: فِي أَيِّ تَكْبِيرَةٍ نَقْرَأُ الْفَاتِحَةَ؟",
+     o:["الْأُولَى","الثَّانِيَة","الثَّالِثَة","الرَّابِعَة"],a:0},
+    {L:2,type:"mcq",q:"فِي صَلَاةِ الْجَنَازَةِ:",
+     h:"السُّجُودُ: الِانْحِنَاءُ إِلَى الْأَرْضِ.",
+     o:["ثَمَانِي سَجَدَاتٍ","أَرْبَعُ سَجَدَاتٍ","لَا يُوجَدُ سُجُودٌ","سِتُّ سَجَدَاتٍ"],a:2},
+    {L:2,type:"tf",q:"صَلَاةُ الْجَنَازَةِ أَرْبَعُ تَكْبِيرَاتٍ.",h:"",a:0},
+    {L:2,type:"tf",q:"الْأَفْضَلُ الِانْصِرَافُ قَبْلَ الصَّلَاةِ عَلَى الْجَنَازَةِ.",
+     h:"الِانْصِرَافُ: الْمَشْيُ وَتَرْكُ الصَّلَاةِ.",a:1},
 
     /* ===== الدرس الخامس ===== */
-    {L:3,type:"mcq",q:"أوَّل مظاهر الوحي لرسول الله ﷺ كانت:",
-     o:["التكليم المباشر","الرؤيا الصادقة","نزول جبريل على صورته الحقيقية","صلصلة الجرس"],a:1},
-    {L:3,type:"mcq",q:"كان النبي ﷺ يتعبَّد قبل الوحي في:",
-     o:["غار ثور","غار حراء","المدينة المنورة","الطائف"],a:1},
-    {L:3,type:"mcq",q:"استمرَّ نزول الوحي على النبي ﷺ:",
-     o:["ثلاثًا وعشرين سنة","أربعًا وعشرين سنة","خمسًا وعشرين سنة","ستًّا وعشرين سنة"],a:0},
-    {L:3,type:"tf",q:"لم يثق عزيزُ مصر في سيدنا يوسف عليه السلام.",a:1},
-    {L:3,type:"tf",q:"آثر يوسف عليه السلام السجن على الوقوع في المعصية.",a:0}
+    {L:3,type:"mcq",q:"أَوَّلُ مَظَاهِرِ الْوَحْيِ لِرَسُولِ اللَّهِ ﷺ كَانَتْ:",
+     h:"الْمَظَاهِرُ: الْأَنْوَاعُ وَالْأَشْكَالُ. وَالْوَحْيُ: كَلَامُ اللَّهِ إِلَى نَبِيِّهِ.",
+     o:["التَّكْلِيمُ الْمُبَاشِرُ","الرُّؤْيَا الصَّادِقَةُ","نُزُولُ جِبْرِيلَ عَلَى صُورَتِهِ الْحَقِيقِيَّةِ","صَلْصَلَةُ الْجَرَسِ"],a:1},
+    {L:3,type:"mcq",q:"كَانَ النَّبِيُّ ﷺ يَتَعَبَّدُ قَبْلَ الْوَحْيِ فِي:",
+     h:"يَتَعَبَّدُ: يَعْبُدُ اللَّهَ وَيَتَهَجَّدُ.",
+     o:["غَارِ ثَوْرٍ","غَارِ حِرَاءٍ","الْمَدِينَةِ الْمُنَوَّرَةِ","الطَّائِفِ"],a:1},
+    {L:3,type:"mcq",q:"اسْتَمَرَّ نُزُولُ الْوَحْيِ عَلَى النَّبِيِّ ﷺ:",
+     h:"اسْتَمَرَّ: ظَلَّ.",
+     o:["ثَلَاثًا وَعِشْرِينَ سَنَةً","أَرْبَعًا وَعِشْرِينَ سَنَةً","خَمْسًا وَعِشْرِينَ سَنَةً","سِتًّا وَعِشْرِينَ سَنَةً"],a:0},
+    {L:3,type:"tf",q:"لَمْ يَثِقْ عَزِيزُ مِصْرَ فِي سَيِّدِنَا يُوسُفَ عَلَيْهِ السَّلَامُ.",
+     h:"عَزِيزُ مِصْرَ: الْمَلِكُ الَّذِي كَانَ يَحْكُمُ مِصْرَ.",a:1},
+    {L:3,type:"tf",q:"آثَرَ يُوسُفُ عَلَيْهِ السَّلَامُ السِّجْنَ عَلَى الْوُقُوعِ فِي الْمَعْصِيَةِ.",
+     h:"آثَرَ: فَضَّلَ وَاخْتَارَ.",a:0}
   ];
 
   var KEY = "wagb-din-u1-v1";
   var TOTAL = Q.length;
   var KEYS = ["أ","ب","ج","د"];
-  var TF = [{t:"صح",k:"✓"},{t:"غلط",k:"✗"}];
+  var TF = [{t:"صَحّ",k:"✓"},{t:"خَطَأ",k:"✗"}];
 
   var el = function(id){ return document.getElementById(id); };
   var seg=el("seg"), counter=el("counter"), starCount=el("starCount"), starsBox=el("stars");
@@ -440,6 +478,42 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   }
   function isCorrect(i){ return +state.a[i]===Q[i].a; }
 
+  /* ---------- قراءة السؤال بالصوت ---------- */
+  var speakBtn = el("listenBtn"), speakTxt = el("listenTxt");
+  function pickVoice(){
+    try{
+      var vs = window.speechSynthesis ? (speechSynthesis.getVoices()||[]) : [];
+      var ar = vs.filter(function(v){ return /^ar/i.test(v.lang||""); });
+      if(!ar.length) return null;
+      for(var i=0;i<ar.length;i++){ if(/ar-EG/i.test(ar[i].lang)) return ar[i]; }
+      return ar[0];
+    }catch(e){ return null; }
+  }
+  if(window.speechSynthesis){
+    speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+  }
+  function speakQuestion(){
+    if(!("speechSynthesis" in window)) return;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var q = Q[cur];
+    var list = (q.type==="tf") ? [TF[0].t, TF[1].t] : q.o;
+    var names = ["الِاخْتِيَارُ الْأَوَّل","الِاخْتِيَارُ الثَّانِي","الِاخْتِيَارُ الثَّالِث","الِاخْتِيَارُ الرَّابِع"];
+    var txt = q.q + " . ";
+    for(var i=0;i<list.length;i++){ txt += names[i] + " : " + list[i] + " . "; }
+    var u = new SpeechSynthesisUtterance(txt);
+    var v = pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = "ar-EG"; }
+    u.rate = 0.8; u.pitch = 1;
+    u.onend = function(){ speakBtn.classList.remove("on"); speakTxt.textContent = "اسْمَعِ السُّؤَالَ"; };
+    u.onerror = u.onend;
+    speakBtn.classList.add("on"); speakTxt.textContent = "جَارِي الْقِرَاءَة…";
+    speechSynthesis.speak(u);
+  }
+  speakBtn.addEventListener("click", function(){
+    if(speakBtn.classList.contains("on")){ try{speechSynthesis.cancel();}catch(e){} speakBtn.classList.remove("on"); speakTxt.textContent = "اسْمَعِ السُّؤَالَ"; return; }
+    speakQuestion();
+  });
+
   /* ---------- أصوات ---------- */
   var AC=null;
   function tone(freq, when, dur, type, gain){
@@ -478,7 +552,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     for(var i=0;i<kids.length;i++){
       kids[i].className = answered(i) ? "done" : (i===cur ? "on" : "");
     }
-    counter.textContent = "سؤال " + ar(Math.min(cur+1,TOTAL)) + " من " + ar(TOTAL);
+    counter.textContent = "سُؤَال " + ar(Math.min(cur+1,TOTAL)) + " مِنْ " + ar(TOTAL);
     starCount.textContent = ar(correctCount());
     gFor.textContent = ar(correctCount());
     gAg.textContent = ar(c - correctCount());
@@ -505,8 +579,10 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
   function renderQuestion(){
     var q = Q[cur];
     qLesson.textContent = LESSON_TAG[q.L] + " · " + LESSONS[q.L];
-    qNum.textContent = "سؤال " + ar(cur+1) + " من " + ar(TOTAL);
+    qNum.textContent = "سُؤَال " + ar(cur+1) + " مِنْ " + ar(TOTAL);
     qText.textContent = q.q;
+    var gl = el("gloss");
+    if(q.h){ gl.textContent = q.h; gl.className = "gloss on"; } else { gl.textContent = ""; gl.className = "gloss"; }
     opts.className = "opts" + (q.type==="tf" ? " tf" : "");
     opts.innerHTML = "";
 
@@ -538,20 +614,24 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     for(var i=0;i<btns.length;i++){
       var b=btns[i], i2=+b.dataset.i;
       b.disabled = true;
-      if(i2===q.a){ b.classList.add("correct"); b.querySelector(".tick").textContent="✓"; }
-      else if(i2===pick){ b.classList.add("wrong"); b.querySelector(".tick").textContent="✗"; }
+      if(i2===q.a){ b.classList.add("correct"); b.querySelector(".tick").textContent="✓";
+        b.style.background="rgba(61,220,151,.26)"; b.style.borderColor="#3ddc97"; b.style.borderWidth="2.5px";
+        b.style.boxShadow="0 0 22px rgba(61,220,151,.35)"; b.querySelector(".tick").style.color="#3ddc97"; }
+      else if(i2===pick){ b.classList.add("wrong"); b.querySelector(".tick").textContent="✗";
+        b.style.background="rgba(255,107,94,.22)"; b.style.borderColor="#ff6b5e"; b.style.borderWidth="2.5px";
+        b.querySelector(".tick").style.color="#ff6b5e"; }
       else { b.classList.add("dim"); }
     }
     var label = q.type==="tf" ? TF[q.a].t : q.o[q.a];
     if(ok){
       fb.className="fb on ok";
-      fb.innerHTML = "<b>هدف!</b> إجابة صحيحة.";
+      fb.innerHTML = "<b>هَدَفٌ!</b> إِجَابَةٌ صَحِيحَةٌ.";
     }else{
       fb.className="fb on no";
-      fb.innerHTML = "<b>هدف عليك.</b> الإجابة الصحيحة: <b>"+label+"</b>";
+      fb.innerHTML = "<b>هَدَفٌ عَلَيْكَ.</b> الْإِجَابَةُ الصَّحِيحَةُ: <b>"+label+"</b>";
     }
     nextBtn.className = "next on";
-    nextBtn.textContent = (cur===TOTAL-1) ? "شوف النتيجة ›" : "السؤال التالي ›";
+    nextBtn.textContent = (cur===TOTAL-1) ? "أَظْهِرِ النَّتِيجَةَ ›" : "السُّؤَالُ التَّالِي ›";
   }
 
   function onPick(ev){
@@ -566,14 +646,14 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
       setTimeout(function(){ ball.classList.remove("kick"); ball.classList.add("goal"); },60);
       net.classList.add("hit"); setTimeout(function(){ net.classList.remove("hit"); },600);
       flash.className="flash"; void flash.offsetWidth; flash.className="flash good";
-      fireCallout("هدف!",false);
+      fireCallout("هَدَفٌ!",false);
       starsBox.classList.remove("bump"); void starsBox.offsetWidth; starsBox.classList.add("bump");
       var g=el("gFor"); g.classList.remove("bump"); void g.offsetWidth; g.classList.add("bump");
     }else{
       sfxMiss(); ball.classList.remove("goal","miss");
       setTimeout(function(){ ball.classList.add("miss"); },60);
       flash.className="flash"; void flash.offsetWidth; flash.className="flash bad";
-      fireCallout("هدف عليك",true);
+      fireCallout("هَدَفٌ عَلَيْكَ",true);
       var a=el("gAg"); a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump");
     }
     setTimeout(function(){ ball.classList.remove("goal","miss"); },1500);
@@ -601,12 +681,12 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     var right = correctCount(), wrong = TOTAL-right, pct = Math.round(right/TOTAL*100);
     fFor.textContent = ar(right); fAg.textContent = ar(wrong);
     var v;
-    if(pct>=90) v = "مباراة العمر! 🏆";
-    else if(pct>=75) v = "فوز مستحق! ⭐";
-    else if(pct>=50) v = "فوز بجهد… كمّل تدريبك 💪";
-    else v = "المباراة محتاجة مراجعة للدروس 📚";
+    if(pct>=90) v = "مُبَارَاةُ الْعُمْرِ! 🏆";
+    else if(pct>=75) v = "فَوْزٌ مُسْتَحَقٌّ! ⭐";
+    else if(pct>=50) v = "فَوْزٌ بِجُهْدٍ… كَمِّلْ تَدْرِيبَكَ 💪";
+    else v = "الْمُبَارَاةُ تَحْتَاجُ مُرَاجَعَةَ الدُّرُوسِ 📚";
     verdict.textContent = v;
-    pctLine.innerHTML = "صح <b>"+ar(right)+"</b> من <b>"+ar(TOTAL)+"</b> · النسبة <b>"+ar(pct)+"٪</b>";
+    pctLine.innerHTML = "صَحّ <b>"+ar(right)+"</b> مِنْ <b>"+ar(TOTAL)+"</b> · النِّسْبَةُ <b>"+ar(pct)+"٪</b>";
 
     var h="";
     for(var i=0;i<LESSONS.length;i++){
@@ -619,7 +699,7 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     }
     bars.innerHTML=h;
     show("end");
-    counter.textContent = "خلصت المباراة";
+    counter.textContent = "خَلَصَتِ الْمُبَارَاة";
     for(var k=0;k<seg.children.length;k++) seg.children[k].className="done";
     var sc = sEnd.querySelector(".scroller"); if(sc) sc.scrollTop=0;
     if(pct>=75) sfxGoal(); else sfxTap();
@@ -646,8 +726,8 @@ button.next.on{visibility:visible;animation:fbin .25s ease}
     }
     if(c>0){
       var b=el("startBtn");
-      b.textContent = "أكمل من سؤال " + ar(n+1);
-      el("introNote").innerHTML = "عندك <b>"+ar(c)+"</b> إجابة مسجّلة، والنتيجة الحالية <b>"+ar(correctCount())+" – "+ar(c-correctCount())+"</b>. الإجابات القديمة مقفولة ومينفعش تتغيّر.";
+      b.textContent = "أَكْمِلْ مِنْ سُؤَال " + ar(n+1);
+      el("introNote").innerHTML = "عِنْدَكَ <b>"+ar(c)+"</b> إِجَابَةً مُسَجَّلَةً. وَالنَّتِيجَةُ الْآنَ <b>"+ar(correctCount())+" – "+ar(c-correctCount())+"</b>. الْإِجَابَاتُ الْقَدِيمَةُ مُغْلَقَةٌ.";
       cur=n;
       paintHeader();
       renderQuestion();
