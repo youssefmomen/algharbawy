@@ -864,25 +864,20 @@ window.STORAGE_PREFIX = "adwaa1:";
   var slug = window.LESSON_SLUG || (location.pathname.replace(/\/+$/,'').split('/').pop() || 'lesson');
   var KEY = (window.STORAGE_PREFIX || 'nahw1:') + slug;
 
-  /* ================= حفظ على الجهاز ================= */
+  /* ================= من غير حفظ على الجهاز ================= */
+  /* مفيش تخزين لتقدم الطالب: الدرس يبدأ من الأول كل مرة، والنجوم والشريط شغالين جوه الجلسة بس */
   var saved = {stars:0, solved:[], step:0, total:total, sound:true};
-  try{
-    var raw = localStorage.getItem(KEY);
-    if(raw){
-      var o = JSON.parse(raw);
-      if(o && typeof o === 'object'){
-        if(typeof o.stars === 'number' && o.stars >= 0) saved.stars = Math.min(maxStars, o.stars);
-        if(Object.prototype.toString.call(o.solved) === '[object Array]') saved.solved = o.solved;
-        if(typeof o.step === 'number') saved.step = o.step;
-        if(o.sound === false) saved.sound = false;
+  (function clearStored(){
+    try{
+      var pref = window.STORAGE_PREFIX || 'nahw1:';
+      for(var i = localStorage.length - 1; i >= 0; i--){
+        var k = localStorage.key(i);
+        if(k && (k === KEY || k.indexOf(pref) === 0)) localStorage.removeItem(k);
       }
-    }
-  }catch(e){}
-  function persist(patch){
-    if(patch){ for(var k in patch){ saved[k] = patch[k]; } }
-    saved.total = total;
-    try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
-  }
+      localStorage.removeItem(KEY);
+    }catch(e){}
+  })();
+  function persist(){ saved.total = total; }
 
   var screens = [].slice.call(document.querySelectorAll('.screen'));
   var scenes  = [].slice.call(document.querySelectorAll('.scene'));
@@ -1163,8 +1158,9 @@ window.STORAGE_PREFIX = "adwaa1:";
     });
   }
 
-  /* استرجاع اللي اتحل قبل كده */
-  function restore(){
+  /* مفيش استرجاع: الجلسة بتبدأ من الأول */
+  function restore(){ return; }
+  function restoreUnused(){
     allQuizzes.forEach(function(quiz){
       var qid = quiz.getAttribute('data-qid');
       if(saved.solved.indexOf(qid) < 0) return;
