@@ -258,6 +258,24 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
 
+/* ================= تنظيم الخطوات ================= */
+.sect{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.2px;
+  color:#9fe6da;border:1px solid rgba(57,210,192,.45);background:rgba(57,210,192,.1);
+  padding:4px 11px;border-radius:99px}
+.stepnum{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-end:.45em;
+  border-radius:50%;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2a1a00;
+  font-size:.62em;vertical-align:.12em;box-shadow:0 6px 16px rgba(244,193,75,.3)}
+h3{margin-top:6px}
+h3:first-of-type{margin-top:2px}
+.def{background:rgba(57,210,192,.1);border:1px solid rgba(57,210,192,.35);border-radius:14px;
+  padding:11px 14px;color:#eafffb}
+.def b{color:var(--gold2)}
+ul.idx{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.idx li{position:relative;padding:9px 34px 9px 12px;border-radius:13px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);font-size:clamp(13.5px,.96vw,16px);line-height:1.8;color:#dbe7f3}
+ul.idx li::before{content:"◆";position:absolute;inset-inline-end:12px;top:9px;color:var(--gold);font-size:11px}
+ul.idx li b{color:var(--gold2)}
+
 /* ================= الترتيب والتوصيل ================= */
 .qorder .orderlist{display:flex;flex-direction:column;gap:9px;margin:4px 0}
 .chip{display:flex;align-items:center;gap:10px;text-align:right;
@@ -331,7 +349,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <a class="brand" href="../" title="رجوع إلى النحو الصغير"><span class="mark">&#10022;</span><span>النحو الصغير</span></a>
     <div class="track">
       <div class="seg" id="seg"></div>
-      <div class="counter" id="counter">خطوة ١ من ١٧</div>
+      <div class="counter" id="counter">خطوة ١ من ١٩</div>
     </div>
     <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
     <div class="navbtns">
@@ -385,21 +403,52 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="node"><span class="ic">٤</span><span>أي<em>أَيْ رَبِّ اغْفِرْ لِي</em></span></div>
     <div class="node"><span class="ic">٥</span><span>هيا<em>هَيَا مُحَمَّدُ</em></span></div>
   </div></div></div>
-<div class="scene" data-step="4"><div class="art"><div class="map">
-    <div class="node"><span class="ic">١</span><span>اسمٌ واحدٌ يدل على معيَّن<em>مبنيٌّ على ما يُرفع به — في محل نصب</em></span></div>
-    <div class="node"><span class="ic">٢</span><span>ما سوى ذلك<em>معربٌ منصوب</em></span></div>
-  </div></div></div>
-<div class="scene" data-step="5"><div class="art" style="gap:14px">
+<div class="scene" data-step="4"><div class="art" style="gap:14px">
     <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا مُحَمَّدُ</div>
     <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">مفرد</div>
     <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى مبنيٌّ على الضمِّ في محلِّ نصب</div>
   </div></div>
-<div class="scene" data-step="6"><div class="art" style="gap:14px">
+<div class="scene" data-step="5"><div class="art" style="gap:14px">
     <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا مُحَمَّدَانِ</div>
     <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">مثنًّى</div>
     <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى مبنيٌّ على الألفِ في محلِّ نصب</div>
   </div></div>
-<div class="scene" data-step="7"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="جبال في الليل وأصداء تردّد">
+<div class="scene" data-step="6"><div class="art" style="gap:14px">
+    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا مُحَمَّدُونَ</div>
+    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">جمع</div>
+    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى مبنيٌّ على الواوِ في محلِّ نصب</div>
+  </div></div>
+<div class="scene" data-step="7"><div class="art" style="gap:14px">
+    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا رَجُلُ اتَّقِ اللهَ</div>
+    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">معيَّن يُراد به واحد</div>
+    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">نكرةٌ مقصودة — مبنيٌّ على الضمِّ في محلِّ نصب</div>
+  </div></div>
+<div class="scene" data-step="8"><div class="art" style="gap:14px">
+    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا غافِلًا اذْكُرِ اللهَ</div>
+    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">نكرةٌ غير مقصودة</div>
+    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
+  </div></div>
+<div class="scene" data-step="9"><div class="art" style="gap:14px">
+    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا عَبْدَ العَزِيزِ</div>
+    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">أكثر من اسم — مضاف</div>
+    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
+  </div></div>
+<div class="scene" data-step="10"><div class="art" style="gap:14px">
+    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا رَحِيمًا بالعبادِ</div>
+    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">أكثر من اسم — شبيهٌ بالمضاف</div>
+    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
+  </div></div>
+<div class="scene" data-step="11"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>المنادى اسمٌ بعد حرف نداء<em>وأحرف النداء خمسة</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>اسمٌ واحدٌ لمعيَّن<em>مبنيٌّ: ضمٌّ أو ألفٌ أو واو</em></span></div>
+    <div class="node"><span class="ic">٣</span><span>ما سوى ذلك<em>معربٌ منصوب: فتحةٌ أو ألفٌ أو ياء</em></span></div>
+    <div class="node"><span class="ic">٤</span><span>أي وأية مع «ها»<em>للمقصودة، وبعدها نعتٌ أو عطفُ بيان</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="12"><div class="art"><div class="map">
+    <div class="node"><span class="ic">١</span><span>اسمٌ واحدٌ يدل على معيَّن<em>مبنيٌّ على ما يُرفع به — في محل نصب</em></span></div>
+    <div class="node"><span class="ic">٢</span><span>ما سوى ذلك<em>معربٌ منصوب</em></span></div>
+  </div></div></div>
+<div class="scene" data-step="13"><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="جبال في الليل وأصداء تردّد">
   <defs>
     <linearGradient id="nmBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070f"/><stop offset="1" stop-color="#0b1a26"/></linearGradient>
     <linearGradient id="nmRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a4d"/><stop offset="1" stop-color="#08131c"/></linearGradient>
@@ -413,47 +462,27 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </g>
   <g fill="#ffe9a8" opacity=".85"><circle cx="180" cy="330" r="5"/><circle cx="470" cy="400" r="5"/></g>
   </svg></div>
-<div class="scene" data-step="8"><div class="art" style="gap:14px">
-    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا رَجُلُ اتَّقِ اللهَ</div>
-    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">معيَّن يُراد به واحد</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">نكرةٌ مقصودة — مبنيٌّ على الضمِّ في محلِّ نصب</div>
-  </div></div>
-<div class="scene" data-step="9"><div class="art" style="gap:14px">
+<div class="scene" data-step="14"><div class="art" style="gap:14px">
     <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا عَبْدَ العَزِيزِ</div>
     <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">أكثر من اسم — مضاف</div>
     <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
   </div></div>
-<div class="scene" data-step="10"><div class="art" style="gap:14px">
-    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا عَبْدَ العَزِيزِ</div>
-    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">أكثر من اسم — مضاف</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
-  </div></div>
-<div class="scene" data-step="11"><div class="art" style="gap:14px">
-    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا رَحِيمًا بالعبادِ</div>
-    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">أكثر من اسم — شبيهٌ بالمضاف</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
-  </div></div>
-<div class="scene" data-step="12"><div class="art" style="gap:16px">
+<div class="scene" data-step="15"><div class="art" style="gap:16px">
     <div style="font-family:var(--quran);font-size:clamp(18px,1.8vw,28px);line-height:2.2;color:#ffeec2;text-align:center">أَخَا الدُّنْيَا أَرَى دُنْيَاكَ أَقْمَى<br>تُبَدِّلُ كُلَّ آنٍ إِهَابًا</div>
     <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(14px,1.3vw,19px);line-height:1.9;text-align:center">«أخا»: منادى منصوبٌ، وعلامةُ نصبه الألفُ؛ لأنه من الأسماء الخمسة</div>
   </div></div>
-<div class="scene" data-step="13"><div class="art" style="gap:14px">
-    <div style="font-family:var(--head);font-weight:700;font-size:clamp(26px,2.7vw,44px);line-height:1.9;color:#ffeec2;text-align:center;white-space:nowrap">يا غافِلًا اذْكُرِ اللهَ</div>
-    <div style="font-family:var(--head);color:#9fc4dd;font-size:15px;text-align:center">نكرةٌ غير مقصودة</div>
-    <div style="font-family:var(--head);color:#39d2c0;font-size:clamp(15px,1.4vw,20px);text-align:center;line-height:1.8">منادى منصوبٌ وعلامةُ نصبه الفتحة</div>
-  </div></div>
-<div class="scene" data-step="14"><div class="art" style="gap:18px">
+<div class="scene" data-step="16"><div class="art" style="gap:18px">
     <div style="font-family:var(--quran);font-size:clamp(26px,2.8vw,46px);line-height:2;color:#ffeec2;text-align:center">﴿يَا أَيُّهَا الرَّسُولُ﴾</div>
     <div style="font-family:var(--quran);font-size:clamp(22px,2.2vw,34px);line-height:2;color:#d9f2ec;text-align:center">﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ﴾</div>
     <div style="font-family:var(--quran);font-size:clamp(22px,2.2vw,34px);line-height:2;color:#d9f2ec;text-align:center">﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾</div>
   </div></div>
-<div class="scene" data-step="15"><div class="art"><div class="map">
+<div class="scene" data-step="17"><div class="art"><div class="map">
     <div class="node"><span class="ic">١</span><span>المنادى اسمٌ بعد حرف نداء<em>وأحرف النداء خمسة</em></span></div>
     <div class="node"><span class="ic">٢</span><span>اسمٌ واحدٌ لمعيَّن<em>مبنيٌّ: ضمٌّ أو ألفٌ أو واو</em></span></div>
     <div class="node"><span class="ic">٣</span><span>ما سوى ذلك<em>معربٌ منصوب: فتحةٌ أو ألفٌ أو ياء</em></span></div>
     <div class="node"><span class="ic">٤</span><span>أي وأية مع «ها»<em>للمقصودة، وبعدها نعتٌ أو عطفُ بيان</em></span></div>
   </div></div></div>
-<div class="scene" data-step="16"><div class="art"><div class="map">
+<div class="scene" data-step="18"><div class="art"><div class="map">
     <div class="node"><span class="ic">١</span><span>المنادى اسمٌ بعد حرف نداء<em>وأحرف النداء خمسة</em></span></div>
     <div class="node"><span class="ic">٢</span><span>اسمٌ واحدٌ لمعيَّن<em>مبنيٌّ: ضمٌّ أو ألفٌ أو واو</em></span></div>
     <div class="node"><span class="ic">٣</span><span>ما سوى ذلك<em>معربٌ منصوب: فتحةٌ أو ألفٌ أو ياء</em></span></div>
@@ -475,10 +504,19 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
       <div class="cap" id="capText">نداء... واسمٌ يقع بعده</div>
     </div>
     <div class="panel">
-      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="badge">النحو — باب المنادى</span><h1>باب المنادى</h1><p class="lead">النداء أسلوبٌ ننادي به من نقصده؛ لنَلفت نظره أو نستدعيه.</p>
-  <p>والاسم الذي يقع بعد حرف النداء يُسمَّى <b>المنادى</b>.</p><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
-<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="badge">التعريف</span><h2>تعريف المنادى</h2><p><b>المنادى</b>: اسمٌ يقع بعد حرف نداء.</p>
-  <p>مثال: «يا مُحَمَّدُ». فـ«محمد» اسمٌ وقع بعد «يا»، فهو منادى.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+      <section class="screen on" id="s0"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الباب</span><span class="badge">مدخل</span><h1><span class="stepnum">١</span>باب المنادى</h1><p class="lead">النداء أسلوبٌ ننادي به من نقصده؛ لنَلفت نظره أو نستدعيه.</p>
+  <p>والاسم الذي يقع بعد حرف النداء يُسمَّى <b>المنادى</b>.</p>
+  <h3>الدرس متقسّم أربعة أقسام</h3>
+  <ul class="idx">
+    <li><b>القسم الأول: مدخل الباب</b> — تعريف المنادى، وأحرف النداء الخمسة، وأمثلتها في الكلام.</li>
+    <li><b>القسم الثاني: مصطلحات الباب</b> — المفرد، والمثنى والجمع، والمعرفة المقصودة، والنكرة المقصودة، والنكرة غير المقصودة، والمضاف، والشبيه بالمضاف.</li>
+    <li><b>القسم الثالث: القسمة والإعراب</b> — نوعا المنادى، وعلامات الإعراب، وأمثلة من القرآن.</li>
+    <li><b>القسم الرابع: الخلاصة والتدريبات</b> — خريطة الباب، ثم تمارين الكتاب.</li>
+  </ul><div class="actions"><button class="btn" data-go="1">ابدأ الدرس ←</button></div></div></div></section>
+<section class="screen" id="s1"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الباب</span><span class="badge">تعريف</span><h2><span class="stepnum">٢</span>تعريف المنادى</h2><h3>التعريف</h3>
+  <p class="def"><b>المنادى</b>: اسمٌ يقع بعد حرف نداء.</p>
+  <h3>مثال</h3>
+  <p>«يا مُحَمَّدُ». فـ«محمد» اسمٌ وقع بعد «يا»، فهو منادى.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">ما المنادى؟</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>اسمٌ يقع بعد حرف نداء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>فعلٌ يقع بعد حرف جر</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>اسمٌ يقع بعد فعل</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>حرفٌ يقع في أول الكلام</span></button>
@@ -486,8 +524,11 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>أحرف النداء ←</button></div></div></div></section>
-<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="badge">أحرف النداء</span><h2>أحرف النداء خمسة</h2><p>أحرف النداء خمسة، وهي: <b>(يا)</b>، و<b>(الهمزة)</b>، و<b>(أيا)</b>، و<b>(أي)</b>، و<b>(هيا)</b>.</p>
-  <p>ومثالها في اسمٍ واحد: «يا مُحَمَّدُ، أَمُحَمَّدُ، أَمُحَمَّدًا، أَيَا مُحَمَّدُ، أَيْ مُحَمَّدُ، هَيَا مُحَمَّدُ».</p>
+<section class="screen" id="s2"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الباب</span><span class="badge">أحرف النداء</span><h2><span class="stepnum">٣</span>أحرف النداء خمسة</h2><h3>الأحرف</h3>
+  <p>أحرف النداء خمسة، وهي: <b>(يا)</b>، و<b>(الهمزة)</b>، و<b>(أيا)</b>، و<b>(أي)</b>، و<b>(هيا)</b>.</p>
+  <h3>مثالها في اسمٍ واحد</h3>
+  <p>«يا مُحَمَّدُ، أَمُحَمَّدُ، أَمُحَمَّدًا، أَيَا مُحَمَّدُ، أَيْ مُحَمَّدُ، هَيَا مُحَمَّدُ».</p>
+  <h3>إعراب «يا»</h3>
   <p>و<b>(يا)</b> حرفُ نداءٍ مبنيٌّ على السكون، لا محلَّ له من الإعراب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">كم عددُ أحرف النداء؟</p>
     <div class="opts">
@@ -504,20 +545,135 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>أمثلتها ←</button></div></div></div></section>
-<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="badge">أمثلة</span><h2>أمثلة الأحرف في الكلام</h2><p><b>(يا):</b> «يا رَبِّ»، و﴿يَا مَرْيَمُ﴾، و﴿يَا يُوسُفُ أَعْرِضْ عَنْ هَذَا﴾، و«يا نَفْسُ تُوبِي قَبْلَ أَنْ لَا تَسْتَطِيعِي أَنْ تَتُوبِي».</p>
-  <p><b>(الهمزة):</b> «أَبَنَيَّ لَا تَجْزَعِي كُلُّ الْأَنَامِ إِلَى ذَهَابِ».</p>
-  <p><b>(أيا):</b> «أَيَا عَجَبًا كَيْفَ يُعْصَى الْإِلَهُ أَمْ كَيْفَ يَجْحَدُهُ الْجَاحِدُ!».</p>
-  <p><b>(أي):</b> «أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي».</p>
-  <p><b>(هيا):</b> «هَيَا أُمَّ عَمْرٍو، هَلْ لَيَ الْيَوْمَ عِنْدَكُمْ»، و«بِفَيَّةِ أَبْصَارِ الْأُشَّاءِ سَبِيلُ».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+<section class="screen" id="s3"><div class="scroller"><div class="inner"><span class="sect">القسم الأول · مدخل الباب</span><span class="badge">أمثلة</span><h2><span class="stepnum">٤</span>أمثلة الأحرف في الكلام</h2><h3>(يا)</h3>
+  <p>«يا رَبِّ»، و﴿يَا مَرْيَمُ﴾، و﴿يَا يُوسُفُ أَعْرِضْ عَنْ هَذَا﴾، و«يا نَفْسُ تُوبِي قَبْلَ أَنْ لَا تَسْتَطِيعِي أَنْ تَتُوبِي».</p>
+  <h3>(الهمزة)</h3>
+  <p>«أَبَنَيَّ لَا تَجْزَعِي كُلُّ الْأَنَامِ إِلَى ذَهَابِ».</p>
+  <h3>(أيا)</h3>
+  <p>«أَيَا عَجَبًا كَيْفَ يُعْصَى الْإِلَهُ أَمْ كَيْفَ يَجْحَدُهُ الْجَاحِدُ!».</p>
+  <h3>(أي)</h3>
+  <p>«أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي».</p>
+  <h3>(هيا)</h3>
+  <p>«هَيَا أُمَّ عَمْرٍو، هَلْ لَيَ الْيَوْمَ عِنْدَكُمْ»، و«بِفَيَّةِ أَبْصَارِ الْأُشَّاءِ سَبِيلُ».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">في قوله: «أَيْ رَبِّ اغْفِرْ لِي ذَنْبِي» حرفُ النداء هو:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>أي</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>يا</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>هيا</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>أيا</span></button>
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="actions"><button class="btn hidden" data-next>نوعا المنادى ←</button></div></div></div></section>
-<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="badge">التقسيم</span><h2>نوعا المنادى</h2><p><b>النوع الأول:</b> ما كان اسمًا واحدًا يدلُّ على معيَّن، فهو يُبنى على ما يُرفع به.</p>
-  <p><b>النوع الثاني:</b> ما سوى ذلك، وهو معربٌ منصوب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+  </div><div class="actions"><button class="btn hidden" data-next>مصطلحات الباب ←</button></div></div></div></section>
+<section class="screen" id="t1"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ١</span><h2><span class="stepnum">٥</span>المنادى المفرد</h2><h3>التعريف</h3>
+  <p class="def"><b>المفرد</b> هنا: الاسمُ الواحدُ الذي ليس مضافًا ولا شبيهًا بالمضاف.</p>
+  <h3>مثال من الدرس</h3>
+  <p>«يا مُحَمَّدُ»، «يا غَفَّارُ»، «يا اللهُ».</p>
+  <h3>الإعراب</h3>
+  <p>منادى مبنيٌّ على الضمِّ في محلِّ نصب.</p>
+  <h3>ومنه</h3>
+  <p>«يا حاجُّ تَفَضَّلْ»، «يا طالبُ انتبه».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا حاجُّ تَفَضَّلْ» — علامةُ بناء المنادى هنا:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الضمُّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الواو</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صحيح</h3><p>المنادى المفرد يُبنى على الضمِّ في محلِّ نصب.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>المثنى والجمع ←</button></div></div></div></section>
+<section class="screen" id="t2"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٢</span><h2><span class="stepnum">٦</span>المثنى والجمع</h2><h3>المثنى</h3>
+  <p>«يا مُحَمَّدَانِ تَعَالَى»، «يا رَجُلَانِ اتَّقِيَا اللهَ» — منادى مبنيٌّ على الألف في محلِّ نصب.</p>
+  <h3>الجمع</h3>
+  <p>«يا مُحَمَّدُونَ»، «يا مسلمون اتَّحِدُوا» — منادى مبنيٌّ على الواو في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الناس، وهم المسلمون.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا مسلمون اتَّحِدُوا» — المنادى مبنيٌّ على:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الواو في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الفتحة في محلِّ نصب</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>المعرفة المقصودة ←</button></div></div></div></section>
+<section class="screen" id="t3"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٣</span><h2><span class="stepnum">٧</span>المعرفة المقصودة</h2><h3>التعريف</h3>
+  <p class="def"><b>المعرفة المقصودة</b>: منادى معروفٌ بعينه؛ عَلَمٌ أو اسمٌ معرَّف، تنادي واحدًا بعينه.</p>
+  <h3>مثال من الدرس</h3>
+  <p>المنادى المعيَّن يشمل <b>المعرفة المقصودة</b>، مثل: «يا مُحَمَّدُ»، ومنها <b>العلم المفرد</b>: «يا زَيْدُ»، «يا هِنْدُ».</p>
+  <h3>الإعراب</h3>
+  <p>منادى مبنيٌّ على الضمِّ في محلِّ نصب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا مُحَمَّدُ» — المنادى هنا:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>معرفةٌ مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نكرةٌ مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>نكرةٌ غير مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضاف</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>النكرة المقصودة ←</button></div></div></div></section>
+<section class="screen" id="t4"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٤</span><h2><span class="stepnum">٨</span>النكرة المقصودة</h2><h3>التعريف</h3>
+  <p class="def"><b>النكرة المقصودة</b>: نكرةٌ يُراد بها معيَّن، مثل: «يا رَجُلُ اتَّقِ اللهَ»، أي لرجلٍ بعينه.</p>
+  <h3>مثال من الدرس</h3>
+  <p>ويشمل <b>النكرة المقصودة</b> التي يُراد بها معيَّن، مثل: «يا رَجُلُ اتَّقِ اللهَ»، أي لرجلٍ بعينه.</p>
+  <h3>الإعراب</h3>
+  <p>منادى مبنيٌّ على الضمِّ في محلِّ نصب؛ لأنها تُعرب إعراب النوع الأول.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا رَجُلُ اتَّقِ اللهَ» — نوعُ المنادى:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نكرةٌ مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نكرةٌ غير مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضاف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>شبيهٌ بالمضاف</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صحيح</h3><p>النكرة المقصودة يُراد بها معيَّن، فتُعرب إعراب النوع الأول: مبنيٌّ على الضمِّ في محلِّ نصب.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>النكرة غير المقصودة ←</button></div></div></div></section>
+<section class="screen" id="t5"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٥</span><h2><span class="stepnum">٩</span>النكرة غير المقصودة</h2><h3>التعريف</h3>
+  <p class="def"><b>النكرة غير المقصودة</b>: نكرةٌ لا تُراد بها واحدٌ بعينه، بل أيُّ واحدٍ يدخل تحت النداء.</p>
+  <h3>أمثلة من الدرس</h3>
+  <p><b>ب- ما كان غير معيَّن:</b> «يا غافِلًا اذْكُرِ اللهَ»، «يا حاجًّا احفظ حَجَّك»، «يا طالبًا اجتهد في دروسك».</p>
+  <h3>الإعراب</h3>
+  <p>منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
+  <h3>ومن الشعر</h3>
+  <div class="ayah">يا طَالِبًا حَقًّا بِذِلَّةِ نَفْسِهِ<br>الذُّلُّ لَيْسَ يَدُلُّ الْمَقْدُورَا</div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">الفرقُ بين «يا طالبُ» و«يا طالبًا»:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الأول نكرةٌ مقصودة تُبنى، والثاني نكرةٌ غير مقصودة تُنصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الأول منصوبٌ والثاني مبنيٌّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لا فرق بينهما في الإعراب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الأول مضاف والثاني شبيهٌ بالمضاف</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    <div class="reveal" hidden><h3>صحيح</h3><p>«يا طالبُ» لطالبٍ معيَّن فنُبني على الضم. و«يا طالبًا» لغير معيَّن فنُعرب منصوبًا بالفتحة.</p></div>
+  </div><div class="actions"><button class="btn hidden" data-next>المضاف ←</button></div></div></div></section>
+<section class="screen" id="t6"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٦</span><h2><span class="stepnum">١٠</span>المضاف (ما كان أكثر من اسم)</h2><h3>التعريف</h3>
+  <p class="def"><b>المضاف</b>: منادى اتصل به ما يتمّمه، فصار أكثرَ من اسمٍ واحد.</p>
+  <h3>أمثلة من الدرس</h3>
+  <p><b>أ- ما كان أكثر من اسم:</b> «يا عَبْدَ العَزِيزِ اطْلُبِ العِلْمَ»، «يا غَفَّارَ الذُّنُوبِ»، «يا عَبْدَ اللهِ».</p>
+  <h3>الإعراب</h3>
+  <p>منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
+  <h3>السبب</h3>
+  <p>«عبد العزيز» و«غفار الذنوب» و«عبد الله» مضافٌ ومضافٌ إليه، فصار المنادى أكثرَ من اسم.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا عَبْدَ العَزِيزِ» — إعرابُ المنادى:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>منادى مبنيٌّ على الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضافٌ إليه مجرور</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>الشبيه بالمضاف ←</button></div></div></div></section>
+<section class="screen" id="t7"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">مصطلح ٧</span><h2><span class="stepnum">١١</span>الشبيه بالمضاف</h2><h3>التعريف</h3>
+  <p class="def"><b>الشبيه بالمضاف</b>: اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيصير المنادى أكثرَ من اسم.</p>
+  <h3>أمثلة من الدرس</h3>
+  <p>مثل: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا أباه»، «يا محمودًا فعلُه»، «يا غَفَّارًا للذُّنُوبِ»، «يا كريمًا خلقُه»، «يا مَكْرُمًا للطلاب».</p>
+  <h3>الإعراب</h3>
+  <p>منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+    <p class="qt">«يا رَحِيمًا بالعبادِ» — إعرابُ المنادى:</p>
+    <div class="opts">
+      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضافٌ إليه مجرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>نعتٌ مرفوع</span></button>
+    </div>
+    <div class="fb" hidden></div>
+    
+  </div><div class="actions"><button class="btn hidden" data-next>مفرد ولا جملة؟ ←</button></div></div></div></section>
+<section class="screen" id="t8"><div class="scroller"><div class="inner"><span class="sect">القسم الثاني · مصطلحات الباب</span><span class="badge">تنبيه</span><h2><span class="stepnum">١٢</span>«مفرد» ولا «جملة»؟</h2><h3>قسمة الكتاب</h3>
+  <p>قسمة المنادى في هذا الباب نوعان لا ثالث لهما: <b>ما كان اسمًا واحدًا يدلُّ على معيَّن</b>، و<b>ما سوى ذلك</b>.</p>
+  <p>فداخلٌ في النوع الأول: المفرد، والمثنى، والجمع؛ لأنها أسماءٌ مفردةٌ في باب النداء، أي ليست مضافةً ولا شبيهةً بالمضاف.</p>
+  <h3>وأين «الجملة»؟</h3>
+  <p>ليس في هذا الباب نوعٌ اسمه «منادى جملة». والجملة إنما تأتي <b>بعد</b> المنادى، وتُسمَّى جواب النداء، مثل: «يا عَبْدَ العَزِيزِ اطْلُبِ العِلْمَ»، فـ«اطلبِ العلمَ» جوابُ النداء.</p>
+  <h3>خلاصة الفرق</h3>
+  <ul class="idx">
+    <li><b>مفرد:</b> اسمٌ واحدٌ ليس مضافًا ولا شبيهًا به.</li>
+    <li><b>مضاف:</b> اسمٌ بعده مضافٌ إليه.</li>
+    <li><b>شبيه بالمضاف:</b> اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير الإضافة.</li>
+  </ul><div class="actions"><button class="btn hidden" data-next>نوعا المنادى ←</button></div></div></div></section>
+<section class="screen" id="s4"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · القسمة والإعراب</span><span class="badge">القسمة</span><h2><span class="stepnum">١٣</span>نوعا المنادى</h2><h3>النوع الأول</h3>
+  <p><b>النوع الأول:</b> ما كان اسمًا واحدًا يدلُّ على معيَّن، فهو يُبنى على ما يُرفع به.</p>
+  <h3>النوع الثاني</h3>
+  <p><b>النوع الثاني:</b> ما سوى ذلك، وهو معربٌ منصوب.</p>
+  <h3>ومِمَّ يتكوّن النوع الثاني؟</h3>
+  <p>والنوع الثاني يشمل ثلاثة: <b>الاسم المضاف</b>، و<b>الشبيه بالمضاف</b>، و<b>النكرة غير المقصودة</b>.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">المنادى في «يا مُحَمَّدُ» يُعرب:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى مبنيٌّ على الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مبتدأٌ مرفوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>فاعلٌ مرفوع</span></button>
@@ -533,76 +689,34 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="mprog">٠ من ٢</div>
     <div class="fb" hidden></div>
     
-  </div><div class="actions"><button class="btn hidden" data-next>النوع الأول ←</button></div></div></div></section>
-<section class="screen" id="s5"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المفرد</h2><p><b>المفرد:</b> «يا مُحَمَّدُ»، «يا غَفَّارُ»، «يا اللهُ».</p>
-  <p>الإعراب: منادى مبنيٌّ على الضمِّ في محلِّ نصب.</p>
-  <p>ومنه: «يا حاجُّ تَفَضَّلْ»، «يا طالبُ انتبه».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">«يا حاجُّ تَفَضَّلْ» — علامةُ بناء المنادى هنا:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الضمُّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الواو</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صحيح</h3><p>المنادى المفرد يُبنى على الضمِّ في محلِّ نصب.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>المثنى والجمع ←</button></div></div></div></section>
-<section class="screen" id="s6"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المثنى والجمع</h2><p><b>المثنى:</b> «يا مُحَمَّدَانِ تَعَالَى»، «يا رَجُلَانِ اتَّقِيَا اللهَ» — منادى مبنيٌّ على الألف في محلِّ نصب.</p>
-  <p><b>الجمع:</b> «يا مُحَمَّدُونَ»، «يا مسلمون اتَّحِدُوا» — منادى مبنيٌّ على الواو في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الناس، وهم المسلمون.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">«يا مسلمون اتَّحِدُوا» — المنادى مبنيٌّ على:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الواو في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الفتحة في محلِّ نصب</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    
   </div><div class="actions"><button class="btn hidden" data-next>مثال من القرآن ←</button></div></div></div></section>
-<section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="badge">من القرآن</span><h2>﴿يَا جِبَالُ أَوِّبِي مَعَهُ﴾</h2><div class="ayah">﴿يَا جِبَالُ أَوِّبِي مَعَهُ وَالطَّيْرَ﴾<span class="src">سبأ: ١٠</span></div>
+<section class="screen" id="s7"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · القسمة والإعراب</span><span class="badge">من القرآن</span><h2><span class="stepnum">١٤</span>﴿يَا جِبَالُ أَوِّبِي مَعَهُ﴾</h2><div class="ayah">﴿يَا جِبَالُ أَوِّبِي مَعَهُ وَالطَّيْرَ﴾<span class="src">سبأ: ١٠</span></div>
+  <h3>الإعراب</h3>
   <p>«جبالُ»: منادى مبنيٌّ على الضمة في محلِّ نصب؛ والمنادى هنا مجموعةٌ معيَّنة من الجمادات، وهي الجبال.</p>
-  <p>ومثله: «يا طُلَّابُ اختبارُكم غدًا» — منادى مبنيٌّ على الضمة في محلِّ نصب، والمراد مجموعةٌ معيَّنة من الطلاب المخاطَبين.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+  <h3>ومثله</h3>
+  <p>«يا طُلَّابُ اختبارُكم غدًا» — منادى مبنيٌّ على الضمة في محلِّ نصب، والمراد مجموعةٌ معيَّنة من الطلاب المخاطَبين.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">إعراب «جبالُ» في الآية:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى مبنيٌّ على الضمِّ في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>فاعلٌ مرفوع</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مفعولٌ به منصوب</span></button>
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="actions"><button class="btn hidden" data-next>المعرفة والنكرة ←</button></div></div></div></section>
-<section class="screen" id="s8"><div class="scroller"><div class="inner"><span class="badge">النوع الأول</span><h2>المعرفة المقصودة والنكرة المقصودة</h2><p>المنادى المعيَّن يشمل <b>المعرفة المقصودة</b>، مثل: «يا مُحَمَّدُ»، ومنها <b>العلم المفرد</b>: «يا زَيْدُ»، «يا هِنْدُ».</p>
-  <p>ويشمل <b>النكرة المقصودة</b> التي يُراد بها معيَّن، مثل: «يا رَجُلُ اتَّقِ اللهَ»، أي لرجلٍ بعينه.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">«يا رَجُلُ اتَّقِ اللهَ» — نوعُ المنادى:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>نكرةٌ مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>نكرةٌ غير مقصودة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضاف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>شبيهٌ بالمضاف</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صحيح</h3><p>النكرة المقصودة يُراد بها معيَّن، فتُعرب إعراب النوع الأول: مبنيٌّ على الضمِّ في محلِّ نصب.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>النوع الثاني ←</button></div></div></div></section>
-<section class="screen" id="s9"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>ما كان أكثر من اسم</h2><p><b>أ- ما كان أكثر من اسم:</b> «يا عَبْدَ العَزِيزِ اطْلُبِ العِلْمَ»، «يا غَفَّارَ الذُّنُوبِ»، «يا عَبْدَ اللهِ».</p>
-  <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
-  <p>والسبب: «عبد العزيز» و«غفار الذنوب» و«عبد الله» مضافٌ ومضافٌ إليه، فصار المنادى أكثرَ من اسم.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">«يا عَبْدَ العَزِيزِ» — إعرابُ المنادى:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>منادى مبنيٌّ على الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مضافٌ إليه مجرور</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    
-  </div><div class="actions"><button class="btn hidden" data-next>أمثلة أخرى ←</button></div></div></div></section>
-<section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>أمثلة على المنادى المنصوب</h2><p>«يا حارِسَ المدرسةِ»، «يا عُمَّالَ المصنعِ» — منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
+  </div><div class="actions"><button class="btn hidden" data-next>أمثلة المنادى المنصوب ←</button></div></div></div></section>
+<section class="screen" id="s10"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · القسمة والإعراب</span><span class="badge">أمثلة</span><h2><span class="stepnum">١٥</span>أمثلة على المنادى المنصوب</h2><h3>منصوبٌ بالفتحة</h3>
+  <p>«يا حارِسَ المدرسةِ»، «يا عُمَّالَ المصنعِ» — منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
+  <h3>منصوبٌ بالياء</h3>
   <p>«يا صديقِي أخِي»، «يا مهندِسِي الشركةِ» — منادى منصوبٌ، وعلامةُ نصبه الياء.</p>
-  <p>ومنه: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا للطلاب».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+  <h3>ومنه</h3>
+  <p>«يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا للطلاب».</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا صديقِي أخِي» — علامةُ نصب المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الياء</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>الألف</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الضمُّ</span></button>
     </div>
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>صحيح</h3><p>«صديقي» منادى منصوبٌ، وعلامةُ نصبه الياءُ؛ لأنه مضافٌ إلى ياء المتكلم.</p></div>
-  </div><div class="actions"><button class="btn hidden" data-next>الشبيه بالمضاف ←</button></div></div></div></section>
-<section class="screen" id="s10b"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>الشبيه بالمضاف</h2><p><b>الشبيه بالمضاف:</b> اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيصير المنادى أكثرَ من اسم.</p>
-  <p>مثل: «يا رَحِيمًا بالعبادِ»، «يا مَكْرُمًا أباه»، «يا محمودًا فعلُه»، «يا غَفَّارًا للذُّنُوبِ»، «يا كريمًا خلقُه»، «يا مَكْرُمًا للطلاب».</p>
-  <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">«يا رَحِيمًا بالعبادِ» — إعرابُ المنادى:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>منادى منصوبٌ وعلامةُ نصبه الفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منادى مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مضافٌ إليه مجرور</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>نعتٌ مرفوع</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    
   </div><div class="actions"><button class="btn hidden" data-next>الأسماء الخمسة ←</button></div></div></div></section>
-<section class="screen" id="s11"><div class="scroller"><div class="inner"><span class="badge">الأسماء الخمسة</span><h2>«أَخَا الدُّنْيَا»</h2><div class="ayah">أَخَا الدُّنْيَا أَرَى دُنْيَاكَ أَقْمَى<br>تُبَدِّلُ كُلَّ آنٍ إِهَابًا</div>
+<section class="screen" id="s11"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · القسمة والإعراب</span><span class="badge">الأسماء الخمسة</span><h2><span class="stepnum">١٦</span>«أَخَا الدُّنْيَا»</h2><div class="ayah">أَخَا الدُّنْيَا أَرَى دُنْيَاكَ أَقْمَى<br>تُبَدِّلُ كُلَّ آنٍ إِهَابًا</div>
+  <h3>الإعراب</h3>
   <p>«أخا»: منادى منصوبٌ، وعلامةُ نصبه الألفُ؛ لأنه من الأسماء الخمسة.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«أَخَا» في البيت السابق منصوبٌ وعلامةُ نصبه:</p>
     <div class="opts">
@@ -610,28 +724,11 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     </div>
     <div class="fb" hidden></div>
     
-  </div><div class="actions"><button class="btn hidden" data-next>غير المعيَّن ←</button></div></div></div></section>
-<section class="screen" id="s12"><div class="scroller"><div class="inner"><span class="badge">النوع الثاني</span><h2>ما كان غير معيَّن</h2><p>والنوع الثاني يشمل ثلاثة: <b>الاسم المضاف</b>، و<b>الشبيه بالمضاف</b>، و<b>النكرة غير المقصودة</b>.</p>
-  <p><b>ب- ما كان غير معيَّن:</b> «يا غافِلًا اذْكُرِ اللهَ»، «يا حاجًّا احفظ حَجَّك»، «يا طالبًا اجتهد في دروسك».</p>
-  <p>الإعراب: منادى منصوبٌ، وعلامةُ نصبه الفتحة.</p>
-  <div class="ayah">يا طَالِبًا حَقًّا بِذِلَّةِ نَفْسِهِ<br>الذُّلُّ لَيْسَ يَدُلُّ الْمَقْدُورَا</div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
-    <p class="qt">الفرقُ بين «يا طالبُ» و«يا طالبًا»:</p>
-    <div class="opts">
-      <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>الأول نكرةٌ مقصودة تُبنى، والثاني نكرةٌ غير مقصودة تُنصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>الأول منصوبٌ والثاني مبنيٌّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>لا فرق بينهما في الإعراب</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>الأول مضاف والثاني شبيهٌ بالمضاف</span></button>
-    </div>
-    <div class="fb" hidden></div>
-    <div class="reveal" hidden><h3>صحيح</h3><p>«يا طالبُ» لطالبٍ معيَّن فنُبني على الضم. و«يا طالبًا» لغير معيَّن فنُعرب منصوبًا بالفتحة.</p></div>
-  </div><div class="quiz qorder" data-quiz data-type="order" data-fb="ترتيب صحيح ✓">
-    <p class="qt">رتّب أنواع النوع الثاني الثلاثة كما في الكتاب.</p>
-    <div class="orderlist" data-order>
-      <button class="chip" type="button" data-correct="0"><span class="grip" aria-hidden="true">⠿</span><span class="ct">الاسم المضاف</span></button><button class="chip" type="button" data-correct="1"><span class="grip" aria-hidden="true">⠿</span><span class="ct">الشبيه بالمضاف</span></button><button class="chip" type="button" data-correct="2"><span class="grip" aria-hidden="true">⠿</span><span class="ct">النكرة غير المقصودة</span></button>
-    </div>
-    <div class="actions"><button class="btn teal" type="button" data-check-order>تحقق من الترتيب</button></div>
-    <div class="fb" hidden></div>
-    
-  </div><div class="actions"><button class="btn hidden" data-next>تنبيه: أي وأية ←</button></div></div></div></section>
-<section class="screen" id="s13"><div class="scroller"><div class="inner"><span class="badge">تنبيه</span><h2>نداء «أي» و«أية»</h2><p>نداء <b>(أي)</b> و<b>(أية)</b> داخلٌ في نداء النكرة المقصودة، فيُبنيان على الضم، و«ها» معهما حرفُ تنبيه.</p>
+  </div><div class="actions"><button class="btn hidden" data-next>نداء «أي» و«أية» ←</button></div></div></div></section>
+<section class="screen" id="s13"><div class="scroller"><div class="inner"><span class="sect">القسم الثالث · القسمة والإعراب</span><span class="badge">تنبيه</span><h2><span class="stepnum">١٧</span>نداء «أي» و«أية»</h2><h3>الحكم</h3>
+  <p>نداء <b>(أي)</b> و<b>(أية)</b> داخلٌ في نداء النكرة المقصودة، فيُبنيان على الضم، و«ها» معهما حرفُ تنبيه.</p>
   <p>والاسم بعدهما <b>نعتٌ</b> إن كان مشتقًّا، و<b>عطفُ بيان</b> إن كان جامدًا.</p>
+  <h3>أمثلة من القرآن</h3>
   <div class="ayah">﴿يَا أَيُّهَا الرَّسُولُ﴾ (المائدة: ٤١، ٦٧) — ﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ﴾ (البقرة: ٢١) — ﴿يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ﴾ (الفجر: ٢٧)</div><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">في ﴿يَا أَيُّهَا النَّاسُ﴾: «الناسُ» تُعرب:</p>
     <div class="opts">
@@ -640,7 +737,8 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     <div class="reveal" hidden><h3>صحيح</h3><p>«الناس» جامدٌ، فيكون عطفَ بيانٍ على «أي» المبنية على الضم. ومثله ﴿يَا أَيُّهَا الرَّسُولُ﴾ فـ«الرسول» جامدٌ، فيكون عطفَ بيانٍ مرفوعًا. وإن كان الاسم بعدهما مشتقًّا فهو نعتٌ مرفوع.</p></div>
   </div><div class="actions"><button class="btn hidden" data-next>الخلاصة ←</button></div></div></div></section>
-<section class="screen" id="s14"><div class="scroller"><div class="inner"><span class="badge">الخلاصة</span><h2>خريطة الباب</h2><p>المنادى اسمٌ بعد حرف نداء. فإن كان اسمًا واحدًا لمعيَّن فهو مبنيٌّ على ما يُرفع به في محلِّ نصب. وما سوى ذلك معربٌ منصوب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
+<section class="screen" id="s14"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة والتدريبات</span><span class="badge">الخلاصة</span><h2><span class="stepnum">١٨</span>خريطة الباب</h2><h3>خلاصة</h3>
+  <p>المنادى اسمٌ بعد حرف نداء. فإن كان اسمًا واحدًا لمعيَّن فهو مبنيٌّ على ما يُرفع به في محلِّ نصب. وما سوى ذلك معربٌ منصوب.</p><div class="quiz" data-quiz data-type="mcq" data-fb="إجابة صحيحة ✓">
     <p class="qt">«يا مُحَمَّدَانِ» — إعرابُ المنادى:</p>
     <div class="opts">
       <button class="opt" type="button" data-ok="1"><span class="k">A</span><span>مبنيٌّ على الألف في محلِّ نصب</span></button><button class="opt" type="button" data-ok="0"><span class="k">B</span><span>منصوبٌ بالفتحة</span></button><button class="opt" type="button" data-ok="0"><span class="k">C</span><span>مبنيٌّ على الضمِّ</span></button><button class="opt" type="button" data-ok="0"><span class="k">D</span><span>مرفوعٌ بالواو</span></button>
@@ -664,7 +762,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <div class="fb" hidden></div>
     
   </div><div class="actions"><button class="btn hidden" data-next>تمارين الكتاب ←</button></div></div></div></section>
-<section class="screen" id="s15"><div class="scroller"><div class="inner"><span class="badge">تمارين</span><h2>تمارين على المنادى</h2><h3>١) استخرج المنادى، وبيِّن نوعه، وأعربه</h3>
+<section class="screen" id="s15"><div class="scroller"><div class="inner"><span class="sect">القسم الرابع · الخلاصة والتدريبات</span><span class="badge">تمارين</span><h2><span class="stepnum">١٩</span>تمارين على المنادى</h2><h3>١) استخرج المنادى، وبيِّن نوعه، وأعربه</h3>
   <p>﴿قِيلَ يَا نُوحُ اهْبِطْ بِسَلَامٍ﴾ (هود: ٤٨).</p>
   <p>﴿يَا صَاحِبَيِ السِّجْنِ أَأَرْبَابٌ مُتَفَرِّقُونَ خَيْرٌ أَمِ اللَّهُ الْوَاحِدُ الْقَهَّارُ﴾ (يوسف: ٣٩).</p>
   <p>«يا غافِلًا وله في الدهر موعظةٌ ... إنْ كُنْتَ فِي سِنَةٍ فَالدَّهْرُ يَقْظَانُ».</p>
@@ -680,7 +778,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   </main>
 </div>
 <script>
-window.STEPS = [{"guide":"أنا «سراج». هذا الدرس في باب المنادى: ما هو، وما أحرف النداء، وما نوعاه، وكيف نُعرب كلَّ نوع.","caption":"نداء... واسمٌ يقع بعده"},{"guide":"التعريف قصير، لكنه مفتاح الباب كله.","caption":"المنادى: اسمٌ يقع بعد حرف نداء"},{"guide":"خمسة أحرف، وكلها تؤدي المعنى نفسه. احفظها بالترتيب.","caption":"يا — الهمزة — أيا — أي — هيا"},{"guide":"شاهد كل حرف في مثالٍ حقيقي.","caption":"من القرآن والشعر"},{"guide":"كل المنادى في العربية لا يخرج عن هذين النوعين.","caption":"قسمان: مبنيٌّ، ومعربٌ منصوب"},{"guide":"لاحظ: الاسم مفردٌ ومعيَّن، فبُني على الضم.","caption":"يا مُحَمَّدُ"},{"guide":"المثنى يُبنى على الألف، والجمع على الواو.","caption":"يا مُحَمَّدَانِ — يا مُحَمَّدُونَ"},{"guide":"انظر إلى الآية، ثم إلى إعرابها.","caption":"مجموعةٌ معيَّنة من الجمادات"},{"guide":"المنادى المعيَّن يشمل المعرفةَ المقصودة والنكرةَ المقصودة.","caption":"يا رَجُلُ اتَّقِ اللهَ"},{"guide":"هنا المنادى مضافٌ إلى غيره، فيُعرب منصوبًا.","caption":"يا عَبْدَ العَزِيزِ"},{"guide":"كل هذه الأمثلة منصوبة: بالفتحة في أكثرها، وبالياء في المضاف إلى ياء المتكلم.","caption":"مضافٌ إلى اسم"},{"guide":"اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيُنصب.","caption":"يا رَحِيمًا بالعبادِ"},{"guide":"إذا كان المنادى من الأسماء الخمسة، فنصبه بالألف.","caption":"منادى منصوبٌ بالألف"},{"guide":"النكرة غير المقصودة تُعرب منصوبةً.","caption":"يا غافِلًا اذْكُرِ اللهَ"},{"guide":"«أي» و«أية» داخلان في نداء النكرة المقصودة.","caption":"يا أيها الرسول — يا أيها الناس"},{"guide":"راجع الخريطة، ثم اختبر نفسك.","caption":"أربع نقاط تجمع الدرس"},{"guide":"هذه تمارين الباب كما وردت في الكتاب. اقرأها وتدرَّب على الإعراب.","caption":"من كتاب شرح النحو الصغير"}];
+window.STEPS = [{"guide":"أنا «سراج». هذا الدرس في باب المنادى: ما هو، وما أحرف النداء، وما نوعاه، وكيف نُعرب كلَّ نوع.","caption":"نداء... واسمٌ يقع بعده"},{"guide":"التعريف قصير، لكنه مفتاح الباب كله.","caption":"المنادى: اسمٌ يقع بعد حرف نداء"},{"guide":"خمسة أحرف، وكلها تؤدي المعنى نفسه. احفظها بالترتيب.","caption":"يا — الهمزة — أيا — أي — هيا"},{"guide":"شاهد كل حرف في مثالٍ حقيقي.","caption":"من القرآن والشعر"},{"guide":"المفرد هنا: الاسم الواحد الذي ليس مضافًا ولا شبيهًا بالمضاف.","caption":"يا مُحَمَّدُ"},{"guide":"المثنى يُبنى على الألف، والجمع على الواو.","caption":"يا مُحَمَّدَانِ — يا مُحَمَّدُونَ"},{"guide":"المعرفة المقصودة: اسمٌ معروفٌ بعينه تناديه.","caption":"يا مُحَمَّدُ — يا زَيْدُ"},{"guide":"نكرة، لكنها تُراد لواحدٍ بعينه، فتُعرب إعراب النوع الأول.","caption":"يا رَجُلُ اتَّقِ اللهَ"},{"guide":"نكرةٌ لا تُراد بها واحدٌ بعينه، فتُنصب.","caption":"يا غافِلًا اذْكُرِ اللهَ"},{"guide":"المنادى المضاف: أكثرُ من اسمٍ، فيُعرب منصوبًا.","caption":"يا عَبْدَ العَزِيزِ"},{"guide":"اسمٌ أُجمِلَ بكلمةٍ أو أكثر بغير طريق الإضافة، فيُنصب.","caption":"يا رَحِيمًا بالعبادِ"},{"guide":"«المفرد» هنا ليس ضدَّ «الجملة»؛ معناه: ليس مضافًا ولا شبيهًا بالمضاف.","caption":"المصطلح على ما في الكتاب"},{"guide":"كل المنادى في العربية لا يخرج عن هذين النوعين.","caption":"قسمان: مبنيٌّ، ومعربٌ منصوب"},{"guide":"انظر إلى الآية، ثم إلى إعرابها.","caption":"مجموعةٌ معيَّنة من الجمادات"},{"guide":"كل هذه الأمثلة منصوبة: بالفتحة في أكثرها، وبالياء في المضاف إلى ياء المتكلم.","caption":"مضافٌ إلى اسم"},{"guide":"إذا كان المنادى من الأسماء الخمسة، فنصبه بالألف.","caption":"منادى منصوبٌ بالألف"},{"guide":"«أي» و«أية» داخلان في نداء النكرة المقصودة.","caption":"يا أيها الرسول — يا أيها الناس"},{"guide":"راجع الخريطة، ثم اختبر نفسك.","caption":"أربع نقاط تجمع الدرس"},{"guide":"هذه تمارين الباب كما وردت في الكتاب. اقرأها وتدرَّب على الإعراب.","caption":"من كتاب شرح النحو الصغير"}];
 window.MAX_STARS = 20;
 window.LESSON_SLUG = "munada";
 </script>
