@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08131f">
-<meta name="description" content="رحلة استنتاج لدرس من أسماء الله الحسنى — التربية الدينية الإسلامية، الصف الأول الإعدادي.">
-<title>من أسماء الله الحسنى — رحلة استنتاج</title>
+<title>من أسماء الله الحسنى (المغيث) — التربية الدينية الإسلامية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -60,7 +59,7 @@ body::before{ /* نجوم الخلفية */
   backdrop-filter:blur(9px);
   flex:0 0 auto; z-index:6;
 }
-.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;font-family:var(--head);font-weight:800;
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;font-family:var(--head);font-weight:800;
   font-size:clamp(15px,1.15vw,19px);letter-spacing:.2px;white-space:nowrap}
 .brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand .mark{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
@@ -294,16 +293,17 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
 .foot{display:block}
 
 </style>
+
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><span class="mark">&#10022;</span><span>من أسماء الله الحسنى</span></div>
+    <a class="brand" href="../" title="رجوع لدروس الوحدة الأولى"><span class="mark">&#10022;</span><span>من أسماء الله الحسنى</span></a>
     <div class="track">
       <div class="seg" id="seg"></div>
-      <div class="counter" id="counter">خطوة ١ من ٩</div>
+      <div class="counter" id="counter">خطوة ١ من 9</div>
     </div>
-    <div class="stars" id="stars"><span class="ic">★</span><b id="starCount">٠</b></div>
+    <div class="stars" id="stars" dir="ltr" title="النجوم اللي جمعتها"><span class="ic">★</span><b id="starCount">0</b></div>
     <div class="navbtns">
       <button class="iconbtn" id="prev" aria-label="السابق" type="button">‹</button>
       <button class="iconbtn" id="next" aria-label="التالي" type="button">›</button>
@@ -657,7 +657,7 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
   <div class="node"><span class="ic">🐋</span><span>يونس في بطن الحوت<em>نداء في الظلمة... والله استجاب</em></span></div>
   <div class="node"><span class="ic">🔥</span><span>إبراهيم في النار<em>بردًا وسلامًا بأمر الله</em></span></div>
   <div class="node"><span class="ic">⚔</span><span>المسلمون في بدر<em>ألف من الملائكة مُردفين</em></span></div>
-  <div class="node"><span class="ic">🌅</span><span>دعاء الصباح والمساء<em>استغاثة في كل شأن</em></span></div>
+  <div class="node"><span class="ic">🌅</span><span>دعاء الصباح والمساء<em>استغثاة في كل شأن</em></span></div>
 </div></div></div>
 <div class="scene" data-step="7"><div class="halo-art"><div class="rings"></div><div class="rings"></div><div class="rings"></div>
   <div class="rays"></div>
@@ -667,20 +667,10 @@ textarea.txt{min-height:96px;resize:vertical;line-height:1.8}
     <p class="sub" style="font-family:var(--head);font-weight:600;color:#dbe9f6;margin:0">من أسماء الله الحسنى التي تفيض بالرحمة واللطف</p>
   </div></div></div>
 <div class="scene" data-step="8"><div class="chart-art"><svg viewBox="0 0 600 600" role="img" aria-label="خريطة نجوم تربط بين المشاهد الخمسة">
-  <g stroke="rgba(244,193,75,.45)" stroke-width="2" fill="none" stroke-dasharray="6 7">
-    <path d="M120 420 L210 300 L330 350 L420 200 L500 260"/>
-  </g>
-  <g fill="#ffd97a">
-    <circle cx="120" cy="420" r="9"/><circle cx="210" cy="300" r="7"/><circle cx="330" cy="350" r="8"/>
-    <circle cx="420" cy="200" r="7"/><circle cx="500" cy="260" r="9"/>
-  </g>
-  <g fill="rgba(255,217,122,.18)">
-    <circle cx="120" cy="420" r="24"/><circle cx="330" cy="350" r="22"/><circle cx="500" cy="260" r="24"/>
-  </g>
-  <g font-family="Tajawal,sans-serif" font-size="20" fill="#dbe9f6" text-anchor="middle">
-    <text x="120" y="470">الجُبّ</text><text x="210" y="270">الحوت</text><text x="330" y="400">النار</text>
-    <text x="420" y="170">بدر</text><text x="500" y="310">الدعاء</text>
-  </g>
+  <g stroke="rgba(244,193,75,.45)" stroke-width="2" fill="none" stroke-dasharray="6 7"><path d="M120 420 L210 300 L330 350 L420 200 L500 260"/></g>
+  <g fill="#ffd97a"><circle cx="120" cy="420" r="9"/><circle cx="210" cy="300" r="7"/><circle cx="330" cy="350" r="8"/><circle cx="420" cy="200" r="7"/><circle cx="500" cy="260" r="9"/></g>
+  <g fill="rgba(255,217,122,.18)"><circle cx="120" cy="420" r="24"/><circle cx="330" cy="350" r="22"/><circle cx="500" cy="260" r="24"/></g>
+  <g font-family="Tajawal,sans-serif" font-size="20" fill="#dbe9f6" text-anchor="middle"><text x="120" y="470">الجُبّ</text><text x="210" y="270">الحوت</text><text x="330" y="400">النار</text><text x="420" y="170">بدر</text><text x="500" y="310">الدعاء</text></g>
   <text x="310" y="520" font-family="Tajawal,sans-serif" font-size="26" fill="#ffd97a" text-anchor="middle" font-weight="700">وفي كلها... إغاثة الله</text>
 </svg></div></div>
       <div class="guide">
